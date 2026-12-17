@@ -186,19 +186,38 @@ def _build_tv_guide_comparison(
 def _build_network_family_report(
     tv_guide_catalog: list[TvGuideEntry],
     final_channels: list[Channel],
+    unavailable_results: list[StreamValidationResult],
 ) -> dict[str, Any]:
+    """Reconcile Star, Sony, Colors, and Zee strictly by unique channel IDs."""
+    playable_by_tvg_id = {c.tv_guide_id: c for c in final_channels if c.tv_guide_id}
+    unavail_by_tvg_id = {r.channel.tv_guide_id: r for r in unavailable_results if r.channel.tv_guide_id}
+
     report: dict[str, Any] = {}
     for family, pat in NETWORK_PATTERNS.items():
-        source_items = [e for e in tv_guide_catalog if pat.search(e.name)]
-        playable_items = [c for c in final_channels if pat.search(c.name)]
-        playable_ids = {c.tv_guide_id for c in playable_items if c.tv_guide_id}
-        restricted_items = [e for e in source_items if e.id not in playable_ids]
+        tvg_items = [e for e in tv_guide_catalog if pat.search(e.name)]
+        tvg_playable = [e for e in tvg_items if e.id in playable_by_tvg_id]
+        tvg_unavail = [e for e in tvg_items if e.id not in playable_by_tvg_id and e.id in unavail_by_tvg_id]
+        tvg_drm_only = [e for e in tvg_items if e.id not in playable_by_tvg_id and e.id not in unavail_by_tvg_id]
+
+        non_tvg_playable = [c for c in final_channels if not c.tv_guide_id and pat.search(c.name)]
+        total_in_dtv = [playable_by_tvg_id[e.id] for e in tvg_playable] + non_tvg_playable
+
         report[family] = {
-            "discovered_in_tv_guide": len(source_items),
-            "playable_in_dtv_m3u": len(playable_items),
-            "drm_or_no_authorized_stream": len(restricted_items),
-            "playable_channel_names": [c.name for c in playable_items],
-            "restricted_channel_names": [e.name for e in restricted_items],
+            "tv_guide_unique_ids": len(tvg_items),
+            "tv_guide_playable": len(tvg_playable),
+            "tv_guide_unavailable_fta": len(tvg_unavail),
+            "tv_guide_drm_only": len(tvg_drm_only),
+            "non_tv_guide_fta_playable": len(non_tvg_playable),
+            "total_in_dtv_m3u": len(total_in_dtv),
+            "tv_guide_reconciliation_check": (
+                len(tvg_playable) + len(tvg_unavail) + len(tvg_drm_only) == len(tvg_items)
+            ),
+            "playable_channel_names": [c.name for c in total_in_dtv],
+            "overlapping_drm_and_unavailable_fta_ids": [
+                {"id": e.id, "name": e.name, "reason": unavail_by_tvg_id[e.id].reason}
+                for e in tvg_unavail
+            ],
+            "drm_only_channel_names": [e.name for e in tvg_drm_only],
         }
     return report
 
@@ -215,9 +234,18 @@ def _build_validation_report(
 ) -> dict[str, Any]:
     missing_logos = [c.name for c in final_channels if not c.logo]
     missing_epg = [c.name for c in final_channels if c.tvg_id not in channels_with_epg]
-    drm_or_restricted = sum(
-        1 for row in reconciliation_rows if row["playback_availability"] == "drm_or_cookie_restricted"
+
+    tvg_matched_in_dtv = sum(1 for c in final_channels if c.tv_guide_position is not None)
+    non_tvg_in_dtv = len(final_channels) - tvg_matched_in_dtv
+
+    tvg_unavail_count = sum(
+        1 for row in reconciliation_rows if row["ordering_match_status"] == "excluded_unavailable_stream"
     )
+    tvg_drm_only_count = sum(
+        1 for row in reconciliation_rows if row["ordering_match_status"] == "excluded_drm_or_no_authorized_stream"
+    )
+    non_tvg_unavail_count = sum(1 for r in unavailable_results if not r.channel.tv_guide_id)
+
     genres_present = sorted({c.genre for c in final_channels})
     languages_present = sorted({c.language for c in final_channels})
 
@@ -226,13 +254,21 @@ def _build_validation_report(
         "timezone": "Asia/Kolkata",
         "playlist_filename": "DTV.m3u",
         "playlist_display_name": "DTV",
-        "total_channels_in_tv_guide_source": len(fetch_result.tv_guide_catalog),
-        "total_channels_extracted_from_sources": len(fetch_result.channels) + fetch_result.duplicate_urls_removed,
+        "tv_guide_total_unique_ids": len(fetch_result.tv_guide_catalog),
+        "tv_guide_playable_in_dtv_m3u": tvg_matched_in_dtv,
+        "tv_guide_unavailable_fta": tvg_unavail_count,
+        "tv_guide_drm_or_cookie_restricted": tvg_drm_only_count,
+        "tv_guide_missing_from_dtv_m3u": tvg_unavail_count + tvg_drm_only_count,
+        "non_tv_guide_fta_in_dtv_m3u": non_tvg_in_dtv,
+        "non_tv_guide_unavailable_fta": non_tvg_unavail_count,
+        "total_channels_extracted_from_fta_sources": len(fetch_result.channels) + fetch_result.duplicate_urls_removed,
         "total_channels_in_dtv_m3u": len(final_channels),
-        "missing_from_playlist_count": max(0, len(fetch_result.tv_guide_catalog) - sum(1 for c in final_channels if c.tv_guide_position is not None)),
         "authorized_playable_streams": len(final_channels),
-        "drm_or_cookie_restricted_streams": drm_or_restricted,
-        "unavailable_streams": len(unavailable_results),
+        "unavailable_streams_total": len(unavailable_results),
+        "reconciliation_math_valid": (
+            tvg_matched_in_dtv + tvg_unavail_count + tvg_drm_only_count == len(fetch_result.tv_guide_catalog)
+            and tvg_matched_in_dtv + non_tvg_in_dtv == len(final_channels)
+        ),
         "duplicate_urls_removed": fetch_result.duplicate_urls_removed,
         "duplicate_variant_records_removed": variant_dups_removed,
         "duplicate_genre_groups_fixed": fetch_result.duplicate_genre_groups_fixed,
@@ -254,7 +290,11 @@ def _build_validation_report(
         "channels_with_epg_count": len(channels_with_epg),
         "channels_missing_epg_count": len(missing_epg),
         "channels_missing_epg": missing_epg[:200],
-        "network_families": _build_network_family_report(fetch_result.tv_guide_catalog, final_channels),
+        "network_families": _build_network_family_report(
+            fetch_result.tv_guide_catalog,
+            final_channels,
+            unavailable_results,
+        ),
         "tivimate_multigroup_note": (
             "TiviMate treats semicolon-separated group-title values (e.g. 'HD;Entertainment;Hindi') "
             "as a single literal group name rather than splitting into multiple folders. "
@@ -491,6 +531,9 @@ def run_pipeline(
             audit_path=audit_path,
             tv_guide_catalog=fetch_result.tv_guide_catalog,
             final_channels=final_channels,
+            unavailable_results=unavailable_results,
+            channels_with_epg=channels_with_epg,
+            public_dir=output_dir,
         )
 
     logger.info(

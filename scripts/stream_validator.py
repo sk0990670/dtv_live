@@ -175,7 +175,7 @@ def validate_single_stream(
     if channel.is_drm or not channel.authorized:
         return StreamValidationResult(channel, False, None, "", "DRM or unauthorized stream", checked_at)
 
-    headers = {"User-Agent": user_agent}
+    headers = {"User-Agent": channel.http_user_agent or user_agent}
     hx_timeout = httpx.Timeout(connect=min(5.0, timeout), read=timeout, write=5.0, pool=5.0)
     last_reason = "Unknown error"
     last_status: int | None = None

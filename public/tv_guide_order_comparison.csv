@@ -18,51 +18,51 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 17,300327,Anmol TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Zee Entertainment
 18,301797,Colors Rishtey,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,JioStar
 19,300268,Sony PAL,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Sony
-20,300311,Big Magic,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Zee Entertainment
-21,304009,Anjan TV,3,Anjan TV,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,AAP Media
-22,301207,Shemaroo TV,4,Shemaroo TV,matched_in_order,authorized_playable,720p,Entertainment,Hindi,Shemaroo
-23,304032,Epic Bharat,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,IN10 Media
+20,300311,Big Magic,3,Big Magic,matched_in_order,authorized_playable,unknown,Entertainment,Hindi,Zee Entertainment
+21,304009,Anjan TV,4,Anjan TV,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,AAP Media
+22,301207,Shemaroo TV,5,Shemaroo TV,matched_in_order,authorized_playable,720p,Entertainment,Hindi,Shemaroo
+23,304032,Epic Bharat,6,Epic Bharat,matched_in_order,authorized_playable,576p,Entertainment,Hindi,IN10 Media
 24,301781,Sun Neo HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Sun
-25,304114,AlrightTV,5,Alright! TV,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,Rusk Media
-26,301222,CVR English,6,CVR English,matched_in_order,authorized_playable,576p,News,English,Image Broadcasting India
-27,300004,DD National,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,Entertainment,Hindi,DD
-28,300041,DD Kisan,7,DD Kisan,matched_in_order,authorized_playable,480p,Infotainment,Hindi,DD
-29,300008,Music India,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Media Worldwide Limited
+25,304114,AlrightTV,7,Alright! TV,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,Rusk Media
+26,301222,CVR English,8,CVR English,matched_in_order,authorized_playable,576p,News,English,Image Broadcasting India
+27,300004,DD National,9,DD National HD,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,DD
+28,300041,DD Kisan,10,DD Kisan,matched_in_order,authorized_playable,480p,Infotainment,Hindi,DD
+29,300008,Music India,11,Music India,matched_in_order,authorized_playable,576p,Music,Hindi,Media Worldwide Limited
 30,301549,Colors Infinity HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,JioStar
 31,300186,Tulja Bhavani,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Marathi,Others
 32,304138,Colors Infinity,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,JioStar
 33,302088,Disney International HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,JioStar
-34,300049,Disha tv,8,Disha TV,matched_in_order,authorized_playable,396p,Devotional,Hindi,Disha Media Pvt Ltd
+34,300049,Disha tv,12,Disha TV,matched_in_order,authorized_playable,396p,Devotional,Hindi,Disha Media Pvt Ltd
 35,304074,Swastik TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Others
-36,300524,Hare Krsna Music,9,Hare Krsna Music,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Hare Krsna Content Broadcast
-37,300525,Hare Krsna Pravachan,10,Hare Krsna Pravachan,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Hare Krsna Content Broadcast
+36,300524,Hare Krsna Music,13,Hare Krsna Music,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Hare Krsna Content Broadcast
+37,300525,Hare Krsna Pravachan,14,Hare Krsna Pravachan,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Hare Krsna Content Broadcast
 38,301525,ISKCON Bangalore,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Others
 39,300637,Manav Dharam,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Others
 40,304142,Shree Salangpur Dham,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Salangpur Temple
 41,300051,Paras tv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Parshvanath Media
 42,300451,Santvani,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Sant Sandesh Media
 43,300540,Sarv Dharam Sangam,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Omega Broadcast
-44,300459,Soham TV,11,Soham TV,matched_in_order,authorized_playable,720p,Devotional,Hindi,Transmedia Software
-45,301798,BVG,12,BVG,matched_in_order,authorized_playable,720p,Educational,Hindi,KCL Infra Projects
-46,301007,IND 24,13,Ind 24,matched_in_order,authorized_playable,360p,News,Hindi,Arpan Media
-47,301239,Insync,14,Insync,matched_in_order,authorized_playable,396p,Music,Hindi,Perfect Octave Media Projects
+44,300459,Soham TV,15,Soham TV,matched_in_order,authorized_playable,720p,Devotional,Hindi,Transmedia Software
+45,301798,BVG,16,BVG,matched_in_order,authorized_playable,720p,Educational,Hindi,KCL Infra Projects
+46,301007,IND 24,17,Ind 24,matched_in_order,authorized_playable,360p,News,Hindi,Arpan Media
+47,301239,Insync,18,Insync,matched_in_order,authorized_playable,396p,Music,Hindi,Perfect Octave Media Projects
 48,301240,Balle Balle TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Punjabi,Media Cookies Network
-49,301247,Raftaar Media,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Raftaar Media
-50,301251,K News India,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Alliance Strategies
+49,301247,Raftaar Media,19,Raftaar Media,matched_in_order,authorized_playable,576p,News,Hindi,Raftaar Media
+50,301251,K News India,20,K News India,matched_in_order,authorized_playable,unknown,News,Hindi,Alliance Strategies
 51,301252,Divya Vani,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Divyavani Social Communications
-52,301257,Shekinah TV,15,Shekinah TV,matched_in_order,authorized_playable,576p,News,English,Channel No. 2 News Media
-53,301262,Munsif TV,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Urdu,Dera Televisions
-54,301267,Darshan 24,16,Darshan 24,matched_in_order,authorized_playable,720p,Devotional,Hindi,E24 Glamour
+52,301257,Shekinah TV,21,Shekinah TV,matched_in_order,authorized_playable,576p,News,English,Channel No. 2 News Media
+53,301262,Munsif TV,22,Munsif TV,matched_in_order,authorized_playable,720p,News,Urdu,Dera Televisions
+54,301267,Darshan 24,23,Darshan 24,matched_in_order,authorized_playable,720p,Devotional,Hindi,E24 Glamour
 55,301271,Fashion India,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,English,Creative Land Asia
 56,301971,Star Gold HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 57,302083,Star Gold,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
-58,300277,Sony MAX HD,17,Sony Max,matched_in_order,authorized_playable,unknown,Movies,Hindi,Sony
+58,300277,Sony MAX HD,24,Sony Max,matched_in_order,authorized_playable,unknown,Movies,Hindi,Sony
 59,302104,Star Gold 2 HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 60,302077,Star Gold 2,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
-61,300330,Zee Cinema HD,18,Zee Cinema HD,matched_in_order,authorized_playable,1080p,Movies,Hindi,Zee Entertainment
-62,301233,ABP Ganga,19,ABP Ganga,matched_in_order,authorized_playable,1080p,News,Hindi,ABP
+61,300330,Zee Cinema HD,25,Zee Cinema HD,matched_in_order,authorized_playable,1080p,Movies,Hindi,Zee Entertainment
+62,301233,ABP Ganga,26,ABP Ganga,matched_in_order,authorized_playable,1080p,News,Hindi,ABP
 63,300310,Zee Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Zee Entertainment
-64,304137,Colors Cineplex,20,Colors Cineplex,matched_in_order,authorized_playable,396p,Movies,Hindi,JioStar
+64,304137,Colors Cineplex,27,Colors Cineplex,matched_in_order,authorized_playable,396p,Movies,Hindi,JioStar
 65,301385,Colors Cineplex HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 66,302103,Star Gold Romance,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 67,304292,Venus Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,HI-5 Entertainments
@@ -74,28 +74,28 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 73,300322,&xplor HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Zee Entertainment
 74,301001,JioGames HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Jio
 75,302108,Star Gold Thrills,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
-76,301408,B4U Kadak,21,B4U Kadak,matched_in_order,authorized_playable,576p,Movies,Hindi,B4U
-77,300350,Zee Action,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Zee Entertainment
+76,301408,B4U Kadak,28,B4U Kadak,matched_in_order,authorized_playable,576p,Movies,Hindi,B4U
+77,300350,Zee Action,,,excluded_unavailable_stream,stream_unavailable (Encrypted HLS (#EXT-X-KEY)),unavailable,Movies,Hindi,Zee Entertainment
 78,300269,Sony WAH,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Sony
-79,300002,B4U Movies,22,B4U Movies,matched_in_order,authorized_playable,576p,Movies,Hindi,B4U
+79,300002,B4U Movies,29,B4U Movies,matched_in_order,authorized_playable,576p,Movies,Hindi,B4U
 80,304243,Sony PIX HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,Sony
 81,301559,Sony MAX 2,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Sony
 82,301988,Star Gold Select HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 83,302078,Star Gold Select,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 84,302000,Star Utsav Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
-85,300309,Anmol Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Zee Entertainment
+85,300309,Anmol Cinema,30,Anmol Cinema,matched_in_order,authorized_playable,unknown,Movies,Hindi,Zee Entertainment
 86,301384,Colors Cineplex Superhits,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 87,301024,Colors Cineplex Bollywood,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,JioStar
 88,304185,Eros Universe Entertainment,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Runn Media
 89,304184,Eros Universe Bollywood Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Runn Media
-90,300332,Anmol Cinema 2,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Zee Entertainment
+90,300332,Anmol Cinema 2,31,Anmol Cinema 2,matched_in_order,authorized_playable,unknown,Movies,Hindi,Zee Entertainment
 91,304244,Sony MAX1,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Sonymusic
 92,301980,Star Movies HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,JioStar
 93,301990,Star Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,JioStar
-94,301236,Studio One,23,Studio One +,matched_in_order,authorized_playable,576p,News,Telugu,Narne Networks
-95,301045,Taaza TV,24,Taaza TV,matched_in_order,authorized_playable,1080p,News,Hindi,Taaza Infotainment
+94,301236,Studio One,32,Studio One +,matched_in_order,authorized_playable,576p,News,Telugu,Narne Networks
+95,301045,Taaza TV,33,Taaza TV,matched_in_order,authorized_playable,1080p,News,Hindi,Taaza Infotainment
 96,301052,History TV18 HD Hindi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Hindi,AETN
-97,301053,Pratidin Time,25,Pratidin Time,matched_in_order,authorized_playable,576p,News,Assamese,Yash TV Entertainment
+97,301053,Pratidin Time,34,Pratidin Time,matched_in_order,authorized_playable,576p,News,Assamese,Yash TV Entertainment
 98,301287,Merchant Records,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Merchant Records
 99,301984,Star Movies Select HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,JioStar
 100,302106,Star Movies Select,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,JioStar
@@ -104,14 +104,14 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 103,301845,MNX HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,Times Television
 104,301292,Gangaur,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Khamma Ghani Entertainment
 105,301846,Romedy Now,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,Times Television
-106,301298,R Plus,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Bengali,Rahul Springs
+106,301298,R Plus,35,R Plus,matched_in_order,authorized_playable,1080p,News,Bengali,Rahul Springs
 107,304289,Samurai vs Ninja,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Lightning International
 108,304287,Wild Stuff,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Lightning International
 109,301315,Rangamanch,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Marathi,Naen Media House
 110,304288,Globetrotter,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Lightning International
 111,301318,Bhojpuri Junction,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bhojpuri,Warner Music
 112,301319,Desi Music Station,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Warner Music
-113,300006,DD Sports,26,DD Sports,matched_in_order,authorized_playable,1080p,Sports,Hindi,DD
+113,300006,DD Sports,36,DD Sports,matched_in_order,authorized_playable,1080p,Sports,Hindi,DD
 114,301981,Star Sports 1 HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,JioStar
 115,302115,Star Sports 1,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,JioStar
 116,301983,Star Sports 2 HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,JioStar
@@ -135,71 +135,71 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 134,300541,Sri Venkateshwar Bhakti,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Sri Venkateswara Bhakti Channel
 135,301591,Eurosport HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,discovery networks
 136,301589,Eurosport,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,discovery networks
-137,301246,Star Sports Khel,,,excluded_unavailable_stream,stream_unavailable (Network error: timed out),unavailable,Sports,Hindi,JioStar
+137,301246,Star Sports Khel,,,excluded_unavailable_stream,stream_unavailable (Encrypted HLS (#EXT-X-KEY)),unavailable,Sports,Hindi,JioStar
 138,301505,Red Bull TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Red Bull Media
-139,300005,DD News,27,DD News,matched_in_order,authorized_playable,1080p,News,Hindi,DD
-140,300001,ABP News,28,ABP News,matched_in_order,authorized_playable,1080p,News,Hindi,ABP
-141,301049,NDTV India,29,NDTV India,matched_in_order,authorized_playable,1080p,News,Hindi,NDTV
-142,301036,Aaj Tak,30,Aaj Tak HD,matched_in_order,authorized_playable,1080p,News,Hindi,TV Today
-143,301343,Zee News,31,Zee News,matched_in_order,authorized_playable,unknown,News,Hindi,Zee News ZMCL
-144,300007,India TV,32,India TV,matched_in_order,authorized_playable,1080p,News,Hindi,India TV
+139,300005,DD News,37,DD News,matched_in_order,authorized_playable,1080p,News,Hindi,DD
+140,300001,ABP News,38,ABP News,matched_in_order,authorized_playable,1080p,News,Hindi,ABP
+141,301049,NDTV India,39,NDTV India,matched_in_order,authorized_playable,1080p,News,Hindi,NDTV
+142,301036,Aaj Tak,40,Aaj Tak HD,matched_in_order,authorized_playable,1080p,News,Hindi,TV Today
+143,301343,Zee News,41,Zee News,matched_in_order,authorized_playable,unknown,News,Hindi,Zee News ZMCL
+144,300007,India TV,42,India TV,matched_in_order,authorized_playable,1080p,News,Hindi,India TV
 145,300022,News 24,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,NEWS24 BROADCAST
-146,300209,News18 India,33,News18 India,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
-147,301346,Zee Bharat,34,Zee Bharat,matched_in_order,authorized_playable,720p,News,Hindi,Zee News ZMCL
-148,300181,Kalaignar Seithigal,35,Kalaignar Seithigal,matched_in_order,authorized_playable,396p,News,Tamil,Kalaignar TV
-149,300020,India news,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Direct News Pvt Ltd
-150,300021,News Nation,36,News Nation,matched_in_order,authorized_playable,1080p,News,Hindi,News Nation Network
-151,301143,TV9 Bharatvarsh,37,TV9 Bharatvarsh,matched_in_order,authorized_playable,1080p,News,Hindi,TV9
-152,301037,Good News Today,38,Good News Today,matched_in_order,authorized_playable,1080p,News,Hindi,TV Today
+146,300209,News18 India,43,News18 India,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
+147,301346,Zee Bharat,44,Zee Bharat,matched_in_order,authorized_playable,720p,News,Hindi,Zee News ZMCL
+148,300181,Kalaignar Seithigal,45,Kalaignar Seithigal,matched_in_order,authorized_playable,396p,News,Tamil,Kalaignar TV
+149,300020,India news,46,India News,matched_in_order,authorized_playable,576p,News,Hindi,Direct News Pvt Ltd
+150,300021,News Nation,47,News Nation,matched_in_order,authorized_playable,1080p,News,Hindi,News Nation Network
+151,301143,TV9 Bharatvarsh,48,TV9 Bharatvarsh,matched_in_order,authorized_playable,1080p,News,Hindi,TV9
+152,301037,Good News Today,49,Good News Today,matched_in_order,authorized_playable,1080p,News,Hindi,TV Today
 153,300159,Total TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Total Telefilms
-154,301149,Times Now Navbharat,39,Times Now Navbharat,matched_in_order,authorized_playable,1080p,News,Hindi,Times Television
-155,300158,News India 24x7,40,News India 24x7,matched_in_order,authorized_playable,576p,News,Hindi,Omega Broadcast
-156,301296,Bharat 24,41,Bharat24,matched_in_order,authorized_playable,1080p,News,Hindi,Live News India
-157,300030,Sudarshan News,42,Sudarshan News,matched_in_order,authorized_playable,unknown,News,Hindi,Sudharshan TV Channel
-158,301337,Bharat Express,43,Bharat Express,matched_in_order,authorized_playable,1080p,News,Hindi,Benchmark News Lab
+154,301149,Times Now Navbharat,50,Times Now Navbharat,matched_in_order,authorized_playable,1080p,News,Hindi,Times Television
+155,300158,News India 24x7,51,News India 24x7,matched_in_order,authorized_playable,576p,News,Hindi,Omega Broadcast
+156,301296,Bharat 24,52,Bharat24,matched_in_order,authorized_playable,1080p,News,Hindi,Live News India
+157,300030,Sudarshan News,53,Sudarshan News,matched_in_order,authorized_playable,unknown,News,Hindi,Sudharshan TV Channel
+158,301337,Bharat Express,54,Bharat Express,matched_in_order,authorized_playable,1080p,News,Hindi,Benchmark News Lab
 159,301500,India Daily 24x7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sapphire Media Ltd.
-160,301880,Live Times,44,Live Times,matched_in_order,authorized_playable,1080p,News,Hindi,Two Star Media Private Limited
+160,301880,Live Times,55,Live Times,matched_in_order,authorized_playable,1080p,News,Hindi,Two Star Media Private Limited
 161,301326,Firstpost,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Network18
-162,301727,TNP News,45,TNP News,matched_in_order,authorized_playable,720p,News,Hindi,Business Broadcast News
+162,301727,TNP News,56,TNP News,matched_in_order,authorized_playable,720p,News,Hindi,Business Broadcast News
 163,301567,News 9,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,TV9
-164,300139,India Voice,46,India Voice,matched_in_order,authorized_playable,396p,News,Hindi,Bhavya Broadcast
+164,300139,India Voice,57,India Voice,matched_in_order,authorized_playable,396p,News,Hindi,Bhavya Broadcast
 165,301079,News11 Bharat,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Mediaguru News
-166,301009,News 1 India,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Globe Broadcasting
-167,304121,India Ahead,47,India Ahead,matched_in_order,authorized_playable,576p,News,Hindi,Bright Byte Media
+166,301009,News 1 India,58,News 1 India,matched_in_order,authorized_playable,unknown,News,Hindi,Globe Broadcasting
+167,304121,India Ahead,59,India Ahead,matched_in_order,authorized_playable,576p,News,Hindi,Bright Byte Media
 168,300068,Flower TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,Suryansh Broadcasting
-169,300145,Hindi Khabar,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Hindi,Mbiztech Consulting
-170,300625,Bharat Samachar,48,Bharat Samachar,matched_in_order,authorized_playable,720p,News,Hindi,UP Television Network Pvt Ltd
-171,300511,Network10,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Hindi,Bharat Hydel Project
+169,300145,Hindi Khabar,60,Hindi Khabar,matched_in_order,authorized_playable,1080p,News,Hindi,Mbiztech Consulting
+170,300625,Bharat Samachar,61,Bharat Samachar,matched_in_order,authorized_playable,720p,News,Hindi,UP Television Network Pvt Ltd
+171,300511,Network10,62,Network 10,matched_in_order,authorized_playable,720p,News,Hindi,Bharat Hydel Project
 172,301234,Jantantra,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sangeet Audio India
-173,300170,Prime News,49,Prime News,matched_in_order,authorized_playable,1080p,News,Hindi,Sadhna Media Network
-174,301502,Har Khabar,50,Har Khabar,matched_in_order,authorized_playable,720p,News,Hindi,Cimco Projects
-175,301527,Swadesh News,51,Swadesh News,matched_in_order,authorized_playable,576p,News,Hindi,Sri Sai Media
-176,304026,News TV India,52,News TV India,matched_in_order,authorized_playable,unknown,News,Hindi,TV 24X7 Broadcast
-177,300453,Kite Victers,53,Kite Victers,matched_in_order,authorized_playable,1080p,Educational,Malayalam,GOI
-178,301348,Zee Business,54,Zee Business,matched_in_order,authorized_playable,720p,Business,Hindi,Zee News ZMCL
-179,300207,CNBC Awaaz,55,CNBC Awaaz,matched_in_order,authorized_playable,1080p,Business,Hindi,Network18
-180,301146,ET Now Swadesh,56,ET Now Swadesh,matched_in_order,authorized_playable,720p,Business,Hindi,Times Television
-181,304057,Sansad TV 1 HD,57,Sansad TV 1 HD,matched_in_order,authorized_playable,1080p,News,Hindi,Others
+173,300170,Prime News,63,Prime News,matched_in_order,authorized_playable,1080p,News,Hindi,Sadhna Media Network
+174,301502,Har Khabar,64,Har Khabar,matched_in_order,authorized_playable,720p,News,Hindi,Cimco Projects
+175,301527,Swadesh News,65,Swadesh News,matched_in_order,authorized_playable,576p,News,Hindi,Sri Sai Media
+176,304026,News TV India,66,News TV India,matched_in_order,authorized_playable,unknown,News,Hindi,TV 24X7 Broadcast
+177,300453,Kite Victers,67,Kite Victers,matched_in_order,authorized_playable,1080p,Educational,Malayalam,GOI
+178,301348,Zee Business,68,Zee Business,matched_in_order,authorized_playable,720p,Business,Hindi,Zee News ZMCL
+179,300207,CNBC Awaaz,69,CNBC Awaaz,matched_in_order,authorized_playable,1080p,Business,Hindi,Network18
+180,301146,ET Now Swadesh,70,ET Now Swadesh,matched_in_order,authorized_playable,720p,Business,Hindi,Times Television
+181,304057,Sansad TV 1 HD,71,Sansad TV 1 HD,matched_in_order,authorized_playable,1080p,News,Hindi,Others
 182,300032,Sansad TV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,DD
 183,300033,Sansad TV SD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,GOI
 184,301120,Sansad TV Rajya Sabha,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,GOI
-185,301048,NDTV,58,NDTV,matched_in_order,authorized_playable,1080p,News,English,NDTV
+185,301048,NDTV,72,NDTV,matched_in_order,authorized_playable,1080p,News,English,NDTV
 186,301148,Times Now World HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Times Television
-187,301147,Times NOW,59,Times Now,matched_in_order,authorized_playable,720p,News,English,Times Television
-188,301038,India Today,60,India Today,matched_in_order,authorized_playable,1080p,News,English,TV Today
-189,300278,CNN News18,61,CNN News 18,matched_in_order,authorized_playable,1080p,News,English,Network18
-190,300018,News X,62,NewsX,matched_in_order,authorized_playable,576p,News,English,Direct News Pvt Ltd
-191,301150,Mirror Now,63,Mirror Now,matched_in_order,authorized_playable,720p,News,English,Times Television
+187,301147,Times NOW,73,Times Now,matched_in_order,authorized_playable,720p,News,English,Times Television
+188,301038,India Today,74,India Today,matched_in_order,authorized_playable,1080p,News,English,TV Today
+189,300278,CNN News18,75,CNN News 18,matched_in_order,authorized_playable,1080p,News,English,Network18
+190,300018,News X,76,NewsX,matched_in_order,authorized_playable,576p,News,English,Direct News Pvt Ltd
+191,301150,Mirror Now,77,Mirror Now,matched_in_order,authorized_playable,720p,News,English,Times Television
 192,301341,WION,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Zee News ZMCL
-193,300162,Republic TV,64,Republic TV,matched_in_order,authorized_playable,1080p,News,English,Republic
-194,300034,DD India,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,DD
-195,301050,NDTV Profit,65,NDTV Profit,matched_in_order,authorized_playable,unknown,Business,English,NDTV
+193,300162,Republic TV,78,Republic TV,matched_in_order,authorized_playable,1080p,News,English,Republic
+194,300034,DD India,79,DD India,matched_in_order,authorized_playable,unknown,News,English,DD
+195,301050,NDTV Profit,80,NDTV Profit,matched_in_order,authorized_playable,unknown,Business,English,NDTV
 196,304285,R Business,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Business,English,Republic
-197,300205,CNBC TV18 Prime HD,66,CNBC TV18 Prime HD,matched_in_order,authorized_playable,1080p,Business,English,Network18
-198,300206,CNBC TV18,67,CNBC TV18,matched_in_order,authorized_playable,1080p,Business,English,Network18
-199,301145,ET Now,68,ET Now,matched_in_order,authorized_playable,720p,Business,English,Times Television
+197,300205,CNBC TV18 Prime HD,81,CNBC TV18 Prime HD,matched_in_order,authorized_playable,1080p,Business,English,Network18
+198,300206,CNBC TV18,82,CNBC TV18,matched_in_order,authorized_playable,1080p,Business,English,Network18
+199,301145,ET Now,83,ET Now,matched_in_order,authorized_playable,720p,Business,English,Times Television
 200,301664,CNN,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,discovery networks
-201,301023,DNN,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,DNN Media Communication
+201,301023,DNN,84,DNN,matched_in_order,authorized_playable,576p,News,Hindi,DNN Media Communication
 202,300017,AL Jazeera,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,AJI International
 203,300124,Channel News Asia,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,MCN International
 204,300153,France 24,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Catvision
@@ -208,29 +208,29 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 207,301517,ABC Australia,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Catvision
 208,304179,TV5 Info,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,French,Catvision
 209,301085,NHK WORLD-JAPAN,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Catvision
-210,301619,TV45,69,TV45,matched_in_order,authorized_playable,720p,News,Hindi,Global 365 Media Broadcasting
+210,301619,TV45,85,TV45,matched_in_order,authorized_playable,720p,News,Hindi,Global 365 Media Broadcasting
 211,302072,Hungama TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,JioStar
 212,302079,Super Hungama,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,JioStar
 213,302071,Disney,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,JioStar
 214,304139,Nick,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,JioStar
 215,301550,Nick HD+,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,English,JioStar
-216,300012,9x Jhakaas,70,9X Jhakaas,matched_in_order,authorized_playable,1080p,Music,Marathi,9XM
+216,300012,9x Jhakaas,86,9X Jhakaas,matched_in_order,authorized_playable,1080p,Music,Marathi,9XM
 217,304059,Cartoon Network HD+,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,turner
 218,301585,Cartoon Network,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,discovery networks
 219,301584,Pogo,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,discovery networks
 220,301581,Discovery Kids,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,discovery networks
-221,304080,Green Gold TV,71,Green Gold TV,matched_in_order,authorized_playable,1080p,Kids,Hindi,Green Gold Animation
+221,304080,Green Gold TV,87,Green Gold TV,matched_in_order,authorized_playable,1080p,Kids,Hindi,Green Gold Animation
 222,300270,Sony YAY,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,Sony
 223,304034,Epic Kids,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,IN10 Media
 224,304056,Sonic,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,JioStar
-225,302145,ZB Cartoon,72,ZB Cartoon,matched_in_order,authorized_playable,1080p,Kids,Bengali,ZILLAR BARTA
+225,302145,ZB Cartoon,88,ZB Cartoon,matched_in_order,authorized_playable,1080p,Kids,Bengali,ZILLAR BARTA
 226,301164,Nick Jr,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,English,JioStar
 227,302074,Disney Junior,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,English,JioStar
 228,304152,Kushi TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Telugu,Sun
 229,304154,Chutti TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Tamil,Sun
 230,304153,Chintu TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Kannada,Sun
 231,300428,Kochu TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Malayalam,Sun
-232,301679,Unique Tv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Hindi,Oscar Media
+232,301679,Unique Tv,89,Unique TV,matched_in_order,authorized_playable,576p,Kids,Hindi,Oscar Media
 233,304063,Discovery Kids Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,Kannada,discovery networks
 234,302076,National Geographic HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,JioStar
 235,302075,National Geographic,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,JioStar
@@ -241,7 +241,7 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 240,304073,Animal Planet HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Hindi,discovery networks
 241,301580,Animal Planet,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,discovery networks
 242,304070,Discovery Science,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Hindi,discovery networks
-243,300210,History TV18 HD,73,History TV18 HD,matched_in_order,authorized_playable,1080p,Infotainment,English,AETN
+243,300210,History TV18 HD,90,History TV18 HD,matched_in_order,authorized_playable,1080p,Infotainment,English,AETN
 244,304141,History TV18,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,AETN
 245,304242,Sony BBC Earth HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Hindi,Sony
 246,304031,EPIC TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,IN10 Media
@@ -249,148 +249,148 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 248,304071,TLC HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Hindi,discovery networks
 249,301582,TLC,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,English,discovery networks
 250,301022,LUXE TV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,English,Opuntia SA
-251,301051,NDTV GOOD TiMES,74,NDTV Good Times,matched_in_order,authorized_playable,1080p,Lifestyle,English,NDTV
+251,301051,NDTV GOOD TiMES,91,NDTV Good Times,matched_in_order,authorized_playable,1080p,Lifestyle,English,NDTV
 252,301588,Discovery Turbo,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,discovery networks
-253,301140,TravelXP HD,75,Travelxp HD,matched_in_order,authorized_playable,1080p,Lifestyle,English,Travel XP
-254,301416,Food Food,76,Food Food,matched_in_order,authorized_playable,480p,Lifestyle,Hindi,Turmeric Vision Pvt Ltd
+253,301140,TravelXP HD,92,Travelxp HD,matched_in_order,authorized_playable,1080p,Lifestyle,English,Travel XP
+254,301416,Food Food,93,Food Food,matched_in_order,authorized_playable,480p,Lifestyle,Hindi,Turmeric Vision Pvt Ltd
 255,301612,Zee Zest HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Hindi,Zee Entertainment
 256,301205,Food XP,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Hindi,Travel XP
-257,300075,GS TV,77,GS TV,matched_in_order,authorized_playable,unknown,News,Gujarati,Shreyarth Aaspas
+257,300075,GS TV,94,GS TV,matched_in_order,authorized_playable,unknown,News,Gujarati,Shreyarth Aaspas
 258,301548,MTV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,JioStar
 259,301316,MTV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,JioStar
-260,300043,9XM,78,9XM,matched_in_order,authorized_playable,1080p,Music,Hindi,9XM
+260,300043,9XM,95,9XM,matched_in_order,authorized_playable,1080p,Music,Hindi,9XM
 261,301151,ZOOM,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Times Television
 262,300336,Shiksha TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Gujarati,Anubhuti Telecast
-263,300044,E24,79,E 24,matched_in_order,authorized_playable,720p,Music,Hindi,E24 Glamour
-264,300612,Lakshya TV,80,Lakshya TV,matched_in_order,authorized_playable,720p,Devotional,Gujarati,Vishwamangal Broadcasting
-265,304118,Shree Sanatan TV,81,Shree Sanatan TV,matched_in_order,authorized_playable,unknown,Devotional,Gujarati,Others
-266,304130,Valam TV Dayro,82,Valam TV Dayro,matched_in_order,authorized_playable,720p,Devotional,Gujarati,Others
-267,300003,B4U Music,83,B4U Music,matched_in_order,authorized_playable,unknown,Music,Hindi,B4U
+263,300044,E24,96,E 24,matched_in_order,authorized_playable,720p,Music,Hindi,E24 Glamour
+264,300612,Lakshya TV,97,Lakshya TV,matched_in_order,authorized_playable,720p,Devotional,Gujarati,Vishwamangal Broadcasting
+265,304118,Shree Sanatan TV,98,Shree Sanatan TV,matched_in_order,authorized_playable,unknown,Devotional,Gujarati,Others
+266,304130,Valam TV Dayro,99,Valam TV Dayro,matched_in_order,authorized_playable,720p,Devotional,Gujarati,Others
+267,300003,B4U Music,100,B4U Music,matched_in_order,authorized_playable,unknown,Music,Hindi,B4U
 268,300314,Zing,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Zee Entertainment
-269,300011,9X Jalwa,84,9X Jalwa,matched_in_order,authorized_playable,1080p,Music,Hindi,9XM
+269,300011,9X Jalwa,101,9X Jalwa,matched_in_order,authorized_playable,1080p,Music,Hindi,9XM
 270,301163,Raj Pariwar,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Raj
 271,300065,MBC,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Odia,Josh Media Vision
 272,301006,Badakhabar,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Odia,A Media Ventures
 273,301034,Nimbark TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Radha Krishan Pariwar
 274,301039,Prati Shirdi Saibaba,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Shemaroo
-275,301358,SVBC4,85,SVBC 4,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Sri Venkateswara Bhakti Channel
+275,301358,SVBC4,102,SVBC 4,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Sri Venkateswara Bhakti Channel
 276,301364,Wild Earth,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,Wild Earth TV
 277,301373,Divyalok TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Divyalok TV channel
-278,301381,Sai TV,86,Sai TV,matched_in_order,authorized_playable,576p,Devotional,Tamil,Sai Babha Network
-279,301510,Grace TV,87,Grace TV,matched_in_order,authorized_playable,720p,Devotional,English,Essence Television
+278,301381,Sai TV,103,Sai TV,matched_in_order,authorized_playable,576p,Devotional,Tamil,Sai Babha Network
+279,301510,Grace TV,104,Grace TV,matched_in_order,authorized_playable,720p,Devotional,English,Essence Television
 280,304088,JioHome,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Jio
 281,301689,PlusTest3HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Jio
 282,301250,Plus Test2 HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Jio
 283,304277,NDTV MPCG,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,NDTV
-284,304280,NDTV Rajasthan,88,NDTV Rajasthan,matched_in_order,authorized_playable,1080p,News,Hindi,NDTV
+284,304280,NDTV Rajasthan,105,NDTV Rajasthan,matched_in_order,authorized_playable,1080p,News,Hindi,NDTV
 285,301077,NL TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Brahmaputra Tele-Productions
-286,301093,Punjab Plus,89,Punjab Plus,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,Colors
-287,301096,7X Music,90,7X Music,matched_in_order,authorized_playable,1080p,Music,Punjabi,Life Punjabi TV
-288,301116,Tunes 6,91,Tunes 6,matched_in_order,authorized_playable,720p,Music,Tamil,Movements Digital India
-289,304278,7S Music,92,7S Music,matched_in_order,authorized_playable,576p,Music,Tamil,GOKANN INTERNATIONAL MEDIA
+286,301093,Punjab Plus,106,Punjab Plus,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,Colors
+287,301096,7X Music,107,7X Music,matched_in_order,authorized_playable,1080p,Music,Punjabi,Life Punjabi TV
+288,301116,Tunes 6,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,Music,Tamil,Movements Digital India
+289,304278,7S Music,108,7S Music,matched_in_order,authorized_playable,576p,Music,Tamil,GOKANN INTERNATIONAL MEDIA
 290,304284,Hello Meghalaya,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,Meghalayan Age Limited
 291,301119,Kripa TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Umang Media
 292,301430,Prarthana Bhawan,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Prarthana Bhawan Broadcast
-293,301124,KTV Bangla,93,KTV Bangla,matched_in_order,authorized_playable,1080p,News,Bengali,Kalyani Solvex
+293,301124,KTV Bangla,109,KTV Bangla,matched_in_order,authorized_playable,1080p,News,Bengali,Kalyani Solvex
 294,301129,News Flash,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Soharu News Networks Private Limited
-295,300000,Aastha,94,Aastha,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Vedic Broadcasting
+295,300000,Aastha,110,Aastha,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Vedic Broadcasting
 296,300009,Sanskar,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Sanskar Info TV
 297,304210,Rashtram,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Darkmatter Ent
 298,301144,SMBC TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,See Media Services
 299,304226,Shri Disha Bhakti,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,See Media Services
 300,300056,mh1 Shraddha,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,MH One TV Network
 301,304212,Vedant Ras,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Others
-302,301243,Sharnam TV,95,Sharnam TV,matched_in_order,authorized_playable,396p,Devotional,Hindi,Exclusive Vision Broadcast
+302,301243,Sharnam TV,111,Sharnam TV,matched_in_order,authorized_playable,396p,Devotional,Hindi,Exclusive Vision Broadcast
 303,300142,Peace of Mind,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,God Media (P) Ltd.
-304,300047,Jinvani Channel,96,Jinvani Channel,matched_in_order,authorized_playable,576p,Devotional,Hindi,Sea TV Network
+304,300047,Jinvani Channel,112,Jinvani Channel,matched_in_order,authorized_playable,576p,Devotional,Hindi,Sea TV Network
 305,300014,Dharma Sandesh,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Vedic Broadcasting
 306,300050,Ishwar TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Sharp Eye Advt
-307,300045,Sadhna TV,97,Sadhna TV,matched_in_order,authorized_playable,720p,Devotional,Hindi,Sharp Eye Advt
-308,300048,Satsang TV,98,Satsang TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Sanskar Info TV
-309,300149,Shubh TV,99,Shubh TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Shubh Media
-310,301167,News18 Punjab / Haryana / Himachal,100,News18 Punjab/Haryana/Himachal,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
-311,300046,Aastha Bhajan,101,Aastha Bhajan,matched_in_order,authorized_playable,480p,Devotional,Hindi,Vedic Broadcasting
-312,300160,Vedic,102,Vedic,matched_in_order,authorized_playable,480p,Devotional,Hindi,Vedic Broadcasting
+307,300045,Sadhna TV,113,Sadhna TV,matched_in_order,authorized_playable,720p,Devotional,Hindi,Sharp Eye Advt
+308,300048,Satsang TV,114,Satsang TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Sanskar Info TV
+309,300149,Shubh TV,115,Shubh TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Shubh Media
+310,301167,News18 Punjab / Haryana / Himachal,116,News18 Punjab/Haryana/Himachal,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
+311,300046,Aastha Bhajan,117,Aastha Bhajan,matched_in_order,authorized_playable,480p,Devotional,Hindi,Vedic Broadcasting
+312,300160,Vedic,118,Vedic,matched_in_order,authorized_playable,480p,Devotional,Hindi,Vedic Broadcasting
 313,300527,Subharti TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Subharti Media Limited
 314,301483,Divya,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Divya Broadcasting Network
 315,301083,Awakening,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Graphisads
-316,301255,Aadinath TV,103,Aadinath TV,matched_in_order,authorized_playable,576p,Devotional,Hindi,Vardhman Telemedia
-317,302144,ZB Bhakti,104,ZB Bhakti,matched_in_order,authorized_playable,1080p,Devotional,Bengali,ZILLAR BARTA
+316,301255,Aadinath TV,119,Aadinath TV,matched_in_order,authorized_playable,576p,Devotional,Hindi,Vardhman Telemedia
+317,302144,ZB Bhakti,120,ZB Bhakti,matched_in_order,authorized_playable,1080p,Devotional,Bengali,ZILLAR BARTA
 318,300523,Hare krsna,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Hare Krsna Content Broadcast
-319,304199,Anand Wari TV,105,Anand Wari TV,matched_in_order,authorized_playable,720p,Devotional,Marathi,Anand Vari
+319,304199,Anand Wari TV,121,Anand Wari TV,matched_in_order,authorized_playable,720p,Devotional,Marathi,Anand Vari
 320,302135,Anand TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Accord Infratech
 321,301192,Raj News 24x7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,Raj
 322,301196,4 TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Urdu,Fame Media
 323,301198,Mercy TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Urdu,Impact Television
-324,301199,Tehzeeb TV,106,Tehzeeb TV,matched_in_order,authorized_playable,576p,Infotainment,Urdu,Easwari Media
+324,301199,Tehzeeb TV,122,Tehzeeb TV,matched_in_order,authorized_playable,576p,Infotainment,Urdu,Easwari Media
 325,301209,PMC Hindi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,PSSM Media Ltd
 326,300300,Zee Biskope,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Bhojpuri,Zee Entertainment
 327,301214,ANN News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Urdu,Aalimi News Network
-328,301215,PMC Telugu,107,PMC Telugu,matched_in_order,authorized_playable,720p,Devotional,Telugu,PSSM Media Ltd
+328,301215,PMC Telugu,123,PMC Telugu,matched_in_order,authorized_playable,720p,Devotional,Telugu,PSSM Media Ltd
 329,304136,Colors Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,JioStar
-330,300164,Oscar Movies Bhojpuri,108,Oscar Movies Bhojpuri,matched_in_order,authorized_playable,576p,Movies,Bhojpuri,Oscar Media
-331,301409,B4U Bhojpuri,109,B4U Bhojpuri,matched_in_order,authorized_playable,1080p,Movies,Bhojpuri,B4U
+330,300164,Oscar Movies Bhojpuri,124,Oscar Movies Bhojpuri,matched_in_order,authorized_playable,576p,Movies,Bhojpuri,Oscar Media
+331,301409,B4U Bhojpuri,125,B4U Bhojpuri,matched_in_order,authorized_playable,1080p,Movies,Bhojpuri,B4U
 332,301367,M Nadu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,TN Networks
 333,301475,Pasand,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Oscar Media
 334,301160,News 18 UP,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Network18
-335,301344,Zee Uttar Pradesh Uttarakhand,110,Zee Uttar Pradesh/Uttarakhand,matched_in_order,authorized_playable,unknown,News,Hindi,Zee News ZMCL
-336,300284,News18 Bihar Jharkhand,111,News18 Bihar Jharkhand,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
-337,301351,Zee Bihar Jharkhand,112,Zee Bihar Jharkhand,matched_in_order,authorized_playable,720p,News,Hindi,Zee News ZMCL
+335,301344,Zee Uttar Pradesh Uttarakhand,126,Zee Uttar Pradesh/Uttarakhand,matched_in_order,authorized_playable,unknown,News,Hindi,Zee News ZMCL
+336,300284,News18 Bihar Jharkhand,127,News18 Bihar Jharkhand,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
+337,301351,Zee Bihar Jharkhand,128,Zee Bihar Jharkhand,matched_in_order,authorized_playable,720p,News,Hindi,Zee News ZMCL
 338,301481,News State Bihar Jharkhand,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,News Nation Network
 339,301173,Raj Music Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Kannada,Raj
 340,301174,Colors Bangla HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,JioStar
-341,300127,CVR OM Spiritual,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Image Broadcasting India
+341,300127,CVR OM Spiritual,129,CVR OM Spiritual,matched_in_order,authorized_playable,576p,Devotional,Telugu,Image Broadcasting India
 342,300583,Vande Gujarat 12,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Gujarati,GOI
 343,300025,India News UP UK,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Direct News Pvt Ltd
 344,300141,News State UP Uttarakhand,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,News Nation Network
 345,300031,Sadhna News Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sharp Eye Advt
-346,300126,Kashish News,113,Kashish News,matched_in_order,authorized_playable,396p,News,Hindi,Kashish Developers
+346,300126,Kashish News,130,Kashish News,matched_in_order,authorized_playable,396p,News,Hindi,Kashish Developers
 347,300582,Vande Gujarat 11,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Gujarati,GOI
 348,300587,Vande Gujarat 16,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Gujarati,GOI
 349,301404,TV 100,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Avanti Media
-350,301529,BRK News,114,BRK News,matched_in_order,authorized_playable,720p,News,Hindi,Total Telefilms
-351,300039,DD bharati,115,DD Bharati,matched_in_order,authorized_playable,576p,Infotainment,Hindi,DD
-352,301374,DD Uttar Pradesh,116,DD Uttar Pradesh,matched_in_order,authorized_playable,576p,Entertainment,Hindi,DD
-353,300037,DD Bihar,,,excluded_unavailable_stream,stream_unavailable (Network error: timed out),unavailable,Entertainment,Hindi,DD
-354,300286,News18 Madhya Pradesh Chhattisgarh,117,News18 Madhya Pradesh/Chhattisgarh,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
+350,301529,BRK News,131,BRK News,matched_in_order,authorized_playable,720p,News,Hindi,Total Telefilms
+351,300039,DD bharati,132,DD Bharati,matched_in_order,authorized_playable,576p,Infotainment,Hindi,DD
+352,301374,DD Uttar Pradesh,133,DD Uttar Pradesh,matched_in_order,authorized_playable,576p,Entertainment,Hindi,DD
+353,300037,DD Bihar,134,DD Bihar,matched_in_order,authorized_playable,576p,Entertainment,Hindi,DD
+354,300286,News18 Madhya Pradesh Chhattisgarh,135,News18 Madhya Pradesh/Chhattisgarh,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
 355,301349,Zee Madhya Pradesh Chattisgarh,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Zee News ZMCL
-356,301371,Republic Bharat,118,Republic Bharat,matched_in_order,authorized_playable,576p,News,Hindi,Republic
-357,300023,IBC 24,119,IBC 24,matched_in_order,authorized_playable,1080p,News,Hindi,S.B.Multimedia
-358,300179,Bansal News,120,Bansal News,matched_in_order,authorized_playable,480p,News,Hindi,S D Bansal Iron & Steel
-359,301683,INH 24x7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Haribhoomi Communications
+356,301371,Republic Bharat,136,Republic Bharat,matched_in_order,authorized_playable,576p,News,Hindi,Republic
+357,300023,IBC 24,137,IBC 24,matched_in_order,authorized_playable,1080p,News,Hindi,S.B.Multimedia
+358,300179,Bansal News,138,Bansal News,matched_in_order,authorized_playable,480p,News,Hindi,S D Bansal Iron & Steel
+359,301683,INH 24x7,139,INH 24x7,matched_in_order,authorized_playable,unknown,News,Hindi,Haribhoomi Communications
 360,301526,Green Chillies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Chillies Motion Pictures
 361,301571,News State MP CG,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,News Nation Network
 362,301501,Sadhna News MP CG,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sharp Eye Advt
 363,301452,News 24 MP CH,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,NEWS24 BROADCAST
 364,301016,Anaadi TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Asnani Builders & Developers
-365,304124,Kadak,121,Kadak,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
-366,301294,TV27 News,122,TV27 News,matched_in_order,authorized_playable,1080p,News,Hindi,Sharpline Network
+365,304124,Kadak,140,Kadak,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
+366,301294,TV27 News,141,TV27 News,matched_in_order,authorized_playable,1080p,News,Hindi,Sharpline Network
 367,300027,India News MP,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Direct News Pvt Ltd
-368,301509,Asian News,123,Asian News,matched_in_order,authorized_playable,1080p,News,Hindi,Jandhara Media House
+368,301509,Asian News,142,Asian News,matched_in_order,authorized_playable,1080p,News,Hindi,Jandhara Media House
 369,301755,TV24,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Cedrus Broadcasting
-370,301758,Vistaar News,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Hindi,Vistaar Multimedia Services Pvt. Ltd.
-371,300035,DD Madhya Pradesh,124,DD Madhya Pradesh,matched_in_order,authorized_playable,480p,Entertainment,Hindi,DD
-372,300288,News18 Rajasthan,125,News18 Rajasthan,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
+370,301758,Vistaar News,143,Vistaar News,matched_in_order,authorized_playable,1080p,News,Hindi,Vistaar Multimedia Services Pvt. Ltd.
+371,300035,DD Madhya Pradesh,144,DD Madhya Pradesh,matched_in_order,authorized_playable,480p,Entertainment,Hindi,DD
+372,300288,News18 Rajasthan,145,News18 Rajasthan,matched_in_order,authorized_playable,1080p,News,Hindi,Network18
 373,301350,Zee Rajasthan News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Zee News ZMCL
-374,304282,Sach Bedhadak,126,Sach Bedhadak,matched_in_order,authorized_playable,1080p,News,Hindi,PINKCITY MEDIA
-375,301426,Aastha Telugu,127,Aastha Telugu,matched_in_order,authorized_playable,480p,Devotional,Telugu,Vedic Broadcasting
-376,301029,First India News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,First India News International
-377,300026,India News Rajasthan,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Direct News Pvt Ltd
+374,304282,Sach Bedhadak,146,Sach Bedhadak,matched_in_order,authorized_playable,1080p,News,Hindi,PINKCITY MEDIA
+375,301426,Aastha Telugu,147,Aastha Telugu,matched_in_order,authorized_playable,480p,Devotional,Telugu,Vedic Broadcasting
+376,301029,First India News,148,First India News,matched_in_order,authorized_playable,576p,News,Hindi,First India News International
+377,300026,India News Rajasthan,149,India News Rajasthan,matched_in_order,authorized_playable,576p,News,Hindi,Direct News Pvt Ltd
 378,300093,News Time TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Bengali,Brand Value Communications
-379,301445,Jan TV,128,Jan TV,matched_in_order,authorized_playable,396p,News,Hindi,CSL Infomedia
-380,300036,DD Rajasthan,129,DD Rajasthan,matched_in_order,authorized_playable,576p,Entertainment,Hindi,DD
+379,301445,Jan TV,150,Jan TV,matched_in_order,authorized_playable,396p,News,Hindi,CSL Infomedia
+380,300036,DD Rajasthan,151,DD Rajasthan,matched_in_order,authorized_playable,576p,Entertainment,Hindi,DD
 381,301883,DA News Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Chhattisgarh Real Estate And Media House Pvt Ltd
-382,301352,Salaam TV,130,Salaam TV,matched_in_order,authorized_playable,unknown,News,Urdu,Zee News ZMCL
-383,300053,Channel Win,131,Channel WIN,matched_in_order,authorized_playable,unknown,Devotional,Urdu,Win TV Pvt Ltd.
-384,300144,Gulistan News,132,Gulistan News,matched_in_order,authorized_playable,480p,News,Hindi,Gulistan TV Network
-385,301419,JK 24x7 News,133,JK 24x7 News,matched_in_order,authorized_playable,720p,News,Hindi,JK Channel Pvt Ltd
-386,301427,Aastha Gujarati,134,Aastha Gujarati,matched_in_order,authorized_playable,480p,Devotional,Gujarati,Vedic Broadcasting
-387,301377,DD Urdu,135,DD Urdu,matched_in_order,authorized_playable,576p,Entertainment,Urdu,DD
-388,301546,Colors Marathi HD,136,Colors Marathi HD,matched_in_order,authorized_playable,720p,Entertainment,Marathi,JioStar
+382,301352,Salaam TV,152,Salaam TV,matched_in_order,authorized_playable,unknown,News,Urdu,Zee News ZMCL
+383,300053,Channel Win,153,Channel WIN,matched_in_order,authorized_playable,unknown,Devotional,Urdu,Win TV Pvt Ltd.
+384,300144,Gulistan News,154,Gulistan News,matched_in_order,authorized_playable,480p,News,Hindi,Gulistan TV Network
+385,301419,JK 24x7 News,155,JK 24x7 News,matched_in_order,authorized_playable,720p,News,Hindi,JK Channel Pvt Ltd
+386,301427,Aastha Gujarati,156,Aastha Gujarati,matched_in_order,authorized_playable,480p,Devotional,Gujarati,Vedic Broadcasting
+387,301377,DD Urdu,157,DD Urdu,matched_in_order,authorized_playable,576p,Entertainment,Urdu,DD
+388,301546,Colors Marathi HD,158,Colors Marathi HD,matched_in_order,authorized_playable,720p,Entertainment,Marathi,JioStar
 389,304132,Colors Marathi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Marathi,JioStar
-390,300320,Zee Marathi HD,137,Zee Marathi HD,matched_in_order,authorized_playable,720p,Entertainment,Marathi,Zee Entertainment
+390,300320,Zee Marathi HD,159,Zee Marathi HD,matched_in_order,authorized_playable,720p,Entertainment,Marathi,Zee Entertainment
 391,304092,Zee Marathi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Marathi,Zee Entertainment
-392,302091,Star Pravah HD,138,Star Pravah HD,matched_in_order,authorized_playable,unknown,Entertainment,Marathi,JioStar
+392,302091,Star Pravah HD,160,Star Pravah HD,matched_in_order,authorized_playable,unknown,Entertainment,Marathi,JioStar
 393,302090,Star Pravah,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Marathi,JioStar
 394,301169,News18 Delhi NCR / Jammu / Kashmir,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Urdu,Network18
 395,300397,Zee Yuva,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Marathi,Zee Entertainment
@@ -398,112 +398,112 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 397,304150,Mr. Bean,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,Runn Media
 398,301437,Saga Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Punjabi,Unisys
 399,304159,Sun Marathi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Marathi,Sun
-400,301528,Hi Dost!,139,Hi Dost!,matched_in_order,authorized_playable,576p,Entertainment,English,Travel XP
+400,301528,Hi Dost!,161,Hi Dost!,matched_in_order,authorized_playable,576p,Entertainment,English,Travel XP
 401,301325,Animax,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,Animax
 402,301486,BSTV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,SRS Media (P) Ltd.
 403,304091,Zee Talkies HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Marathi,Zee Entertainment
 404,300351,Zee Talkies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Marathi,Zee Entertainment
 405,302094,Star Pravah Pictures HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Marathi,JioStar
 406,302102,Pravah Pictures,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Marathi,JioStar
-407,301206,Shemaroo Marathi Bana,140,Shemaroo Marathi Bana,matched_in_order,authorized_playable,720p,Movies,Marathi,Shemaroo
+407,301206,Shemaroo Marathi Bana,162,Shemaroo Marathi Bana,matched_in_order,authorized_playable,720p,Movies,Marathi,Shemaroo
 408,300143,Samachar Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Curesta Global
 409,301439,Sikh Ratnavali,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Punjabi,Unisys
-410,300057,ABP Majha,141,ABP Majha,matched_in_order,authorized_playable,576p,News,Marathi,ABP
-411,301055,News18 Marathi,142,News18 Marathi,matched_in_order,authorized_playable,1080p,News,Marathi,Network18
+410,300057,ABP Majha,163,ABP Majha,matched_in_order,authorized_playable,576p,News,Marathi,ABP
+411,301055,News18 Marathi,164,News18 Marathi,matched_in_order,authorized_playable,1080p,News,Marathi,Network18
 412,302148,Gomantak TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Marathi,Others
-413,301342,Zee 24 Taas,143,Zee 24 Taas,matched_in_order,authorized_playable,unknown,News,Marathi,Zee News ZMCL
-414,300094,Saam Tv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Marathi,Sakal Media
-415,301513,Jai Maharashtra,144,Jai Maharashtra,matched_in_order,authorized_playable,396p,News,Marathi,SAHANA FILMS
-416,301135,TV9 Marathi,145,TV9 Marathi,matched_in_order,authorized_playable,1080p,News,Marathi,TV9
+413,301342,Zee 24 Taas,165,Zee 24 Taas,matched_in_order,authorized_playable,unknown,News,Marathi,Zee News ZMCL
+414,300094,Saam Tv,166,Saam TV,matched_in_order,authorized_playable,576p,News,Marathi,Sakal Media
+415,301513,Jai Maharashtra,167,Jai Maharashtra,matched_in_order,authorized_playable,396p,News,Marathi,SAHANA FILMS
+416,301135,TV9 Marathi,168,TV9 Marathi,matched_in_order,authorized_playable,1080p,News,Marathi,TV9
 417,301629,Lokshahi Marathi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Marathi,Swaraj Marathi Broadcasting
-418,301608,Pudhari News,146,Pudhari News,matched_in_order,authorized_playable,720p,News,Marathi,Pudhari Publications
-419,301789,NDTV Marathi,147,NDTV Marathi,matched_in_order,authorized_playable,1080p,News,Marathi,NDTV
+418,301608,Pudhari News,169,Pudhari News,matched_in_order,authorized_playable,720p,News,Marathi,Pudhari Publications
+419,301789,NDTV Marathi,170,NDTV Marathi,matched_in_order,authorized_playable,1080p,News,Marathi,NDTV
 420,300095,DD Sahayadri,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Marathi,DD
-421,300117,Sangeet Marathi,148,Sangeet Marathi,matched_in_order,authorized_playable,576p,Music,Marathi,Media Worldwide Limited
+421,300117,Sangeet Marathi,171,Sangeet Marathi,matched_in_order,authorized_playable,576p,Music,Marathi,Media Worldwide Limited
 422,304275,Jallosh,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Marathi,Everest Entertainment LLP
-423,304180,R Plus Gold,149,R Plus Gold,matched_in_order,authorized_playable,1080p,Entertainment,Bengali,Rahul Springs
-424,304105,Zee Bangla HD,150,Zee Bangla HD,matched_in_order,authorized_playable,720p,Entertainment,Bengali,Zee Entertainment
+423,304180,R Plus Gold,172,R Plus Gold,matched_in_order,authorized_playable,1080p,Entertainment,Bengali,Rahul Springs
+424,304105,Zee Bangla HD,173,Zee Bangla HD,matched_in_order,authorized_playable,720p,Entertainment,Bengali,Zee Entertainment
 425,300323,Zee Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,Zee Entertainment
-426,304131,Cine Jomjomat,151,Cine Jomjomat,matched_in_order,authorized_playable,1080p,Entertainment,Bengali,Angel Digital
-427,301972,Star Jalsha HD,152,Star Jalsha HD,matched_in_order,authorized_playable,unknown,Entertainment,Bengali,JioStar
+426,304131,Cine Jomjomat,174,Cine Jomjomat,matched_in_order,authorized_playable,1080p,Entertainment,Bengali,Angel Digital
+427,301972,Star Jalsha HD,175,Star Jalsha HD,matched_in_order,authorized_playable,unknown,Entertainment,Bengali,JioStar
 428,302100,Star Jalsha,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,JioStar
 429,304206,akhon Kolkata Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,AKHON KOLKATA MEDIA AND PRODUCTION
 430,300263,Sony Aath,,,excluded_unavailable_stream,stream_unavailable (Network error: timed out),unavailable,Entertainment,Bengali,Sony
 431,304162,Sun Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,Sun
 432,300096,Aakash Aath,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,SKYB (Bangla) (P) Ltd.
-433,302142,ZB Cinema,153,ZB Cinema,matched_in_order,authorized_playable,1080p,Movies,Bengali,ZILLAR BARTA
+433,302142,ZB Cinema,176,ZB Cinema,matched_in_order,authorized_playable,1080p,Movies,Bengali,ZILLAR BARTA
 434,302096,Jalsha Movies HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Bengali,JioStar
 435,301992,Jalsha Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Bengali,JioStar
 436,300301,Zee Bangla Sonar,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Bengali,Zee Entertainment
 437,301386,Colors Bangla Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Bengali,JioStar
 438,304177,TV5 Chefs,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,French,Catvision
 439,304176,TV5 Voyage,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,French,Catvision
-440,301394,Vaanavil TV,154,Vaanavil TV,matched_in_order,authorized_playable,360p,Entertainment,Tamil,Mayajaal Entertainment
-441,300137,CVR News,155,CVR News,matched_in_order,authorized_playable,1080p,News,Telugu,Image Broadcasting India
-442,301398,CVR Health,156,CVR Health,matched_in_order,authorized_playable,1080p,Infotainment,Telugu,Image Broadcasting India
+440,301394,Vaanavil TV,177,Vaanavil TV,matched_in_order,authorized_playable,360p,Entertainment,Tamil,Mayajaal Entertainment
+441,300137,CVR News,178,CVR News,matched_in_order,authorized_playable,1080p,News,Telugu,Image Broadcasting India
+442,301398,CVR Health,179,CVR Health,matched_in_order,authorized_playable,1080p,Infotainment,Telugu,Image Broadcasting India
 443,301399,Euro News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Catvision
 444,300157,MKN News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sofiya Entertainment
 445,304247,Vietnam Today,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,CATVISION LTD
-446,301402,News11,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Brahmaputra Tele-Productions
+446,301402,News11,180,News 11,matched_in_order,authorized_playable,576p,News,Hindi,Brahmaputra Tele-Productions
 447,301403,GoodNews Channel,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,GoodNews Television
-448,301777,Rongeen TV,157,Rongeen TV,matched_in_order,authorized_playable,720p,Entertainment,Bengali,Biswas media solutions
-449,301410,HNN 24x7,158,HNN 24x7,matched_in_order,authorized_playable,720p,News,Hindi,Shiva Media Network
-450,300090,ABP Ananda,159,ABP Ananda,matched_in_order,authorized_playable,1080p,News,Bengali,ABP
-451,301418,Shubhsandesh TV,160,Shubhsandesh TV,matched_in_order,authorized_playable,576p,Devotional,Hindi,GoodNews Television
-452,301356,Zee 24 Ghanta,161,Zee 24 Ghanta,matched_in_order,authorized_playable,unknown,News,Bengali,Zee News ZMCL
-453,301235,Kolkata TV,162,Kolkata TV,matched_in_order,authorized_playable,1080p,News,Bengali,RP Tech Vision
-454,300293,News18 Bangla,163,News18 Bangla,matched_in_order,authorized_playable,1080p,News,Bengali,Network18
-455,301139,TV9 Bangla,164,TV9 Bangla,matched_in_order,authorized_playable,1080p,News,Bengali,TV9
+448,301777,Rongeen TV,181,Rongeen TV,matched_in_order,authorized_playable,720p,Entertainment,Bengali,Biswas media solutions
+449,301410,HNN 24x7,182,HNN 24x7,matched_in_order,authorized_playable,720p,News,Hindi,Shiva Media Network
+450,300090,ABP Ananda,183,ABP Ananda,matched_in_order,authorized_playable,1080p,News,Bengali,ABP
+451,301418,Shubhsandesh TV,184,Shubhsandesh TV,matched_in_order,authorized_playable,576p,Devotional,Hindi,GoodNews Television
+452,301356,Zee 24 Ghanta,185,Zee 24 Ghanta,matched_in_order,authorized_playable,unknown,News,Bengali,Zee News ZMCL
+453,301235,Kolkata TV,186,Kolkata TV,matched_in_order,authorized_playable,1080p,News,Bengali,RP Tech Vision
+454,300293,News18 Bangla,187,News18 Bangla,matched_in_order,authorized_playable,1080p,News,Bengali,Network18
+455,301139,TV9 Bangla,188,TV9 Bangla,matched_in_order,authorized_playable,1080p,News,Bengali,TV9
 456,304238,Channel Vision,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,Channel Vision
-457,300630,Ctvn Akd Plus,165,CTVN AKD Plus,matched_in_order,authorized_playable,1080p,News,Bengali,Calcutta Television Network
+457,300630,Ctvn Akd Plus,189,CTVN AKD Plus,matched_in_order,authorized_playable,1080p,News,Bengali,Calcutta Television Network
 458,300631,Calcutta News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Bengali,Calcutta Television Network
-459,301428,Aastha Kannada,166,Aastha Kannada,matched_in_order,authorized_playable,480p,Devotional,Kannada,Vedic Broadcasting
-460,300517,News live Bangla,167,News Live Bangla,matched_in_order,authorized_playable,576p,News,Bengali,Pride East Entertainments Pvt. Ltd.
-461,301431,RT India,168,RT India,matched_in_order,authorized_playable,1080p,News,English,TV-Novosti
-462,301434,YRF Music,169,YRF Music,matched_in_order,authorized_playable,1080p,Music,Hindi,Unisys
+459,301428,Aastha Kannada,190,Aastha Kannada,matched_in_order,authorized_playable,480p,Devotional,Kannada,Vedic Broadcasting
+460,300517,News live Bangla,191,News Live Bangla,matched_in_order,authorized_playable,576p,News,Bengali,Pride East Entertainments Pvt. Ltd.
+461,301431,RT India,192,RT India,matched_in_order,authorized_playable,1080p,News,English,TV-Novosti
+462,301434,YRF Music,193,YRF Music,matched_in_order,authorized_playable,1080p,Music,Hindi,Unisys
 463,301435,Ghaint Punjab,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Punjabi,Unisys
-464,301375,DD Bangla,170,DD Bangla,matched_in_order,authorized_playable,576p,Entertainment,Bengali,DD
-465,300121,Sangeet Bangla,171,Sangeet Bangla,matched_in_order,authorized_playable,576p,Music,Bengali,Media Worldwide Limited
-466,301443,Sangeet Bhojpuri,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Bhojpuri,Media Worldwide Limited
-467,301444,mh1 (Music),172,Mh 1 Music,matched_in_order,authorized_playable,1080p,Music,Punjabi,MH One TV Network
-468,302143,ZB Music,173,ZB Music,matched_in_order,authorized_playable,1080p,Music,Bengali,ZILLAR BARTA
+464,301375,DD Bangla,194,DD Bangla,matched_in_order,authorized_playable,576p,Entertainment,Bengali,DD
+465,300121,Sangeet Bangla,195,Sangeet Bangla,matched_in_order,authorized_playable,576p,Music,Bengali,Media Worldwide Limited
+466,301443,Sangeet Bhojpuri,196,Sangeet Bhojpuri,matched_in_order,authorized_playable,576p,Music,Bhojpuri,Media Worldwide Limited
+467,301444,mh1 (Music),197,Mh 1 Music,matched_in_order,authorized_playable,1080p,Music,Punjabi,MH One TV Network
+468,302143,ZB Music,198,ZB Music,matched_in_order,authorized_playable,1080p,Music,Bengali,ZILLAR BARTA
 469,301447,Digishala,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Gujarati,Others
 470,301450,Sanatan TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Pioneer Ventures
 471,301451,FM News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Pioneer Ventures
 472,302709,STV Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Bengali,Subidha Enterprises
-473,304260,SongDew TV,174,Songdew TV,matched_in_order,authorized_playable,720p,Music,Hindi,Songdew Media
+473,304260,SongDew TV,199,Songdew TV,matched_in_order,authorized_playable,720p,Music,Hindi,Songdew Media
 474,301460,35mm,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Sristi Television
-475,301461,Sristi TV,175,Sristi TV,matched_in_order,authorized_playable,1080p,Infotainment,Bengali,Sristi Television
-476,301464,Moon TV,176,Moon TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,Moon Vision
+475,301461,Sristi TV,200,Sristi TV,matched_in_order,authorized_playable,1080p,Infotainment,Bengali,Sristi Television
+476,301464,Moon TV,201,Moon TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,Moon Vision
 477,304102,Zee Telugu HD,,,excluded_unavailable_stream,stream_unavailable (Variant playlist HTTP 404),unavailable,Entertainment,Telugu,Zee Entertainment
 478,300348,Zee Telugu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,Zee Entertainment
 479,304174,Sun Gemini HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,Sun
-480,304188,Sun Gemini,177,Sun Gemini,matched_in_order,authorized_playable,unknown,Entertainment,Telugu,Sun
-481,301469,U Bangla,178,U Bangla,matched_in_order,authorized_playable,1080p,Infotainment,Bengali,Uma Media & Production
-482,301986,Star Maa HD,179,Star Maa HD,matched_in_order,authorized_playable,unknown,Entertainment,Telugu,JioStar
+480,304188,Sun Gemini,202,Sun Gemini,matched_in_order,authorized_playable,unknown,Entertainment,Telugu,Sun
+481,301469,U Bangla,203,U Bangla,matched_in_order,authorized_playable,1080p,Infotainment,Bengali,Uma Media & Production
+482,301986,Star Maa HD,204,Star Maa HD,matched_in_order,authorized_playable,unknown,Entertainment,Telugu,JioStar
 483,302110,Star Maa,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,JioStar
 484,301701,ETV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,Eenadu Television ETV
-485,301698,ETV Telugu,180,ETV Telugu HD,matched_in_order,authorized_playable,1080p,Entertainment,Telugu,Eenadu Television ETV
-486,304249,TeluguOne,181,Telugu One,matched_in_order,authorized_playable,unknown,Entertainment,Telugu,ObjectOne Information
+485,301698,ETV Telugu,205,ETV Telugu HD,matched_in_order,authorized_playable,1080p,Entertainment,Telugu,Eenadu Television ETV
+486,304249,TeluguOne,206,Telugu One,matched_in_order,authorized_playable,unknown,Entertainment,Telugu,ObjectOne Information
 487,304158,Sun Gemini Life,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,Sun
-488,301702,ETV Plus HD,182,ETV Plus,matched_in_order,authorized_playable,1080p,Entertainment,Telugu,Eenadu Television ETV
+488,301702,ETV Plus HD,207,ETV Plus,matched_in_order,authorized_playable,1080p,Entertainment,Telugu,Eenadu Television ETV
 489,301700,ETV Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,Eenadu Television ETV
 490,301482,Brave TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,KHK Sports India
 491,304182,FIA TCR World Tour,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Icarus Sports
 492,304200,Padel Time TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Padeltime.TV
 493,301172,Vissa,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Telugu,Raj
-494,301476,Studio Yuva,183,Studio Yuva,matched_in_order,authorized_playable,396p,Entertainment,Telugu,Ganesh Digital Networks
+494,301476,Studio Yuva,208,Studio Yuva,matched_in_order,authorized_playable,396p,Entertainment,Telugu,Ganesh Digital Networks
 495,300129,Vanitha,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Telugu,Rachana Television
-496,301852,Mahaa Max,184,Mahaa Max,matched_in_order,authorized_playable,396p,Entertainment,Telugu,Monica Broadcasting
+496,301852,Mahaa Max,209,Mahaa Max,matched_in_order,authorized_playable,396p,Entertainment,Telugu,Monica Broadcasting
 497,304171,Sun Gemini Movies HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,Sun
 498,304186,Sun Gemini Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,Sun
-499,301978,Star Maa Movies HD,185,Star Maa Movies HD,matched_in_order,authorized_playable,unknown,Movies,Telugu,JioStar
+499,301978,Star Maa Movies HD,210,Star Maa Movies HD,matched_in_order,authorized_playable,unknown,Movies,Telugu,JioStar
 500,301985,Star Maa Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,JioStar
 501,302001,Star Maa Gold,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,JioStar
-502,301499,Aaj Ki Khabar,186,Aaj Ki Khabar,matched_in_order,authorized_playable,1080p,News,Hindi,Swastik Transmedia Services
+502,301499,Aaj Ki Khabar,211,Aaj Ki Khabar,matched_in_order,authorized_playable,1080p,News,Hindi,Swastik Transmedia Services
 503,304099,Zee Cinemalu HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,Zee Entertainment
 504,300346,Zee Cinemalu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,Zee Entertainment
-505,301703,ETV Cinema HD,187,ETV Cinema,matched_in_order,authorized_playable,1080p,Movies,Telugu,Eenadu Television ETV
+505,301703,ETV Cinema HD,212,ETV Cinema,matched_in_order,authorized_playable,1080p,Movies,Telugu,Eenadu Television ETV
 506,301694,ETV Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Telugu,Eenadu Television ETV
 507,304163,Sun Gemini Comedy,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Comedy,Telugu,Sun
 508,304181,ducktv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Kids,English,Mega Max
@@ -513,46 +513,46 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 512,302121,Star Sports 2 Telugu HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Telugu,JioStar
 513,304029,Star Sports 2 Telugu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Telugu,JioStar
 514,301739,Sony Sports Ten 4 Telugu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Telugu,Sony
-515,301696,ETV Life,188,ETV Life,matched_in_order,authorized_playable,1080p,Infotainment,Telugu,Eenadu Television ETV
+515,301696,ETV Life,213,ETV Life,matched_in_order,authorized_playable,1080p,Infotainment,Telugu,Eenadu Television ETV
 516,301636,Tamilan Television,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,Tamilan Kalai Koodam
-517,301637,Public First,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,India First Communication
-518,300140,i News,189,INews,matched_in_order,authorized_playable,576p,News,Telugu,Udbhav Media
-519,300066,Sakshi tv,190,Sakshi TV,matched_in_order,authorized_playable,1080p,News,Telugu,Indira Television
-520,301697,ETV Andhra Pradesh,191,ETV Andhra Pradesh,matched_in_order,authorized_playable,1080p,News,Telugu,Eenadu Television ETV
-521,300458,TV5 News,192,TV5 News,matched_in_order,authorized_playable,576p,News,Telugu,Shreya Broadcasting
-522,301138,TV9 Telugu,193,TV9 Telugu,matched_in_order,authorized_playable,1080p,News,Telugu,TV9
-523,300077,NTV Telugu,194,NTV Telugu,matched_in_order,authorized_playable,1080p,News,Telugu,Rachana Television
+517,301637,Public First,214,Public First,matched_in_order,authorized_playable,unknown,News,Hindi,India First Communication
+518,300140,i News,215,INews,matched_in_order,authorized_playable,576p,News,Telugu,Udbhav Media
+519,300066,Sakshi tv,216,Sakshi TV,matched_in_order,authorized_playable,1080p,News,Telugu,Indira Television
+520,301697,ETV Andhra Pradesh,217,ETV Andhra Pradesh,matched_in_order,authorized_playable,1080p,News,Telugu,Eenadu Television ETV
+521,300458,TV5 News,218,TV5 News,matched_in_order,authorized_playable,576p,News,Telugu,Shreya Broadcasting
+522,301138,TV9 Telugu,219,TV9 Telugu,matched_in_order,authorized_playable,1080p,News,Telugu,TV9
+523,300077,NTV Telugu,220,NTV Telugu,matched_in_order,authorized_playable,1080p,News,Telugu,Rachana Television
 524,300086,ABN Andhra Jyothy,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Telugu,Aamoda Broadcasting Company
-525,300087,T News,195,T News,matched_in_order,authorized_playable,576p,News,Telugu,Telangana Broadcasting
-526,300125,V6 News,196,V6 News,matched_in_order,authorized_playable,720p,News,Telugu,VIL Media
-527,301699,ETV Telangana,197,ETV Telangana,matched_in_order,authorized_playable,1080p,News,Telugu,Eenadu Television ETV
+525,300087,T News,221,T News,matched_in_order,authorized_playable,576p,News,Telugu,Telangana Broadcasting
+526,300125,V6 News,222,V6 News,matched_in_order,authorized_playable,720p,News,Telugu,VIL Media
+527,301699,ETV Telangana,223,ETV Telangana,matched_in_order,authorized_playable,1080p,News,Telugu,Eenadu Television ETV
 528,300085,HM TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Telugu,Hyderabad Media House
-529,300084,Raj News Telugu,198,Raj News Telugu,matched_in_order,authorized_playable,576p,News,Telugu,Raj
-530,300152,10 TV,199,10 TV,matched_in_order,authorized_playable,720p,News,Telugu,Spoorthi Communications
+529,300084,Raj News Telugu,224,Raj News Telugu,matched_in_order,authorized_playable,576p,News,Telugu,Raj
+530,300152,10 TV,225,10 TV,matched_in_order,authorized_playable,720p,News,Telugu,Spoorthi Communications
 531,301306,Swatantra News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Telugu,Ascendas Broadcasting
 532,301551,Atmadarshan TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Atmadarshan Foundation
 533,301363,Prime9 Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Telugu,Samhitha Broadcasting
-534,301518,Big TV,200,BIG TV,matched_in_order,authorized_playable,1080p,News,Telugu,Pravasa Media
-535,301630,Mahaa News,201,Mahaa News,matched_in_order,authorized_playable,1080p,News,Telugu,Monica Broadcasting
+534,301518,Big TV,226,BIG TV,matched_in_order,authorized_playable,1080p,News,Telugu,Pravasa Media
+535,301630,Mahaa News,227,Mahaa News,matched_in_order,authorized_playable,1080p,News,Telugu,Monica Broadcasting
 536,301557,22Scope News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,22Scope Productions
-537,301705,Zee Telugu News,202,Zee Telugu News,matched_in_order,authorized_playable,1080p,News,Telugu,Zee News ZMCL
-538,300101,DD Saptagiri,203,DD Saptagiri,matched_in_order,authorized_playable,576p,Entertainment,Telugu,DD
+537,301705,Zee Telugu News,228,Zee Telugu News,matched_in_order,authorized_playable,1080p,News,Telugu,Zee News ZMCL
+538,300101,DD Saptagiri,229,DD Saptagiri,matched_in_order,authorized_playable,576p,Entertainment,Telugu,DD
 539,301566,KCM,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,Animax
 540,304172,Sun Gemini Music HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Telugu,Sun
 541,304194,Sun Gemini Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Telugu,Sun
-542,301695,ETV Music,204,ETV Music,matched_in_order,authorized_playable,1080p,Music,Telugu,Eenadu Television ETV
+542,301695,ETV Music,230,ETV Music,matched_in_order,authorized_playable,1080p,Music,Telugu,Eenadu Television ETV
 543,301996,Star Maa Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Telugu,JioStar
-544,300118,Raj Musix Telugu,205,Raj Musix Telugu,matched_in_order,authorized_playable,576p,Music,Telugu,Raj
+544,300118,Raj Musix Telugu,231,Raj Musix Telugu,matched_in_order,authorized_playable,576p,Music,Telugu,Raj
 545,301575,Vedant Ras Swar Shree,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Holistic broadcasting INC
 546,301361,Bhakti TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Rachana Television
-547,300055,Subhavaartha TV,206,Subhavaartha TV,matched_in_order,authorized_playable,576p,Devotional,Telugu,GoodNews Television
-548,300529,Hindu Dharmam,207,Hindu Dharmam,matched_in_order,authorized_playable,720p,Devotional,Telugu,Shreya Broadcasting
-549,301424,Calvary TV,208,Calvary TV,matched_in_order,authorized_playable,576p,Devotional,Telugu,Christu Krupa Broadcasting
-550,301601,99 TV,209,99TV,matched_in_order,authorized_playable,576p,News,Telugu,Sky News Media
-551,301606,NK TV Bangla,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Bengali,NK Power & Infrastructure
+547,300055,Subhavaartha TV,232,Subhavaartha TV,matched_in_order,authorized_playable,576p,Devotional,Telugu,GoodNews Television
+548,300529,Hindu Dharmam,233,Hindu Dharmam,matched_in_order,authorized_playable,720p,Devotional,Telugu,Shreya Broadcasting
+549,301424,Calvary TV,234,Calvary TV,matched_in_order,authorized_playable,576p,Devotional,Telugu,Christu Krupa Broadcasting
+550,301601,99 TV,235,99TV,matched_in_order,authorized_playable,576p,News,Telugu,Sky News Media
+551,301606,NK TV Bangla,236,NK TV Bangla,matched_in_order,authorized_playable,720p,News,Bengali,NK Power & Infrastructure
 552,304175,Sun TV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Sun
 553,304189,Sun TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Sun
-554,301609,Punjabi Hits,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,Music,Punjabi,BPL Media
+554,301609,Punjabi Hits,237,Punjabi Hits,matched_in_order,authorized_playable,1080p,Music,Punjabi,BPL Media
 555,304157,Sun Life,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Sun
 556,302085,Star Vijay HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,JioStar
 557,302093,Star Vijay,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,JioStar
@@ -561,24 +561,24 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 560,300313,Zee Tamil,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Zee Entertainment
 561,302095,Vijay Super HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,JioStar
 562,301997,Vijay Super,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Tamil,JioStar
-563,301155,Colors Tamil HD,210,Colors Tamil HD,matched_in_order,authorized_playable,720p,Entertainment,Tamil,JioStar
+563,301155,Colors Tamil HD,238,Colors Tamil HD,matched_in_order,authorized_playable,720p,Entertainment,Tamil,JioStar
 564,304055,Roja TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Others
 565,301515,R Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Bengali,Republic
 566,301887,Jaya TV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Mavis Satcom Jaya TV
-567,300180,Kalaignar TV,211,Kalaignar TV,matched_in_order,authorized_playable,396p,Entertainment,Tamil,Kalaignar TV
-568,301190,Raj TV,212,Raj TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Raj
+567,300180,Kalaignar TV,239,Kalaignar TV,matched_in_order,authorized_playable,396p,Entertainment,Tamil,Kalaignar TV
+568,301190,Raj TV,240,Raj TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Raj
 569,301586,D Tamil,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Tamil,discovery networks
-570,301189,Raj Digital Plus,213,Raj Digital Plus,matched_in_order,authorized_playable,1080p,Movies,Tamil,Raj
+570,301189,Raj Digital Plus,241,Raj Digital Plus,matched_in_order,authorized_playable,1080p,Movies,Tamil,Raj
 571,304061,Discovery Tamil,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Tamil,discovery networks
 572,304135,Colors Tamil,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,JioStar
 573,304281,Sony Vizha,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Sony
-574,300114,Vasanth TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Vasant & Co Media
-575,300100,Polimer TV,214,Polimer TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,Polimer
-576,300102,Makkal TV,215,Makkal TV,matched_in_order,authorized_playable,360p,Entertainment,Tamil,Makkal Tholai
-577,301223,Peppers TV,216,Peppers TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,N&D Communications
-578,300161,Vendhar TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,TRAC Media
+574,300114,Vasanth TV,242,Vasanth TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,Vasant & Co Media
+575,300100,Polimer TV,243,Polimer TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,Polimer
+576,300102,Makkal TV,244,Makkal TV,matched_in_order,authorized_playable,360p,Entertainment,Tamil,Makkal Tholai
+577,301223,Peppers TV,245,Peppers TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,N&D Communications
+578,300161,Vendhar TV,246,Vendhar TV,matched_in_order,authorized_playable,576p,Entertainment,Tamil,TRAC Media
 579,301178,Puthu Yugam,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,New Era Media
-580,301693,MK Six,217,MK Six,matched_in_order,authorized_playable,720p,Entertainment,Tamil,Madurai Krishna Network
+580,301693,MK Six,247,MK Six,matched_in_order,authorized_playable,720p,Entertainment,Tamil,Madurai Krishna Network
 581,304170,KTV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Tamil,Sun
 582,304192,KTV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Tamil,Sun
 583,304054,Roja Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Tamil,Others
@@ -592,18 +592,18 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 591,304030,Star Sports 2 Tamil,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Tamil,JioStar
 592,301141,TravelXP Tamil,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Tamil,Travel XP
 593,300092,Puthiya Thalaimurai,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Tamil,New Generation Media
-594,300151,Thanthi TV,218,Thanthi TV,matched_in_order,authorized_playable,720p,News,Tamil,Metronation Chennai Television
+594,300151,Thanthi TV,248,Thanthi TV,matched_in_order,authorized_playable,720p,News,Tamil,Metronation Chennai Television
 595,301888,Jaya Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,Mavis Satcom Jaya TV
 596,304155,Sun News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,Sun
-597,300091,News7 Tamil,219,News 7 Tamil,matched_in_order,authorized_playable,576p,News,Tamil,Alliance Broadcasting
-598,300070,Polimer News,220,Polimer News,matched_in_order,authorized_playable,576p,News,Tamil,Polimer
-599,300279,News18 Tamil Nadu,221,News18 Tamil Nadu,matched_in_order,authorized_playable,1080p,News,Tamil,Network18
-600,300089,Sathiyam TV,222,Sathiyam TV,matched_in_order,authorized_playable,720p,News,Tamil,Sathiyam Media Vision
+597,300091,News7 Tamil,249,News 7 Tamil,matched_in_order,authorized_playable,576p,News,Tamil,Alliance Broadcasting
+598,300070,Polimer News,250,Polimer News,matched_in_order,authorized_playable,576p,News,Tamil,Polimer
+599,300279,News18 Tamil Nadu,251,News18 Tamil Nadu,matched_in_order,authorized_playable,1080p,News,Tamil,Network18
+600,300089,Sathiyam TV,252,Sathiyam TV,matched_in_order,authorized_playable,720p,News,Tamil,Sathiyam Media Vision
 601,300148,Malaimurasu Seithigal,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,Chennai Murasu
 602,304290,ABP Nadu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,ABP
-603,300507,News J,223,News J,matched_in_order,authorized_playable,576p,News,Tamil,Mantaro Network
-604,301474,News Tamil 24x7,224,News Tamil 24x7,matched_in_order,authorized_playable,1080p,News,Tamil,Splus Media
-605,301719,Tamil Janam,225,Tamil Janam,matched_in_order,authorized_playable,720p,News,Tamil,Marudham Multimedia
+603,300507,News J,253,News J,matched_in_order,authorized_playable,576p,News,Tamil,Mantaro Network
+604,301474,News Tamil 24x7,254,News Tamil 24x7,matched_in_order,authorized_playable,1080p,News,Tamil,Splus Media
+605,301719,Tamil Janam,255,Tamil Janam,matched_in_order,authorized_playable,720p,News,Tamil,Marudham Multimedia
 606,300113,DD5 Podhigai,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,DD
 607,304173,Sun Music HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Tamil,Sun
 608,304190,Sun Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Tamil,Sun
@@ -611,76 +611,76 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 610,301191,Raj Musix,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Tamil,Raj
 611,302111,Vijay Takkar,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Tamil,JioStar
 612,301488,Jothi TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Tamil,Polimer
-613,304198,Nijam TV,226,Nijam TV,matched_in_order,authorized_playable,unknown,Devotional,Tamil,Baanaatec Multibiz
-614,301018,Madha TV,227,Madha TV,matched_in_order,authorized_playable,576p,Devotional,Tamil,Madha Media Renaissance
-615,301933,Angel TV,228,Angel TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Others
+613,304198,Nijam TV,256,Nijam TV,matched_in_order,authorized_playable,unknown,Devotional,Tamil,Baanaatec Multibiz
+614,301018,Madha TV,257,Madha TV,matched_in_order,authorized_playable,576p,Devotional,Tamil,Madha Media Renaissance
+615,301933,Angel TV,258,Angel TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Others
 616,300052,Nambikkai,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Tamil,GoodNews Television
 617,302147,Sri Naga Sai Mandir,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Tamil,Others
-618,304120,Village TV,229,Village TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Charis Vision
-619,301473,SVBC 2,230,SVBC 2,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Sri Venkateswara Bhakti Channel
+618,304120,Village TV,259,Village TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Charis Vision
+619,301473,SVBC 2,260,SVBC 2,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Sri Venkateswara Bhakti Channel
 620,304166,Sun Udaya HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,Sun
 621,304187,Sun Udaya,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,Sun
-622,301544,Colors Kannada HD,231,Colors Kannada HD,matched_in_order,authorized_playable,720p,Entertainment,Kannada,JioStar
+622,301544,Colors Kannada HD,261,Colors Kannada HD,matched_in_order,authorized_playable,720p,Entertainment,Kannada,JioStar
 623,304134,Colors Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,JioStar
 624,304183,NKR TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,DDNK Media
 625,301974,Star Suvarna HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,JioStar
 626,302080,Star Suvarna,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,JioStar
-627,304100,Zee Kannada HD,232,Zee Kannada HD,matched_in_order,authorized_playable,720p,Entertainment,Kannada,Zee Entertainment
+627,304100,Zee Kannada HD,262,Zee Kannada HD,matched_in_order,authorized_playable,720p,Entertainment,Kannada,Zee Entertainment
 628,300318,Zee Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,Zee Entertainment
-629,301175,Colors Super,233,Colors Super,matched_in_order,authorized_playable,396p,Entertainment,Kannada,JioStar
-630,301253,Siri Kannada,234,Siri Kannada,matched_in_order,authorized_playable,720p,Entertainment,Kannada,Goldenmen Studios
+629,301175,Colors Super,263,Colors Super,matched_in_order,authorized_playable,396p,Entertainment,Kannada,JioStar
+630,301253,Siri Kannada,264,Siri Kannada,matched_in_order,authorized_playable,720p,Entertainment,Kannada,Goldenmen Studios
 631,304261,Namma TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,Katalysts Production
 632,304156,Sun Udaya Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Kannada,Sun
 633,304165,Sun Udaya Comedy,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Comedy,Kannada,Sun
 634,302081,Star Suvarna Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Kannada,JioStar
 635,301382,Colors Kannada Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Kannada,JioStar
 636,300488,Zee Power HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Kannada,Zee Entertainment
-637,301484,Public Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Kannada,Writemen Media
+637,301484,Public Movies,265,Public Movies,matched_in_order,authorized_playable,576p,Movies,Kannada,Writemen Media
 638,302118,Star Sports 1 Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Kannada,JioStar
 639,301993,Star Sports 2 Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Kannada,JioStar
 640,300526,News First,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Kannada,Olecom Media
-641,300061,TV9 Kannada,235,TV9 Kannada,matched_in_order,authorized_playable,1080p,News,Kannada,TV9
-642,301166,News18 Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Kannada,Network18
-643,300132,Public TV,236,Public TV,matched_in_order,authorized_playable,576p,News,Kannada,Writemen Media
-644,301118,Asianet Suvarna News,237,Asianet Suvarna News,matched_in_order,authorized_playable,1080p,News,Kannada,ASIANET
-645,301228,TV 5 Kannada,238,TV5 Kannada,matched_in_order,authorized_playable,720p,News,Kannada,Shreya Broadcasting
-646,300081,Raj News Kannada,239,Raj News Kannada,matched_in_order,authorized_playable,576p,News,Kannada,Raj
+641,300061,TV9 Kannada,266,TV9 Kannada,matched_in_order,authorized_playable,1080p,News,Kannada,TV9
+642,301166,News18 Kannada,267,News18 Kannada,matched_in_order,authorized_playable,1080p,News,Kannada,Network18
+643,300132,Public TV,268,Public TV,matched_in_order,authorized_playable,576p,News,Kannada,Writemen Media
+644,301118,Asianet Suvarna News,269,Asianet Suvarna News,matched_in_order,authorized_playable,1080p,News,Kannada,ASIANET
+645,301228,TV 5 Kannada,270,TV5 Kannada,matched_in_order,authorized_playable,720p,News,Kannada,Shreya Broadcasting
+646,300081,Raj News Kannada,271,Raj News Kannada,matched_in_order,authorized_playable,576p,News,Kannada,Raj
 647,301002,R Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Kannada,Republic
 648,301395,Power TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Kannada,Powersmart Media
 649,301378,Vistara News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Kannada,Vistara Media
-650,301389,Zee Kannada News,240,Zee Kannada News,matched_in_order,authorized_playable,unknown,News,Kannada,Zee News ZMCL
-651,304079,Guarantee News,241,Guarantee News,matched_in_order,authorized_playable,unknown,News,Kannada,Others
+650,301389,Zee Kannada News,272,Zee Kannada News,matched_in_order,authorized_playable,unknown,News,Kannada,Zee News ZMCL
+651,304079,Guarantee News,273,Guarantee News,matched_in_order,authorized_playable,unknown,News,Kannada,Others
 652,304230,Sampoorna News 24X7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Kannada,Sampoorna Info Media
 653,300105,DD9 chandana (kannada),,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Kannada,DD
 654,304167,Sun Udaya Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Kannada,Sun
-655,300128,Public Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Kannada,Writemen Media
+655,300128,Public Music,274,Public Music,matched_in_order,authorized_playable,576p,Music,Kannada,Writemen Media
 656,300150,Sri Sankara TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Kannada,Kamdhenu Telefilms
-657,301242,Ayush TV,242,Ayush TV,matched_in_order,authorized_playable,396p,Infotainment,Kannada,Ayush TV (P) Ltd
+657,301242,Ayush TV,275,Ayush TV,matched_in_order,authorized_playable,396p,Infotainment,Kannada,Ayush TV (P) Ltd
 658,301794,Bhakthi Siri,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Kannada,MITTA ADVERTISING
-659,301357,SVBC3,243,SVBC 3,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Sri Venkateswara Bhakti Channel
-660,301547,Colors Gujarati,244,Colors Gujarati,matched_in_order,authorized_playable,396p,Entertainment,Gujarati,JioStar
+659,301357,SVBC3,276,SVBC 3,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Sri Venkateswara Bhakti Channel
+660,301547,Colors Gujarati,277,Colors Gujarati,matched_in_order,authorized_playable,396p,Entertainment,Gujarati,JioStar
 661,301570,Adhyatam TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Others
-662,304293,The Bonus,245,The Bonus,matched_in_order,authorized_playable,1080p,News,Hindi,Amar Ujala
+662,304293,The Bonus,278,The Bonus,matched_in_order,authorized_playable,1080p,News,Hindi,Amar Ujala
 663,301597,Sadhna Gold,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Gujarati,Ishwar Media
 664,301607,Oye Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Desi Tashan TV & Print
 665,301383,Colors Gujarati Cinema,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Gujarati,JioStar
 666,304294,News World,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Digiana Industries
 667,301634,BhaktiSagar TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Sangeet Television Network
-668,301136,TV9 Gujarati,246,TV9 Gujarati,matched_in_order,authorized_playable,1080p,News,Gujarati,TV9
-669,300136,Sandesh News,247,Sandesh News,matched_in_order,authorized_playable,1080p,News,Gujarati,The Sandesh Limited
-670,300208,CNBC Bajar,248,CNBC Bajar,matched_in_order,authorized_playable,1080p,Business,Gujarati,Network18
+668,301136,TV9 Gujarati,279,TV9 Gujarati,matched_in_order,authorized_playable,1080p,News,Gujarati,TV9
+669,300136,Sandesh News,280,Sandesh News,matched_in_order,authorized_playable,1080p,News,Gujarati,The Sandesh Limited
+670,300208,CNBC Bajar,281,CNBC Bajar,matched_in_order,authorized_playable,1080p,Business,Gujarati,Network18
 671,304239,News Capital Market,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Business,Gujarati,NC 360 Broadcast
-672,301165,News 18 Gujarati,249,News18 Gujarati,matched_in_order,authorized_playable,1080p,News,Gujarati,Network18
-673,300073,ABP Asmita,250,ABP Asmita,matched_in_order,authorized_playable,720p,News,Gujarati,ABP
-674,300074,VTV News,251,VTV News,matched_in_order,authorized_playable,480p,News,Gujarati,Gujrat News Broadcasters
-675,301354,Zee 24 Kalak,252,Zee 24 Kalak,matched_in_order,authorized_playable,unknown,News,Gujarati,Zee News ZMCL
+672,301165,News 18 Gujarati,282,News18 Gujarati,matched_in_order,authorized_playable,1080p,News,Gujarati,Network18
+673,300073,ABP Asmita,283,ABP Asmita,matched_in_order,authorized_playable,720p,News,Gujarati,ABP
+674,300074,VTV News,284,VTV News,matched_in_order,authorized_playable,480p,News,Gujarati,Gujrat News Broadcasters
+675,301354,Zee 24 Kalak,285,Zee 24 Kalak,matched_in_order,authorized_playable,unknown,News,Gujarati,Zee News ZMCL
 676,301314,India News Gujarat,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Gujarati,Direct News Pvt Ltd
-677,301421,Mantavya News,253,Mantavya News,matched_in_order,authorized_playable,396p,News,Gujarati,Mantavya News
+677,301421,Mantavya News,286,Mantavya News,matched_in_order,authorized_playable,396p,News,Gujarati,Mantavya News
 678,301216,GUJARAT FIRST 24X7 NEWS,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Gujarati,Shree Siddhi Media
 679,301741,News Capital,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Gujarati,NC 360 Broadcast
-680,300106,DD Girnar,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Gujarati,DD
+680,300106,DD Girnar,,,excluded_unavailable_stream,stream_unavailable (Manifest HTTP 404),unavailable,Entertainment,Gujarati,DD
 681,301802,Garvi Gujarat Gujarati,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Gujarati,Garvi Gujarat Media Private Limited
-682,304003,Tarang TV,254,Tarang TV,matched_in_order,authorized_playable,720p,Entertainment,Odia,Odisha Television Network
+682,304003,Tarang TV,287,Tarang TV,matched_in_order,authorized_playable,720p,Entertainment,Odia,Odisha Television Network
 683,304236,JOJO TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Gujarati,JOJO LIMITED
 684,300341,Zee Sarthak,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Odia,Zee Entertainment
 685,301204,Sidharth TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Odia,Sidharth TV
@@ -693,143 +693,143 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 692,304002,OTV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Odia,Odisha Television Network
 693,301652,Dhoom Music Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Bengali,Brand Value Communications
 694,301653,Rupashi Bangla,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bengali,Brand Value Communications
-695,300108,Kanak News,255,Kanak News,matched_in_order,authorized_playable,396p,News,Odia,Eastern Media
-696,301654,Velicham TV,256,Velicham TV,matched_in_order,authorized_playable,404p,News,Tamil,Sound Telenetworks
-697,301170,News18 Odia,257,News18 Odia,matched_in_order,authorized_playable,1080p,News,Odia,Network18
-698,300135,Kalinga TV,258,Kalinga TV,matched_in_order,authorized_playable,720p,News,Odia,Kalinga Media & Entertainment
+695,300108,Kanak News,288,Kanak News,matched_in_order,authorized_playable,396p,News,Odia,Eastern Media
+696,301654,Velicham TV,289,Velicham TV,matched_in_order,authorized_playable,404p,News,Tamil,Sound Telenetworks
+697,301170,News18 Odia,290,News18 Odia,matched_in_order,authorized_playable,1080p,News,Odia,Network18
+698,300135,Kalinga TV,291,Kalinga TV,matched_in_order,authorized_playable,720p,News,Odia,Kalinga Media & Entertainment
 699,301780,NAXATRA SAMACHAR PLUS,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,N K Media Ventures Private Limited
-700,301194,Nandighosha TV,259,Nandighosha TV,matched_in_order,authorized_playable,396p,News,Odia,Nandighosha Network
-701,301248,Argus News,260,Argus News,matched_in_order,authorized_playable,396p,News,Odia,Pratham Broadcast India
-702,300133,Prameya News 7,261,Prameya News7,matched_in_order,authorized_playable,1080p,News,Odia,Summa Real Media
-703,300098,DD Odia,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Odia,DD
-704,304004,Tarang Music,262,Tarang Music,matched_in_order,authorized_playable,720p,Music,Odia,Odisha Television Network
+700,301194,Nandighosha TV,292,Nandighosha TV,matched_in_order,authorized_playable,396p,News,Odia,Nandighosha Network
+701,301248,Argus News,293,Argus News,matched_in_order,authorized_playable,396p,News,Odia,Pratham Broadcast India
+702,300133,Prameya News 7,294,Prameya News7,matched_in_order,authorized_playable,1080p,News,Odia,Summa Real Media
+703,300098,DD Odia,295,DD Odia,matched_in_order,authorized_playable,1080p,Entertainment,Odia,DD
+704,304004,Tarang Music,296,Tarang Music,matched_in_order,authorized_playable,720p,Music,Odia,Odisha Television Network
 705,301663,Sai Leela,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Sai Leela Devotainment
 706,304283,Mantra TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Skycast Media Network
 707,301671,VIP News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sharpline Network
 708,301672,News Hour,,,excluded_unavailable_stream,stream_unavailable (Manifest HTTP 404),unavailable,News,Hindi,Cimco Projects
 709,301673,News 360,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Telugu,See Media Services
-710,304008,Prarthana Life,263,Prarthana Life,matched_in_order,authorized_playable,720p,Devotional,Odia,Odisha Television Network
+710,304008,Prarthana Life,297,Prarthana Life,matched_in_order,authorized_playable,720p,Devotional,Odia,Odisha Television Network
 711,301202,Sidharth Bhakti,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Odia,Sidharth TV
 712,301809,Jay Jagannath,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Odia,Sidharth TV
 713,301677,Dharm Granth TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Dharmgranth Television
-714,304168,Sun Surya HD,264,Sun Surya HD,matched_in_order,authorized_playable,1080p,Entertainment,Malayalam,Sun
+714,304168,Sun Surya HD,298,Sun Surya HD,matched_in_order,authorized_playable,1080p,Entertainment,Malayalam,Sun
 715,304191,Sun Surya,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,Sun
-716,304214,Knock Bhakti,265,Knock Bhakti,matched_in_order,authorized_playable,1080p,Devotional,Punjabi,Spark Media
-717,301975,Asianet HD,266,Asianet HD,matched_in_order,authorized_playable,unknown,Entertainment,Malayalam,JioStar
+716,304214,Knock Bhakti,299,Knock Bhakti,matched_in_order,authorized_playable,1080p,Devotional,Punjabi,Spark Media
+717,301975,Asianet HD,300,Asianet HD,matched_in_order,authorized_playable,unknown,Entertainment,Malayalam,JioStar
 718,302101,Asianet,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,JioStar
 719,302109,Asianet Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,JioStar
 720,304104,Zee Keralam HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,Zee Entertainment
-721,301684,Valam TV,267,Valam TV,matched_in_order,authorized_playable,unknown,Devotional,Gujarati,Valam Media
+721,301684,Valam TV,301,Valam TV,matched_in_order,authorized_playable,unknown,Devotional,Gujarati,Valam Media
 722,301685,India TV Yoga Channel,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,India TV
 723,301686,India TV Aap Ki Adalat,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,India TV
-724,300156,Mazhavil Manorama HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,Malayala Manorama
-725,300079,Mazhavil Manorama,268,Mazhavil Manorama,matched_in_order,authorized_playable,480p,Entertainment,Malayalam,Malayala Manorama
-726,300103,Kairali TV,269,Kairali TV,matched_in_order,authorized_playable,720p,Entertainment,Malayalam,Malayalam Communications
-727,301687,India TV Speed News,270,India TV Speed News,matched_in_order,authorized_playable,1080p,News,Hindi,India TV
+724,300156,Mazhavil Manorama HD,302,Mazhavil Manorama,matched_in_order,authorized_playable,1080p,Entertainment,Malayalam,Malayala Manorama
+725,300079,Mazhavil Manorama,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,Malayala Manorama
+726,300103,Kairali TV,303,Kairali TV,matched_in_order,authorized_playable,720p,Entertainment,Malayalam,Malayalam Communications
+727,301687,India TV Speed News,304,India TV Speed News,matched_in_order,authorized_playable,1080p,News,Hindi,India TV
 728,301221,WE TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,Malayalam Communications
-729,300111,Amrita TV,271,Amrita TV,matched_in_order,authorized_playable,720p,Entertainment,Malayalam,Amrita Enterprises
+729,300111,Amrita TV,305,Amrita TV,matched_in_order,authorized_playable,720p,Entertainment,Malayalam,Amrita Enterprises
 730,304211,Globeon Television,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,GLOBEON ENTERTAINMENTS & ENTERPRISES (GEE)
 731,304160,Sun Surya Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Malayalam,Sun
 732,301977,Asianet Movies HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Malayalam,JioStar
-733,302099,Asianet Movies,272,Asianet Movies,matched_in_order,authorized_playable,unknown,Movies,Malayalam,JioStar
+733,302099,Asianet Movies,306,Asianet Movies,matched_in_order,authorized_playable,unknown,Movies,Malayalam,JioStar
 734,304164,Sun Surya Comedy,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Comedy,Malayalam,Sun
 735,301690,BH OTT India Fest 2026,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Hungama
 736,304148,Dice Media,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Runn Media
 737,304149,FilterCopy,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Runn Media
 738,304209,Pure Pink,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Hindi,Others
-739,304219,Onkar News,273,Onkar News,matched_in_order,authorized_playable,1080p,News,Bengali,Onkar Entertainment
+739,304219,Onkar News,307,Onkar News,matched_in_order,authorized_playable,1080p,News,Bengali,Onkar Entertainment
 740,304062,Discovery HD Malayalam,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Malayalam,discovery networks
-741,301514,Safari TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Malayalam,Safari Multimedia
+741,301514,Safari TV,308,Safari TV,matched_in_order,authorized_playable,576p,Infotainment,Malayalam,Safari Multimedia
 742,304237,Janapriyam,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Malayalam,Doctor Live Media
 743,304266,Malanadu TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Malayalam,Ind Darshan Times
-744,301117,Asianet News,274,Asianet News,matched_in_order,authorized_playable,1080p,News,Malayalam,ASIANET
-745,300281,News18 Kerala,275,News18 Kerala,matched_in_order,authorized_playable,1080p,News,Malayalam,Network18
-746,300083,Manorama News,276,Manorama News,matched_in_order,authorized_playable,720p,News,Malayalam,Malayala Manorama
-747,300134,Mathrubhumi News,277,Mathrubhumi News,matched_in_order,authorized_playable,1080p,News,Malayalam,Mathrubhumi Printing
+744,301117,Asianet News,309,Asianet News,matched_in_order,authorized_playable,1080p,News,Malayalam,ASIANET
+745,300281,News18 Kerala,310,News18 Kerala,matched_in_order,authorized_playable,1080p,News,Malayalam,Network18
+746,300083,Manorama News,311,Manorama News,matched_in_order,authorized_playable,720p,News,Malayalam,Malayala Manorama
+747,300134,Mathrubhumi News,312,Mathrubhumi News,matched_in_order,authorized_playable,1080p,News,Malayalam,Mathrubhumi Printing
 748,304222,BIGTV 24/7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Malayalam,Pravasa Media LLP
-749,300112,Kairali News,278,Kairali News,matched_in_order,authorized_playable,576p,News,Malayalam,Malayalam Communications
-750,300013,Jaihind tv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Malayalam,Bharat Broadcasting Network
-751,300154,Jeevan TV,279,Jeevan TV,matched_in_order,authorized_playable,396p,News,Malayalam,Jeevan Telecasting
+749,300112,Kairali News,313,Kairali News,matched_in_order,authorized_playable,576p,News,Malayalam,Malayalam Communications
+750,300013,Jaihind tv,314,Jaihind TV,matched_in_order,authorized_playable,576p,News,Malayalam,Bharat Broadcasting Network
+751,300154,Jeevan TV,315,Jeevan TV,matched_in_order,authorized_playable,396p,News,Malayalam,Jeevan Telecasting
 752,301225,Media One TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Malayalam,Madhyamam Broadcasting
-753,301594,Janam TV,280,Janam TV,matched_in_order,authorized_playable,720p,News,Malayalam,Janam Multimedia Ltd
+753,301594,Janam TV,316,Janam TV,matched_in_order,authorized_playable,720p,News,Malayalam,Janam Multimedia Ltd
 754,300038,Kaumudy,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Malayalam,Kerala Kaumodi
-755,300080,Raj News Malayalam,281,Raj News Malayalam,matched_in_order,authorized_playable,720p,News,Malayalam,Raj
+755,300080,Raj News Malayalam,317,Raj News Malayalam,matched_in_order,authorized_playable,720p,News,Malayalam,Raj
 756,301020,Twenty Four News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Malayalam,Janapriya Communication
-757,301776,Reporter TV,282,Reporter TV,matched_in_order,authorized_playable,576p,News,Malayalam,Indo-Asian News Channel
-758,301376,DD Malayalam,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Malayalam,DD
+757,301776,Reporter TV,318,Reporter TV,matched_in_order,authorized_playable,576p,News,Malayalam,Indo-Asian News Channel
+758,301376,DD Malayalam,319,DD Malayalam,matched_in_order,authorized_playable,576p,Entertainment,Malayalam,DD
 759,304169,Sun Surya Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Malayalam,Sun
-760,300120,Raj Musix Malayalam,283,Raj Musix Malayalam,matched_in_order,authorized_playable,576p,Music,Malayalam,Raj
-761,300138,Kappa TV,284,Kappa TV,matched_in_order,authorized_playable,396p,Music,Malayalam,Mathrubhumi Printing
+760,300120,Raj Musix Malayalam,320,Raj Musix Malayalam,matched_in_order,authorized_playable,576p,Music,Malayalam,Raj
+761,300138,Kappa TV,321,Kappa TV,matched_in_order,authorized_playable,396p,Music,Malayalam,Mathrubhumi Printing
 762,301507,Goodness,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Malayalam,Goodness Media
 763,301244,God TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,English,Angel Media Network
 764,300054,SHALOM TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Malayalam,Shalom Communication
 765,301504,Harvest TV 24x7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Malayalam,Sunny Entertainment
-766,301692,Powervision TV,285,Powervision TV,matched_in_order,authorized_playable,1080p,Devotional,Malayalam,Value Vision Broadcasting
-767,304259,Sonar Bangla,286,Sonar Bangla,matched_in_order,authorized_playable,720p,Infotainment,Bengali,Sonar Bangla
+766,301692,Powervision TV,322,Powervision TV,matched_in_order,authorized_playable,1080p,Devotional,Malayalam,Value Vision Broadcasting
+767,304259,Sonar Bangla,323,Sonar Bangla,matched_in_order,authorized_playable,720p,Infotainment,Bengali,Sonar Bangla
 768,304241,Sony Sports Ten 4 Kannada,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,Kannada,Sony
 769,300325,Zee Punjabi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Punjabi,Zee Entertainment
 770,304201,Knock TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Punjabi,Others
-771,300177,PTC Punjabi,287,PTC Punjabi,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,PTC Network
-772,301512,Tabbar Hits,288,Tabbar Hits,matched_in_order,authorized_playable,1080p,Movies,Punjabi,BPL Media
+771,300177,PTC Punjabi,324,PTC Punjabi,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,PTC Network
+772,301512,Tabbar Hits,325,Tabbar Hits,matched_in_order,authorized_playable,1080p,Movies,Punjabi,BPL Media
 773,301422,Pitaara Movies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Punjabi,Paul E-Commerce
-774,300609,PTC Punjabi Gold,289,PTC Punjabi Gold,matched_in_order,authorized_playable,1080p,Movies,Punjabi,PTC Network
-775,304086,Punjabi Shorts,290,Punjabi Shorts,matched_in_order,authorized_playable,1080p,Movies,Punjabi,GTC Network
+774,300609,PTC Punjabi Gold,326,PTC Punjabi Gold,matched_in_order,authorized_playable,1080p,Movies,Punjabi,PTC Network
+775,304086,Punjabi Shorts,327,Punjabi Shorts,matched_in_order,authorized_playable,1080p,Movies,Punjabi,GTC Network
 776,301596,WPN World Punjabi News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,GPRA 550 Media
 777,301347,Zee Punjab Haryana Himachal Pradesh,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,Zee News ZMCL
-778,300176,PTC News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,PTC Network
-779,304113,GTC News,291,GTC News,matched_in_order,authorized_playable,1080p,News,Punjabi,GTC Network
+778,300176,PTC News,328,PTC News,matched_in_order,authorized_playable,576p,News,Punjabi,PTC Network
+779,304113,GTC News,329,GTC News,matched_in_order,authorized_playable,1080p,News,Punjabi,GTC Network
 780,301313,India News Punjab,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,Direct News Pvt Ltd
-781,300028,India News Haryana,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Direct News Pvt Ltd
-782,301017,Janta TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Haribhoomi Communications
+781,300028,India News Haryana,330,India News Haryana,matched_in_order,authorized_playable,576p,News,Hindi,Direct News Pvt Ltd
+782,301017,Janta TV,331,Janta TV,matched_in_order,authorized_playable,unknown,News,Hindi,Haribhoomi Communications
 783,300024,Mh One News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,MH One TV Network
-784,301237,ANB News,292,ANB News,matched_in_order,authorized_playable,720p,News,Hindi,Adonai Broadcasting Network
-785,301224,Living India News,293,Living India News,matched_in_order,authorized_playable,1080p,News,Hindi,BPL Media
-786,301470,ABP Sanjha,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,ABP
-787,300508,Khabar Fast,294,Khabar Fast,matched_in_order,authorized_playable,396p,News,Hindi,Devbhumi Broadcast
-788,301355,Zee Delhi NCR Haryana,295,Zee Delhi NCR Haryana,matched_in_order,authorized_playable,720p,News,Hindi,Zee News ZMCL
-789,301078,STV Haryana News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,STV Enterprises Ltd
+784,301237,ANB News,332,ANB News,matched_in_order,authorized_playable,720p,News,Hindi,Adonai Broadcasting Network
+785,301224,Living India News,333,Living India News,matched_in_order,authorized_playable,1080p,News,Hindi,BPL Media
+786,301470,ABP Sanjha,334,ABP Sanjha,matched_in_order,authorized_playable,576p,News,Punjabi,ABP
+787,300508,Khabar Fast,335,Khabar Fast,matched_in_order,authorized_playable,396p,News,Hindi,Devbhumi Broadcast
+788,301355,Zee Delhi NCR Haryana,336,Zee Delhi NCR Haryana,matched_in_order,authorized_playable,720p,News,Hindi,Zee News ZMCL
+789,301078,STV Haryana News,337,STV Haryana News,matched_in_order,authorized_playable,unknown,News,Punjabi,STV Enterprises Ltd
 790,301598,Daily Post News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,Vigilant Media
-791,301861,News State Punjab Haryana Himachal,296,News State Punjab Haryana Himachal,matched_in_order,authorized_playable,1080p,News,Punjabi,News Nation Network
-792,300107,DD Punjabi,297,DD Punjabi,matched_in_order,authorized_playable,480p,Entertainment,Punjabi,DD
+791,301861,News State Punjab Haryana Himachal,338,News State Punjab Haryana Himachal,matched_in_order,authorized_playable,1080p,News,Punjabi,News Nation Network
+792,300107,DD Punjabi,339,DD Punjabi,matched_in_order,authorized_playable,480p,Entertainment,Punjabi,DD
 793,304223,Panjab TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Punjabi,PIE Consultancy
-794,304246,Pitaara Comedy,298,Pitaara Comedy,matched_in_order,authorized_playable,unknown,Entertainment,Punjabi,Paul E-Commerce
-795,300178,PTC Chak De,299,PTC Chakde,matched_in_order,authorized_playable,576p,Music,Punjabi,PTC Network
-796,300116,9X Tashan,300,9X Tashan,matched_in_order,authorized_playable,1080p,Music,Punjabi,9XM
+794,304246,Pitaara Comedy,340,Pitaara Comedy,matched_in_order,authorized_playable,unknown,Entertainment,Punjabi,Paul E-Commerce
+795,300178,PTC Chak De,341,PTC Chakde,matched_in_order,authorized_playable,576p,Music,Punjabi,PTC Network
+796,300116,9X Tashan,342,9X Tashan,matched_in_order,authorized_playable,1080p,Music,Punjabi,9XM
 797,304081,Brit Asia,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Punjabi,Brit Asia TV Ltd
-798,301726,PTC Music,301,PTC Music,matched_in_order,authorized_playable,1080p,Music,Punjabi,PTC Network
+798,301726,PTC Music,343,PTC Music,matched_in_order,authorized_playable,1080p,Music,Punjabi,PTC Network
 799,304250,Khabhar Bharat 360,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Khabar Bharat 360
-800,300029,Chardikla Time TV,302,Chardikla Time TV,matched_in_order,authorized_playable,1080p,News,Punjabi,Chardikla
-801,300611,PTC Simran,303,PTC Simran,matched_in_order,authorized_playable,1080p,Devotional,Punjabi,PTC Network
-802,304245,Divya Bhajan,304,Divya Bhajan,matched_in_order,authorized_playable,720p,Devotional,Punjabi,Divya Broadcasting Network
+800,300029,Chardikla Time TV,344,Chardikla Time TV,matched_in_order,authorized_playable,1080p,News,Punjabi,Chardikla
+801,300611,PTC Simran,345,PTC Simran,matched_in_order,authorized_playable,1080p,Devotional,Punjabi,PTC Network
+802,304245,Divya Bhajan,346,Divya Bhajan,matched_in_order,authorized_playable,720p,Devotional,Punjabi,Divya Broadcasting Network
 803,301574,Garv Punjabi Gurbani,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Punjabi,Holistic broadcasting INC
 804,301327,Punjabi Melodies,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Punjabi,Warner Music
-805,300109,Nepal 1,305,Nepal 1,matched_in_order,authorized_playable,576p,Entertainment,Nepali,E N Communication
-806,300063,Rang,306,Rang,matched_in_order,authorized_playable,576p,Entertainment,Assamese,Pride East Entertainments Pvt. Ltd.
-807,301365,Spondon,307,Spondon,matched_in_order,authorized_playable,1080p,Entertainment,Assamese,NK Power & Infrastructure
-808,301368,Jonack,308,Jonack,matched_in_order,authorized_playable,576p,Entertainment,Assamese,Brahmaputra Tele-Productions
-809,304267,News Leader,309,News Leader,matched_in_order,authorized_playable,1080p,News,Hindi,Leader News Network
-810,304269,Tv7 Bharat,310,TV7 Bharat,matched_in_order,authorized_playable,1080p,News,Hindi,YASH MEDIA & BROADCASTS
+805,300109,Nepal 1,347,Nepal 1,matched_in_order,authorized_playable,576p,Entertainment,Nepali,E N Communication
+806,300063,Rang,348,Rang,matched_in_order,authorized_playable,576p,Entertainment,Assamese,Pride East Entertainments Pvt. Ltd.
+807,301365,Spondon,349,Spondon,matched_in_order,authorized_playable,1080p,Entertainment,Assamese,NK Power & Infrastructure
+808,301368,Jonack,350,Jonack,matched_in_order,authorized_playable,576p,Entertainment,Assamese,Brahmaputra Tele-Productions
+809,304267,News Leader,351,News Leader,matched_in_order,authorized_playable,1080p,News,Hindi,Leader News Network
+810,304269,Tv7 Bharat,352,TV7 Bharat,matched_in_order,authorized_playable,1080p,News,Hindi,YASH MEDIA & BROADCASTS
 811,304263,ID TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Indoten Media
-812,304268,Tv7 National,311,TV7 National,matched_in_order,authorized_playable,1080p,News,Hindi,YASH MEDIA & BROADCASTS
+812,304268,Tv7 National,353,TV7 National,matched_in_order,authorized_playable,1080p,News,Hindi,YASH MEDIA & BROADCASTS
 813,304291,India Superfast,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Prime Tele Ventures
 814,304265,ID Times,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Indoten Media
-815,300067,DY 365,312,DY 365,matched_in_order,authorized_playable,unknown,News,Assamese,Brahmaputra Tele-Productions
-816,300280,News18 Assam North East,313,News18 Assam North-East,matched_in_order,authorized_playable,1080p,News,Assamese,Network18
-817,300521,Newslive,314,News Live,matched_in_order,authorized_playable,720p,News,Assamese,Pride East Entertainments Pvt. Ltd.
-818,301046,Prag News,315,Prag News,matched_in_order,authorized_playable,396p,News,Assamese,AM Television
-819,300071,North East Live,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Assamese,Pride East Entertainments Pvt. Ltd.
-820,301027,NKTV 24X7,316,NK TV 24x7,matched_in_order,authorized_playable,1080p,News,Assamese,NK Power & Infrastructure
-821,301026,Hornbill TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Hornbill TV
+815,300067,DY 365,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,News,Assamese,Brahmaputra Tele-Productions
+816,300280,News18 Assam North East,354,News18 Assam North-East,matched_in_order,authorized_playable,1080p,News,Assamese,Network18
+817,300521,Newslive,355,News Live,matched_in_order,authorized_playable,720p,News,Assamese,Pride East Entertainments Pvt. Ltd.
+818,301046,Prag News,356,Prag News,matched_in_order,authorized_playable,396p,News,Assamese,AM Television
+819,300071,North East Live,357,Northeast Live,matched_in_order,authorized_playable,720p,News,Assamese,Pride East Entertainments Pvt. Ltd.
+820,301027,NKTV 24X7,358,NK TV 24x7,matched_in_order,authorized_playable,1080p,News,Assamese,NK Power & Infrastructure
+821,301026,Hornbill TV,359,Hornbill TV,matched_in_order,authorized_playable,576p,News,English,Hornbill TV
 822,301028,ND 24,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Assamese,ND24 Private Limited
 823,301266,Asom Live 24,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Assamese,Sharpline Network
-824,301919,NE News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Assamese,AM Television
-825,301380,Assam Talks,317,Assam Talks,matched_in_order,authorized_playable,576p,News,Assamese,Rockland Media & Communication
-826,301456,DD Arunprabha,,,excluded_unavailable_stream,stream_unavailable (Network error: timed out),unavailable,Entertainment,Hindi,DD
+824,301919,NE News,360,NE News,matched_in_order,authorized_playable,576p,News,Assamese,AM Television
+825,301380,Assam Talks,361,Assam Talks,matched_in_order,authorized_playable,576p,News,Assamese,Rockland Media & Communication
+826,301456,DD Arunprabha,362,DD Arun Prabha,matched_in_order,authorized_playable,576p,Entertainment,Hindi,DD
 827,301458,DD North East,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Assamese,DD
 828,301057,DD Kashir,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,Entertainment,Urdu,DD
-829,300072,Ramdhenu,318,Ramdhenu,matched_in_order,authorized_playable,720p,Music,Assamese,Pride East Entertainments Pvt. Ltd.
+829,300072,Ramdhenu,363,Ramdhenu,matched_in_order,authorized_playable,720p,Music,Assamese,Pride East Entertainments Pvt. Ltd.
 830,304216,ANN Entertainment,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Urdu,Aalimi News Network
-831,301706,Bollywood Masala,319,Bollywood Masala,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,SMG Studios Pvt Ltd
+831,301706,Bollywood Masala,364,Bollywood Masala,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,SMG Studios Pvt Ltd
 832,301709,Amritwani TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Amritvani TV & News Hulchal
 833,301710,Garvi Gujarat,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Garvi Gujarat Media Private Limited
 834,301716,Prime Asia HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,Prime Asia TV Production
@@ -837,20 +837,20 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 836,301725,APN News,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Sobhagaya Media
 837,301704,FTV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,English,FTV HD GMBH
 838,301665,Lancs TV HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Sports,English,Lancashire Cricket
-839,304270,Dhool TV,320,Dhool TV,matched_in_order,authorized_playable,396p,Entertainment,Tamil,Skycast Media Network
+839,304270,Dhool TV,365,Dhool TV,matched_in_order,authorized_playable,396p,Entertainment,Tamil,Skycast Media Network
 840,301742,Thanti One,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Mukundhaa Network
 841,301756,Bharat Update,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Bharat Update Private Limited
 842,304123,New LiveTV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Hindi,Jio
 843,301764,Shemaroo Filmy Gaane,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Hindi,Shemaroo
 844,301765,Shemaroo Bollywood,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Shemaroo
-845,301766,Fateh TV,321,Fateh TV,matched_in_order,authorized_playable,1080p,Devotional,Punjabi,Nexgen Telelinks
+845,301766,Fateh TV,366,Fateh TV,matched_in_order,authorized_playable,1080p,Devotional,Punjabi,Nexgen Telelinks
 846,301770,Bangla Bhakti,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Bengali,Eagle Enterprise
 847,301775,Sundrani TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Chhattisgarhi,Video World
 848,301779,Taiwan Plus,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,English,Public Television Service Foundation
 849,301785,Sai TV Telugu,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Sai Baba Media House
 850,301788,Sangam TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Media Solution
 851,301786,Z10 TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Pellucid Vocal Broadcast
-852,301724,Madhimugam TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Tamil,RMT Network
+852,301724,Madhimugam TV,367,Madhimugam TV,matched_in_order,authorized_playable,576p,News,Tamil,RMT Network
 853,304231,Nation27,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Hindi,Greenvalley Dealers
 854,301806,Sanmarg Tv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Annapurna Telecast & Teleport Pvt. Limited
 855,301810,DD Swayam Prabha 23,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,English,GOI Education
@@ -875,11 +875,11 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 874,301858,All Women's Sports Network,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Jungo TV
 875,301859,Live India News 24,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Punjabi,VST News Private Limited
 876,304066,TOI Global,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Times Internet
-877,304087,GTC Punjabi,322,GTC Punjabi,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,GTC Network
-878,301876,Sadvidya TV,323,Sadvidya TV,matched_in_order,authorized_playable,1080p,Devotional,Gujarati,Others
+877,304087,GTC Punjabi,368,GTC Punjabi,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,GTC Network
+878,301876,Sadvidya TV,369,Sadvidya TV,matched_in_order,authorized_playable,1080p,Devotional,Gujarati,Others
 879,301867,Only Music,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Punjabi,FYI Media
-880,301868,Sanjha TV,324,Sanjha TV,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,FYI Media
-881,301869,Desi Channel,325,Desi Channel,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,FYI Media
+880,301868,Sanjha TV,370,Sanjha TV,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,FYI Media
+881,301869,Desi Channel,371,Desi Channel,matched_in_order,authorized_playable,1080p,Entertainment,Punjabi,FYI Media
 882,301871,Gurkibani,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Punjabi,FYI Media
 883,301877,Prabhu Vani Tv,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,Prabhu Vani Tv
 884,301894,Malyalam Naaptol,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Lifestyle,Malayalam,Naaptol Online Shopping Private Limited
@@ -897,38 +897,38 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 896,301925,3.0 TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,English,Others
 897,301934,Apex Entertainment,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Bhojpuri,Varchaswaa Media
 898,301938,Sadhguru Television Dolby,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,English,Isha Foundation
-899,301945,Namma Bangalore,326,Namma Bangalore,matched_in_order,authorized_playable,576p,Entertainment,Kannada,MITTA ADVERTISING
+899,301945,Namma Bangalore,372,Namma Bangalore,matched_in_order,authorized_playable,576p,Entertainment,Kannada,MITTA ADVERTISING
 900,301947,Mahaa Bhakthi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Monica Broadcasting
-901,301948,News X World,327,NewsX World,matched_in_order,authorized_playable,576p,News,English,Direct News Pvt Ltd
-902,301951,Pickleball Now,328,Pickleball Now,matched_in_order,authorized_playable,1080p,Sports,English,Times Television Network
+901,301948,News X World,373,NewsX World,matched_in_order,authorized_playable,576p,News,English,Direct News Pvt Ltd
+902,301951,Pickleball Now,374,Pickleball Now,matched_in_order,authorized_playable,1080p,Sports,English,Times Television Network
 903,301952,Sanatan Bharat,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Hindi,BHP News & Publications
-904,301959,Pocket Films,329,Pocket Films,matched_in_order,authorized_playable,unknown,Movies,Hindi,OneTakeMedia
-905,302059,OM TV,330,OM TV,matched_in_order,authorized_playable,720p,Devotional,Tamil,Splus Media Ltd
-906,302061,Mahua Play,331,Mahua Play,matched_in_order,authorized_playable,1080p,Movies,Bhojpuri,Mahua Network
+904,301959,Pocket Films,375,Pocket Films,matched_in_order,authorized_playable,unknown,Movies,Hindi,OneTakeMedia
+905,302059,OM TV,376,OM TV,matched_in_order,authorized_playable,720p,Devotional,Tamil,Splus Media Ltd
+906,302061,Mahua Play,377,Mahua Play,matched_in_order,authorized_playable,1080p,Movies,Bhojpuri,Mahua Network
 907,302064,Rozana Spokesman 24x7,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Punjabi,Jagjit Publishing
-908,302065,Stingray Naturescape,332,Stingray Naturescape,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+908,302065,Stingray Naturescape,378,Stingray Naturescape,matched_in_order,authorized_playable,1080p,Music,English,Stingray
 909,302066,ZenLIFE by Stingray,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,English,Stingray
 910,302067,Holidaycapes by Stingray,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,English,Stingray
 911,302068,Movie Music by Stingray,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,English,Stingray
-912,302069,Qello Concerts by Stingray,333,Qello Concerts by Stingray,matched_in_order,authorized_playable,1080p,Music,English,Stingray
-913,302070,Stingray Djazz,334,Stingray DJAZZ,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+912,302069,Qello Concerts by Stingray,379,Qello Concerts by Stingray,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+913,302070,Stingray Djazz,380,Stingray DJAZZ,matched_in_order,authorized_playable,1080p,Music,English,Stingray
 914,304106,Stingray Cozy Cafe,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,English,Stingray
 915,304107,Stingray Greatest Hits,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,English,Stingray
-916,304108,Stingray Classic Rock,335,Stingray Classic Rock,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+916,304108,Stingray Classic Rock,381,Stingray Classic Rock,matched_in_order,authorized_playable,1080p,Music,English,Stingray
 917,302136,T SAT Nipuna,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Telugu,SoFTNET
 918,302137,T SAT Vidya,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Telugu,SoFTNET
 919,302140,LOVEWORLD TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,English,Love India Ent.
 920,302141,Gujarat Wild TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,Gujarati,Khushi Digital Studio
-921,302149,Stingray The Spa,336,Stingray The Spa,matched_in_order,authorized_playable,1080p,Music,English,Stingray
-922,302150,Stingray Today's K-Pop,337,Stingray Today's K-Pop,matched_in_order,authorized_playable,1080p,Music,English,Stingray
-923,302151,Stingray Easy Listening,338,Stingray Easy Listening,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+921,302149,Stingray The Spa,382,Stingray The Spa,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+922,302150,Stingray Today's K-Pop,383,Stingray Today's K-Pop,matched_in_order,authorized_playable,1080p,Music,English,Stingray
+923,302151,Stingray Easy Listening,384,Stingray Easy Listening,matched_in_order,authorized_playable,1080p,Music,English,Stingray
 924,302152,Stingray 2000s,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,English,Stingray
-925,302154,Mahotsav TV,339,Mahotsav TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Shrimali Media
+925,302154,Mahotsav TV,385,Mahotsav TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Shrimali Media
 926,301436,Saga Music Haryanvi,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Music,Haryanavi,Unisys
-927,302703,NH BollyFlix,340,NH BollyFlix,matched_in_order,authorized_playable,1080p,Movies,Hindi,NH Studios
+927,302703,NH BollyFlix,386,NH BollyFlix,matched_in_order,authorized_playable,1080p,Movies,Hindi,NH Studios
 928,302704,NH BollyGold,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,NH Studios
-929,302705,NH BollyRaga,341,NH BollyRaga,matched_in_order,authorized_playable,1080p,Music,Hindi,NH Studios
-930,302706,Sana TV,342,Sana TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Baanaatec Multibiz
+929,302705,NH BollyRaga,387,NH BollyRaga,matched_in_order,authorized_playable,1080p,Music,Hindi,NH Studios
+930,302706,Sana TV,388,Sana TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Baanaatec Multibiz
 931,302707,Superfine Films,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Hindi,Superfine Films
 932,300572,Vande Gujarat 1,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Gujarati,GOI
 933,300573,Vande Gujarat 2,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,Gujarati,GOI
@@ -980,28 +980,28 @@ tv_guide_position,channel_id,tv_guide_channel_name,m3u_position,final_channel_na
 979,300563,Swayam Prabha 22,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Educational,English,GOI
 980,304006,Bloomberg Originals,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Bloomberg Television
 981,304007,Bloomberg TV+,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,English,Bloomberg Television
-982,304020,Shri Shyam TV,343,Shri Shyam TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Santbani Broadcast Media Private Limited
-983,304022,TV13 Gujarati,344,TV13 Gujarati,matched_in_order,authorized_playable,480p,News,Gujarati,Prabhudan News
+982,304020,Shri Shyam TV,389,Shri Shyam TV,matched_in_order,authorized_playable,1080p,Devotional,Hindi,Santbani Broadcast Media Private Limited
+983,304022,TV13 Gujarati,390,TV13 Gujarati,matched_in_order,authorized_playable,480p,News,Gujarati,Prabhudan News
 984,302708,Yahoo Finance,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Business,English,Yahoo Inc
-985,304012,Fast1,345,Fast1,matched_in_order,authorized_playable,576p,News,Punjabi,Versatile Strategics
+985,304012,Fast1,391,Fast1,matched_in_order,authorized_playable,576p,News,Punjabi,Versatile Strategics
 986,304013,Box HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Tamil,Baanaatec Multibiz
-987,304014,Bhagyam TV,346,Bhagyam TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Baanaatec Multibiz
-988,304015,Subin TV,,,excluded_unavailable_stream,stream_unavailable (Segment HTTP 404),unavailable,Entertainment,Tamil,Baanaatec Multibiz
-989,304016,Dharsan TV,347,Dharsan TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Baanaatec Multibiz
-990,304017,Sana Plus,348,Sana Plus,matched_in_order,authorized_playable,1080p,Music,Tamil,Baanaatec Multibiz
+987,304014,Bhagyam TV,392,Bhagyam TV,matched_in_order,authorized_playable,1080p,Devotional,Tamil,Baanaatec Multibiz
+988,304015,Subin TV,393,Subin TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Baanaatec Multibiz
+989,304016,Dharsan TV,,,excluded_unavailable_stream,stream_unavailable (Manifest HTTP 404),unavailable,Devotional,Tamil,Baanaatec Multibiz
+990,304017,Sana Plus,394,Sana Plus,matched_in_order,authorized_playable,1080p,Music,Tamil,Baanaatec Multibiz
 991,304028,Gospel TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Telugu,Samrudhi Entertainments
-992,304033,EPIC Bhojpuri,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,Bhojpuri,IN10 Media
-993,304036,INWILD,349,INWILD,matched_in_order,authorized_playable,1080p,Infotainment,English,Insight
+992,304033,EPIC Bhojpuri,395,Epic Bhojpuri,matched_in_order,authorized_playable,576p,Movies,Bhojpuri,IN10 Media
+993,304036,INWILD,396,INWILD,matched_in_order,authorized_playable,1080p,Infotainment,English,Insight
 994,304037,INTRAVEL,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,Insight
-995,304038,NTC TV,350,NTC TV,matched_in_order,authorized_playable,720p,Entertainment,Tamil,Baanaatec Multibiz
-996,304039,Suriya TV,351,Suriya TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Baanaatec Multibiz
-997,304040,Aaryaa TV,352,Aaryaa TV,matched_in_order,authorized_playable,1080p,Music,Tamil,Baanaatec Multibiz
-998,304041,Ultimate TV,353,Ultimate TV,matched_in_order,authorized_playable,1080p,Music,Tamil,Baanaatec Multibiz
-999,304043,Swastik Stories,354,Swastik Stories,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,One Life Studio
+995,304038,NTC TV,397,NTC TV,matched_in_order,authorized_playable,720p,Entertainment,Tamil,Baanaatec Multibiz
+996,304039,Suriya TV,398,Suriya TV,matched_in_order,authorized_playable,1080p,Entertainment,Tamil,Baanaatec Multibiz
+997,304040,Aaryaa TV,399,Aaryaa TV,matched_in_order,authorized_playable,1080p,Music,Tamil,Baanaatec Multibiz
+998,304041,Ultimate TV,400,Ultimate TV,matched_in_order,authorized_playable,1080p,Music,Tamil,Baanaatec Multibiz
+999,304043,Swastik Stories,401,Swastik Stories,matched_in_order,authorized_playable,1080p,Entertainment,Hindi,One Life Studio
 1000,304045,Brio TV,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Tamil,Gembrio Media
 1001,304046,JUS Punjabi HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Entertainment,Punjabi,Jus Broadcasting Corp
 1002,304047,JUS One HD,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Devotional,Punjabi,Jus Broadcasting Corp
 1003,304049,DocuBay,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Infotainment,English,IN10 Media
-1004,304058,DD Yadagiri,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Telugu,DD
+1004,304058,DD Yadagiri,402,DD Yadagiri,matched_in_order,authorized_playable,576p,News,Telugu,DD
 1005,301249,Plus Test 1,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,News,Bengali,JioStar
 1006,301920,Test TV+,,,excluded_drm_or_no_authorized_stream,drm_or_cookie_restricted,restricted,Movies,English,JioCinema

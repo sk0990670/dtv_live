@@ -167,6 +167,18 @@ https://example.com/drm.mpd
     assert parsed[0].tvg_id == "Free.TV"
 
 
+def test_parse_m3u_handles_commas_inside_http_user_agent() -> None:
+    raw = """#EXTM3U
+#EXTINF:-1 tvg-id="DDNational.in@HD" tvg-logo="https://example.com/dd.png" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="General",DD National HD (1080p)
+https://example.com/dd.m3u8
+"""
+    parsed = parse_m3u_content(raw, source_name="test")
+    assert len(parsed) == 1
+    assert parsed[0].name == "DD National HD"
+    assert parsed[0].genre == "Entertainment"
+    assert "Chrome/147" in parsed[0].http_user_agent
+
+
 def test_validate_m3u_rejects_empty_res_suffix_and_dup_groups() -> None:
     ok_empty, _ = validate_m3u("#EXTM3U\n")
     assert not ok_empty

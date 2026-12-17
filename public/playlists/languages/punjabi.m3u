@@ -5,6 +5,8 @@ https://punjabplustv.akamaized.net/punjabplustv/master.m3u8
 https://7xshreeshyam.akamaized.net/7XPunjabi/index.m3u8
 #EXTINF:-1 tvg-id="Mh1Music.in@SD" tvg-name="Mh 1 Music" tvg-logo="https://img.media.jio.com/imagespublic/44/63/301444_1686244401270_l_medium.jpg" tvg-language="Punjabi" group-title="Music",Mh 1 Music
 https://livestream.jswk.online/playlisttest/live/playlist.m3u8
+#EXTINF:-1 tvg-id="PunjabiHits.in@SD" tvg-name="Punjabi Hits" tvg-logo="https://img.media.jio.com/tvpimages/71/80/301609_1754938301224_l_medium.jpg" tvg-language="Punjabi" group-title="Music",Punjabi Hits
+https://legitpro.co.in/punjabihits/punjabihits/index.m3u8
 #EXTINF:-1 tvg-id="KnockBhakti.in@SD" tvg-name="Knock Bhakti" tvg-logo="https://img.media.jio.com/tvpimages/82/37/304214_1782385773823_l_medium.jpg" tvg-language="Punjabi" group-title="Devotional",Knock Bhakti
 https://knocktv2.wiseplayout.com/Knock_Bhakti_EST/master.m3u8
 #EXTINF:-1 tvg-id="PTCPunjabi.in@HD" tvg-name="PTC Punjabi" tvg-logo="https://img.media.jio.com/imagespublic/87/13/PTCPunjabi_1574668647539_tv.jpg" tvg-language="Punjabi" group-title="Entertainment",PTC Punjabi
@@ -15,8 +17,14 @@ https://livingindiaottlive.akamaized.net/tabbarhits/index.m3u8
 https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/6e14bac6d0384e129521a4d005188bfb/index.m3u8
 #EXTINF:-1 tvg-id="PunjabiShorts.in@SD" tvg-name="Punjabi Shorts" tvg-logo="https://img.media.jio.com/tvpimages/26/30/304086_1767342756931_l_medium.jpg" tvg-language="Punjabi" group-title="Movies",Punjabi Shorts
 https://gtc.ottlive.co.in/punjabshort/index.m3u8
+#EXTINF:-1 tvg-id="PTCNews.in@SD" tvg-name="PTC News" tvg-logo="https://img.media.jio.com/imagespublic/3/73/PTCNews_1574668623958_tv.jpg" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="News",PTC News
+https://fta.ektv.in/live/182/master.m3u8
 #EXTINF:-1 tvg-id="GTCNews.in@SD" tvg-name="GTC News" tvg-logo="https://img.media.jio.com/tvpimages/54/44/304113_1770101157418_l_medium.jpg" tvg-language="Punjabi" group-title="News",GTC News
 https://gtc.ottlive.co.in/gtcnews/index.m3u8
+#EXTINF:-1 tvg-id="ABPSanjha.in@SD" tvg-name="ABP Sanjha" tvg-logo="https://img.media.jio.com/tvpimages/32/16/301470_1753177438620_l_medium.jpg" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="News",ABP Sanjha
+https://fta.ektv.in/live/641/master.m3u8
+#EXTINF:-1 tvg-id="STVHaryanaNews.in@SD" tvg-name="STV Haryana News" tvg-logo="https://img.media.jio.com/imagespublic/67/15/301078_1633589574400_l_medium.jpg" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/154.0.0.0 Safari/537.36" group-title="News",STV Haryana News
+http://103.175.73.12:8080/live/607/607_0.m3u8
 #EXTINF:-1 tvg-id="NewsStatePunjabHaryanaHimachal.in@SD" tvg-name="News State Punjab Haryana Himachal" tvg-logo="https://img.media.jio.com/imagespublic/25/18/301861_1729089429540_l_medium.jpg" tvg-language="Punjabi" group-title="News",News State Punjab Haryana Himachal
 https://jmp2.uk/stvp-IN300083R1
 #EXTINF:-1 tvg-id="DDPunjabi.in@SD" tvg-name="DD Punjabi" tvg-logo="https://img.media.jio.com/imagespublic/34/19/DDPunjabi_1574692387788_tv.jpg" tvg-language="Punjabi" group-title="Entertainment",DD Punjabi
@@ -45,8 +53,6 @@ https://livestream.unlimitedcdn.com/sanjhatv/index.m3u8
 https://desichannel.kableone.com/desichannel/master.m3u8
 #EXTINF:-1 tvg-id="Fast1.in@SD" tvg-name="Fast1" tvg-logo="https://img.media.jio.com/tvpimages/10/53/304012_1757941518454_l_medium.jpg" tvg-language="Punjabi" group-title="News",Fast1
 https://cdn.pishow.tv/ott/live/10008/master.m3u8
-#EXTINF:-1 tvg-id="ABPSanjha.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='News',ABP Sanjha" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/ABP_Sanjha.png" tvg-language="Punjabi" group-title="News",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='News',ABP Sanjha
-https://fta.ektv.in/live/641/master.m3u8
 #EXTINF:-1 tvg-id="AmritGurbani.in@SD" tvg-name="Amrit Gurbani" tvg-logo="https://papaji.freetvindia.com/media/Amritgurbani.png" tvg-language="Punjabi" group-title="Devotional",Amrit Gurbani
 https://samitaorigin.tangotv.in/AMRITGURBANI/SAMITAORIGIN/index.m3u8
 #EXTINF:-1 tvg-id="ApnaPunjabTV.in@SD" tvg-name="Apna Punjab TV (India)" tvg-logo="https://www.apnapunjab.tv/images/logo.png" tvg-language="Punjabi" group-title="Entertainment",Apna Punjab TV (India)
@@ -71,17 +77,17 @@ https://server.livelegitpro.in/globalpunjab/globalpunjab/index.m3u8
 https://neotv.ottlive.co.in/gtcpunjabiuk/index.m3u8
 #EXTINF:-1 tvg-id="GTCPunjabi.in@US" tvg-name="GTC Punjabi US" tvg-logo="https://media.thegtcnetwork.com/uploads/gtc-pujabin-s.jpg" tvg-language="Punjabi" group-title="Entertainment",GTC Punjabi US
 https://neotv.ottlive.co.in/gtcpunjabiusa/index.m3u8
-#EXTINF:-1 tvg-id="HamdardTV.ca@SD" tvg-name="Hamdard TV" tvg-logo="https://i.ibb.co/JcD2xck/logo-hamda.png" tvg-language="Punjabi" group-title="News",Hamdard TV
+#EXTINF:-1 tvg-id="HamdardTV.ca@SD" tvg-name="Hamdard TV" tvg-logo="" tvg-language="Punjabi" group-title="News",Hamdard TV
 https://tv.hamdardtv.com/hamdard/index.m3u8
-#EXTINF:-1 tvg-id="IndiaNewsPunjabHimachal.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='News',India News Punjab/Himachal" tvg-logo="https://i.imgur.com/Mu1MPvt.png" tvg-language="Punjabi" group-title="News",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='News',India News Punjab/Himachal
+#EXTINF:-1 tvg-id="IndiaNewsPunjabHimachal.in@SD" tvg-name="India News Punjab/Himachal" tvg-logo="https://i.imgur.com/Mu1MPvt.png" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="News",India News Punjab/Himachal
 https://fta.ektv.in/live/642/master.m3u8
 #EXTINF:-1 tvg-id="MahaPunjabi.in@SD" tvg-name="Maha Punjabi" tvg-logo="https://i.imgur.com/AWUcSb8.png" tvg-language="Punjabi" group-title="Entertainment",Maha Punjabi
 https://cdn.pishow.tv/ott/live/1521/master.m3u8
-#EXTINF:-1 tvg-id="ManoranjanMovies.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='Movies',Manoranjan Movies" tvg-logo="https://dtil.tmsimg.com/assets/s143303_ld_h15_aa.png?lock=720x540" tvg-language="Punjabi" group-title="Movies",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='Movies',Manoranjan Movies
+#EXTINF:-1 tvg-id="ManoranjanMovies.in@SD" tvg-name="Manoranjan Movies" tvg-logo="https://dtil.tmsimg.com/assets/s143303_ld_h15_aa.png?lock=720x540" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="Movies",Manoranjan Movies
 https://fta.ektv.in/live/47/47_0.m3u8
-#EXTINF:-1 tvg-id="Mh1News.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='News',Mh 1 News" tvg-logo="https://dtil.tmsimg.com/assets/s143540_ld_h15_aa.png?lock=720x540" tvg-language="Punjabi" group-title="News",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='News',Mh 1 News
+#EXTINF:-1 tvg-id="Mh1News.in@SD" tvg-name="Mh 1 News" tvg-logo="https://dtil.tmsimg.com/assets/s143540_ld_h15_aa.png?lock=720x540" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="News",Mh 1 News
 https://fta.ektv.in/live/643/master.m3u8
-#EXTINF:-1 tvg-id="MHOne.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='General',MH One" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/mh1_Music.png" tvg-language="Punjabi" group-title="Entertainment",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='General',MH One
+#EXTINF:-1 tvg-id="MHOne.in@SD" tvg-name="MH One" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/mh1_Music.png" tvg-language="Punjabi" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/147.0.0.0 Safari/537.36" group-title="Entertainment",MH One
 https://fta.ektv.in/live/353/master.m3u8
 #EXTINF:-1 tvg-id="MoviePunjab.in@SD" tvg-name="Movie Punjab" tvg-logo="https://papaji.freetvindia.com/media/900_FreeTV_Movie_punjab.png" tvg-language="Punjabi" group-title="Movies",Movie Punjab
 https://mumt01.tangotv.in/O5aw8Zn3MOVIEPUNJAB/index.m3u8

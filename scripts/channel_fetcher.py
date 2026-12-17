@@ -191,6 +191,7 @@ class Channel:
     source_index: int = 0
     verified_resolution: str = "unknown"
     resolution_rank: int = 0
+    http_user_agent: str = ""
 
 
 @dataclass(slots=True)
@@ -696,6 +697,28 @@ def _load_remote_json(
     return channels, programmes
 
 
+def _split_extinf_display_name(line: str) -> str:
+    """Extract display name after the first comma outside quotes."""
+    in_quote: str | None = None
+    escaped = False
+    for idx, ch in enumerate(line):
+        if escaped:
+            escaped = False
+            continue
+        if ch == "\\":
+            escaped = True
+            continue
+        if ch in ('"', "'"):
+            if in_quote == ch:
+                in_quote = None
+            elif in_quote is None:
+                in_quote = ch
+            continue
+        if ch == "," and in_quote is None:
+            return line[idx + 1 :].strip()
+    return ""
+
+
 def parse_m3u_content(
     content: str,
     source_name: str,
@@ -718,7 +741,7 @@ def parse_m3u_content(
             continue
         if line.startswith("#EXTINF:"):
             attrs = dict(ATTR_RE.findall(line))
-            display_name = line.split(",", 1)[1].strip() if "," in line else ""
+            display_name = _split_extinf_display_name(line)
             raw_name = attrs.get("tvg-name") or display_name
             raw_genre = attrs.get("group-title") or ""
             pending_meta = {
@@ -728,6 +751,7 @@ def parse_m3u_content(
                 "raw_genre": raw_genre,
                 "genre": canonicalize_genre(raw_genre, default_genre),
                 "language": canonicalize_language(attrs.get("tvg-language") or "", default_language),
+                "http_user_agent": attrs.get("http-user-agent") or "",
             }
             continue
         if line.startswith("#"):
@@ -750,6 +774,7 @@ def parse_m3u_content(
                         language=pending_meta["language"],
                         source=source_name,
                         source_index=len(channels),
+                        http_user_agent=pending_meta["http_user_agent"],
                     )
                 )
             pending_meta = None

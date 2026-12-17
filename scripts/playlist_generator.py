@@ -147,10 +147,11 @@ def generate_m3u(
         tvg_lang = _sanitize_attr(ch.language)
         group_title = _sanitize_attr(ch.genre)
 
+        ua_attr = f' http-user-agent="{_sanitize_attr(ch.http_user_agent)}"' if ch.http_user_agent else ""
         extinf = (
             f'#EXTINF:-1 tvg-id="{tvg_id}" tvg-name="{tvg_name}" '
-            f'tvg-logo="{tvg_logo}" tvg-language="{tvg_lang}" '
-            f'group-title="{group_title}",{tvg_name}'
+            f'tvg-logo="{tvg_logo}" tvg-language="{tvg_lang}"'
+            f'{ua_attr} group-title="{group_title}",{tvg_name}'
         )
         lines.append(extinf)
         lines.append(ch.stream_url.strip())
@@ -235,6 +236,8 @@ def validate_m3u(content: str) -> tuple[bool, list[str]]:
             tvg_name = attrs.get("tvg-name", "")
             if FORBIDDEN_RES_IN_NAME_RE.search(tvg_name):
                 errors.append(f"Line {idx + 1}: forbidden resolution suffix in tvg-name '{tvg_name}'.")
+            if "like gecko" in tvg_name.lower() or "group-title=" in tvg_name.lower():
+                errors.append(f"Line {idx + 1}: malformed attribute leaked into tvg-name '{tvg_name}'.")
             group_title = attrs.get("group-title", "")
             if FORBIDDEN_DUP_GROUP_RE.search(group_title):
                 errors.append(f"Line {idx + 1}: duplicate numbered group '{group_title}'.")

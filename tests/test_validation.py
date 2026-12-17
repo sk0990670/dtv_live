@@ -274,3 +274,9 @@ def test_tv_guide_db_persistence_and_reports(tmp_path: Path) -> None:
     assert "PLAYABLE_AUTHORIZED_FTA" in drm_csv
     assert "Star,1," in net_csv
     assert "Sony,1," in net_csv
+
+    from report_generator import build_final_unique_id_reconciliation_csv
+
+    recon_csv = build_final_unique_id_reconciliation_csv(entries, playable, [], audit_path, {"300266"})
+    assert "301998,Star Plus HD,1,no,not_available_unencrypted" in recon_csv
+    assert "300266,Sony Entertainment Television HD,5,yes,playable_authorized_fta (1080p)" in recon_csv

@@ -83,6 +83,8 @@ jobs:
           test -s Reports/playback_architecture_report.md
           test -s Reports/drm_compatibility_report.csv
           test -s Reports/network_availability_report.csv
+          test -s Reports/final_unique_id_reconciliation.csv
+          test -s public/final_unique_id_reconciliation.csv
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

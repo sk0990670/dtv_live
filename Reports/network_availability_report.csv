@@ -1,6 +1,6 @@
-network_family,total_in_tv_guide,mpeg_dash_clearkey_drm,hls_cookie_gated,no_website_stream,authorized_playable_in_dtv_m3u,excluded_drm_or_unavailable,official_external_api_available
-Star,59,58,0,1,4,55,No (closed proprietary OTT apps only)
-Sony,20,18,2,0,2,18,No (closed proprietary OTT apps only)
-Colors,22,22,0,0,7,15,No (closed proprietary OTT apps only)
-Zee,44,44,0,0,15,29,No (closed proprietary OTT apps only)
-All Other TV Guide Channels,861,Not individually audited (sample: WDVLive/HLSPartner),Not individually audited,Not individually audited,326,535,No (closed proprietary OTT apps only)
+network_family,tv_guide_unique_ids,mpeg_dash_clearkey_drm,hls_cookie_gated,no_website_stream,tv_guide_playable_in_dtv_m3u,tv_guide_unavailable_fta,tv_guide_drm_only_excluded,non_tv_guide_fta_in_dtv_m3u,total_in_dtv_m3u,official_external_api_available
+Star,59,58,0,1,4,1,54,0,4,No (closed proprietary OTT apps only)
+Sony,20,18,2,0,2,1,17,0,2,No (closed proprietary OTT apps only)
+Colors,22,22,0,0,7,0,15,1,8,No (closed proprietary OTT apps only)
+Zee,44,44,0,0,15,2,27,8,23,No (closed proprietary OTT apps only)
+All Other TV Guide Channels,861,Not individually audited (sample: WDVLive/HLSPartner),Not individually audited,Not individually audited,374,8,479,360,734,No (closed proprietary OTT apps only)
