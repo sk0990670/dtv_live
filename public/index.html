@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IPTV Automation Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111a2e;
+      --border: #23314f;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 1.6rem; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .endpoints {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .card-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .url-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .url-row code {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      background: #080d19;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      color: var(--accent);
+    }
+    button, .btn {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button:hover, .btn:hover { border-color: var(--accent); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.16); color: var(--ok); }
+    .badge.bad { background: rgba(239, 68, 68, 0.16); color: var(--bad); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    input, select {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    input { flex: 1; min-width: 220px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+    th { background: #0d1527; color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    .ch-cell { display: flex; align-items: center; gap: 10px; }
+    .ch-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; background: #080d19; }
+    .empty { text-align: center; color: var(--muted); padding: 28px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Automated IPTV Playlist &amp; EPG Status</h1>
+        <div class="subtitle">Daily 04:00 AM IST (Asia/Kolkata) sync via GitHub Actions &amp; GitHub Pages</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="playlist.m3u" download>Download M3U</a>
+        <a class="btn" href="epg.xml" download>Download XMLTV</a>
+        <a class="btn" href="last-update.json" download>Diagnostic JSON</a>
+      </div>
+    </header>
+
+    <section class="endpoints">
+      <div class="card">
+        <div class="card-label">Permanent TiviMate M3U URL</div>
+        <div class="url-row">
+          <code id="m3u-url">playlist.m3u</code>
+          <button onclick="copyUrl('m3u-url', this)">Copy</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Permanent TiviMate XMLTV EPG URL</div>
+        <div class="url-row">
+          <code id="epg-url">epg.xml</code>
+          <button onclick="copyUrl('epg-url', this)">Copy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="card"><div class="card-label">Last Update (IST)</div><div class="stat-val" id="last-update" style="font-size:1rem;">—</div></div>
+      <div class="card"><div class="card-label">Total Channels</div><div class="stat-val" id="total-channels">—</div></div>
+      <div class="card"><div class="card-label">Working Streams</div><div class="stat-val" id="working-streams">—</div></div>
+      <div class="card"><div class="card-label">Unavailable Streams</div><div class="stat-val" id="unavailable-streams">—</div></div>
+      <div class="card"><div class="card-label">EPG Channels</div><div class="stat-val" id="epg-count">—</div></div>
+      <div class="card"><div class="card-label">Sync Status</div><div class="stat-val" id="sync-status" style="font-size:1.1rem;">—</div></div>
+    </section>
+
+    <section class="controls">
+      <input type="search" id="search" placeholder="Search channels by name or tvg-id...">
+      <select id="genre-filter"><option value="">All Genres</option></select>
+      <select id="lang-filter"><option value="">All Languages</option></select>
+      <select id="status-filter">
+        <option value="">All Statuses</option>
+        <option value="working">Working Only</option>
+        <option value="unavailable">Unavailable Only</option>
+      </select>
+    </section>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>tvg-id</th>
+          <th>Genre</th>
+          <th>Language</th>
+          <th>Health</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody id="channel-rows">
+        <tr><td colspan="6" class="empty">Loading channel status...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const base = new URL(".", window.location.href).href;
+    document.getElementById("m3u-url").textContent = base + "playlist.m3u";
+    document.getElementById("epg-url").textContent = base + "epg.xml";
+
+    function copyUrl(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => btn.textContent = orig, 1500);
+      });
+    }
+
+    let allChannels = [];
+
+    function renderTable() {
+      const q = document.getElementById("search").value.trim().toLowerCase();
+      const g = document.getElementById("genre-filter").value;
+      const l = document.getElementById("lang-filter").value;
+      const s = document.getElementById("status-filter").value;
+
+      const filtered = allChannels.filter(ch => {
+        if (q && !ch.name.toLowerCase().includes(q) && !ch.tvg_id.toLowerCase().includes(q)) return false;
+        if (g && ch.genre !== g) return false;
+        if (l && ch.language !== l) return false;
+        if (s && ch.status !== s) return false;
+        return true;
+      });
+
+      const tbody = document.getElementById("channel-rows");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="6" class="empty">No matching channels found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(ch => {
+        const badge = ch.status === "working"
+          ? '<span class="badge ok">Working</span>'
+          : '<span class="badge bad">Unavailable</span>';
+        const logo = ch.logo ? `<img class="ch-logo" src="${ch.logo}" alt="">` : "";
+        return `<tr>
+          <td><div class="ch-cell">${logo}<span>${escapeHtml(ch.name)}</span></div></td>
+          <td><code>${escapeHtml(ch.tvg_id)}</code></td>
+          <td>${escapeHtml(ch.genre)}</td>
+          <td>${escapeHtml(ch.language)}</td>
+          <td>${badge}</td>
+          <td style="color:var(--muted);font-size:0.82rem;">${escapeHtml(ch.reason || "")}</td>
+        </tr>`;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    fetch("last-update.json?ts=" + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("last-update").textContent = data.last_successful_update || "—";
+        document.getElementById("total-channels").textContent = data.total_channels ?? "—";
+        document.getElementById("working-streams").textContent = data.working_authorized_streams ?? "—";
+        document.getElementById("unavailable-streams").textContent = data.unavailable_streams ?? "—";
+        document.getElementById("epg-count").textContent = data.epg_channel_count ?? "—";
+        document.getElementById("sync-status").textContent = data.source_synchronization_status || "—";
+
+        allChannels = data.channels || [];
+        const genres = [...new Set(allChannels.map(c => c.genre).filter(Boolean))].sort();
+        const langs = [...new Set(allChannels.map(c => c.language).filter(Boolean))].sort();
+        const gSel = document.getElementById("genre-filter");
+        genres.forEach(g => gSel.add(new Option(g, g)));
+        const lSel = document.getElementById("lang-filter");
+        langs.forEach(l => lSel.add(new Option(l, l)));
+
+        renderTable();
+      })
+      .catch(() => {
+        document.getElementById("channel-rows").innerHTML =
+          '<tr><td colspan="6" class="empty">Failed to load last-update.json.</td></tr>';
+      });
+
+    ["search", "genre-filter", "lang-filter", "status-filter"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderTable);
+      document.getElementById(id).addEventListener("change", renderTable);
+    });
+  </script>
+</body>
+</html>

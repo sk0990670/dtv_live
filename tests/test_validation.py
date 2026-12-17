@@ -1,0 +1,189 @@
+"""Tests for stream validation, empty-source handling, file preservation, and workflow YAML."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import httpx
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from channel_fetcher import Channel  # noqa: E402
+from main import run_pipeline  # noqa: E402
+from stream_validator import validate_single_stream  # noqa: E402
+
+
+def _patch_httpx_client(monkeypatch, handler) -> None:
+    transport = httpx.MockTransport(handler)
+    orig_client = httpx.Client
+
+    def fake_client(*args, **kwargs):
+        kwargs["transport"] = transport
+        return orig_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "Client", fake_client)
+
+
+def test_stream_validator_rejects_html_200_and_encrypted_hls(monkeypatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/html":
+            return httpx.Response(200, headers={"Content-Type": "text/html"}, text="<html>Login</html>")
+        if request.url.path == "/drm.m3u8":
+            body = '#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="https://example.com/key"\nseg1.ts\n'
+            return httpx.Response(200, headers={"Content-Type": "application/vnd.apple.mpegurl"}, text=body)
+        if request.url.path == "/open.m3u8":
+            body = "#EXTM3U\n#EXTINF:6.0,\nseg1.ts\n"
+            return httpx.Response(200, headers={"Content-Type": "application/vnd.apple.mpegurl"}, text=body)
+        if request.url.path == "/seg1.ts":
+            return httpx.Response(200, headers={"Content-Type": "video/MP2T"}, content=b"\x47\x40\x00\x10" * 16)
+        return httpx.Response(404)
+
+    _patch_httpx_client(monkeypatch, handler)
+
+    html_ch = Channel(id="h", tvg_id="H", name="HTML", stream_url="https://mock.test/html")
+    drm_ch = Channel(id="d", tvg_id="D", name="DRM", stream_url="https://mock.test/drm.m3u8")
+    ok_ch = Channel(id="o", tvg_id="O", name="Open", stream_url="https://mock.test/open.m3u8")
+
+    assert not validate_single_stream(html_ch, max_retries=1).is_working
+    assert not validate_single_stream(drm_ch, max_retries=1).is_working
+    res_ok = validate_single_stream(ok_ch, max_retries=1)
+    assert res_ok.is_working, res_ok.reason
+
+
+def test_empty_source_preserves_existing_valid_files(tmp_path: Path) -> None:
+    data_dir = tmp_path / "data"
+    out_dir = tmp_path / "public"
+    data_dir.mkdir()
+    out_dir.mkdir()
+
+    (data_dir / "channels.json").write_text(json.dumps({"channels": []}), encoding="utf-8")
+    (data_dir / "sources.json").write_text(
+        json.dumps(
+            {
+                "settings": {"max_retries": 1},
+                "sources": [
+                    {
+                        "id": "empty-local",
+                        "name": "Empty Local",
+                        "type": "local_json",
+                        "enabled": True,
+                        "authorized": True,
+                        "path": str(data_dir / "channels.json"),
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    prev_m3u = '#EXTM3U\n#EXTINF:-1 tvg-id="Keep.1" tvg-name="Keep" group-title="News",Keep\nhttps://example.com/keep.m3u8\n'
+    prev_epg = '<?xml version="1.0" encoding="UTF-8"?>\n<tv><channel id="Keep.1"><display-name>Keep</display-name></channel></tv>\n'
+    prev_status = '{"last_successful_update": "2026-12-16T04:00:00+05:30"}\n'
+
+    (out_dir / "playlist.m3u").write_text(prev_m3u, encoding="utf-8")
+    (out_dir / "epg.xml").write_text(prev_epg, encoding="utf-8")
+    (out_dir / "last-update.json").write_text(prev_status, encoding="utf-8")
+
+    exit_code = run_pipeline(
+        config_path=data_dir / "sources.json",
+        base_dir=tmp_path,
+        output_dir=out_dir,
+    )
+    assert exit_code == 1
+    assert (out_dir / "playlist.m3u").read_text(encoding="utf-8") == prev_m3u
+    assert (out_dir / "epg.xml").read_text(encoding="utf-8") == prev_epg
+    assert (out_dir / "last-update.json").read_text(encoding="utf-8") == prev_status
+
+
+def test_pipeline_publishes_valid_outputs_when_source_succeeds(tmp_path: Path, monkeypatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/live.m3u8":
+            return httpx.Response(200, text="#EXTM3U\n#EXTINF:4.0,\nchunk.ts\n")
+        if request.url.path == "/chunk.ts":
+            return httpx.Response(200, headers={"Content-Type": "video/MP2T"}, content=b"TSDATA")
+        return httpx.Response(404)
+
+    _patch_httpx_client(monkeypatch, handler)
+
+    data_dir = tmp_path / "data"
+    out_dir = tmp_path / "public"
+    data_dir.mkdir()
+    out_dir.mkdir()
+
+    (data_dir / "channels.json").write_text(
+        json.dumps(
+            {
+                "channels": [
+                    {
+                        "id": "demo-1",
+                        "tvg_id": "Demo.1",
+                        "name": "Demo One",
+                        "genre": "News",
+                        "language": "English",
+                        "stream_url": "https://mock.test/live.m3u8",
+                        "authorized": True,
+                        "is_drm": False,
+                    }
+                ],
+                "epg_programmes": [
+                    {
+                        "channel_id": "Demo.1",
+                        "title": "Daily Bulletin",
+                        "start": "2026-12-17T08:00:00+05:30",
+                        "stop": "2026-12-17T09:00:00+05:30",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (data_dir / "sources.json").write_text(
+        json.dumps(
+            {
+                "settings": {"max_retries": 1, "validate_media_segments": True},
+                "sources": [
+                    {
+                        "id": "local",
+                        "name": "Local",
+                        "type": "local_json",
+                        "enabled": True,
+                        "authorized": True,
+                        "path": str(data_dir / "channels.json"),
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    exit_code = run_pipeline(
+        config_path=data_dir / "sources.json",
+        base_dir=tmp_path,
+        output_dir=out_dir,
+        epg_url_header="https://example.github.io/iptv/epg.xml",
+    )
+    assert exit_code == 0
+    assert "Demo.1" in (out_dir / "playlist.m3u").read_text(encoding="utf-8")
+    assert "Daily Bulletin" in (out_dir / "epg.xml").read_text(encoding="utf-8")
+    status = json.loads((out_dir / "last-update.json").read_text(encoding="utf-8"))
+    assert status["working_authorized_streams"] == 1
+    assert status["epg_channel_count"] == 1
+    assert status["timezone"] == "Asia/Kolkata"
+
+
+def test_github_actions_workflow_yaml_is_valid() -> None:
+    wf_path = ROOT / ".github" / "workflows" / "daily-update.yml"
+    data = yaml.safe_load(wf_path.read_text(encoding="utf-8"))
+    # PyYAML parses bare `on` key as boolean True in YAML 1.1
+    on_block = data.get("on") or data.get(True)
+    assert on_block is not None
+    assert "workflow_dispatch" in on_block
+    sched = on_block["schedule"]
+    assert sched[0]["cron"] == "0 4 * * *"
+    assert sched[0]["timezone"] == "Asia/Kolkata"
+    assert data["permissions"]["pages"] == "write"
+    assert data["permissions"]["id-token"] == "write"

@@ -1,0 +1,9 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="BipBop.Demo" tvg-name="Apple BipBop Test Stream" tvg-logo="https://dummyimage.com/256x256/0f172a/38bdf8.png&text=BipBop" tvg-language="English" group-title="Educational",Apple BipBop Test Stream
+https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
+#EXTINF:-1 tvg-id="TearsOfSteel.Demo" tvg-name="Tears of Steel (Open Demo)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Tears_of_Steel_poster.jpg/320px-Tears_of_Steel_poster.jpg" tvg-language="English" group-title="Entertainment",Tears of Steel (Open Demo)
+https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8
+#EXTINF:-1 tvg-id="BigBuckBunny.Demo" tvg-name="Big Buck Bunny (Open Demo)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/320px-Big_buck_bunny_poster_big.jpg" tvg-language="English" group-title="Movies",Big Buck Bunny (Open Demo)
+https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8
+#EXTINF:-1 tvg-id="DW.English" tvg-name="DW English" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/512px-Deutsche_Welle_symbol_2012.svg.png" tvg-language="English" group-title="News",DW English
+https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8

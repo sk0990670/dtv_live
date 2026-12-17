@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "description": "Authorized channel inventory database. Only unencrypted, publicly reusable or explicitly licensed stream URLs should be stored here.",
+  "updated_at": null,
+  "channels": [
+    {
+      "id": "dw-english",
+      "tvg_id": "DW.English",
+      "name": "DW English",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/512px-Deutsche_Welle_symbol_2012.svg.png",
+      "genre": "News",
+      "language": "English",
+      "stream_url": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/index.m3u8",
+      "is_drm": false,
+      "authorized": true,
+      "source": "Deutsche Welle Public HLS"
+    },
+    {
+      "id": "mux-bbb-demo",
+      "tvg_id": "BigBuckBunny.Demo",
+      "name": "Big Buck Bunny (Open Demo)",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/320px-Big_buck_bunny_poster_big.jpg",
+      "genre": "Movies",
+      "language": "English",
+      "stream_url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "is_drm": false,
+      "authorized": true,
+      "source": "Mux / Blender Foundation Open Test Stream"
+    },
+    {
+      "id": "unified-tears-demo",
+      "tvg_id": "TearsOfSteel.Demo",
+      "name": "Tears of Steel (Open Demo)",
+      "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Tears_of_Steel_poster.jpg/320px-Tears_of_Steel_poster.jpg",
+      "genre": "Entertainment",
+      "language": "English",
+      "stream_url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+      "is_drm": false,
+      "authorized": true,
+      "source": "Unified Streaming / Blender Foundation Open Test Stream"
+    },
+    {
+      "id": "apple-bipbop-demo",
+      "tvg_id": "BipBop.Demo",
+      "name": "Apple BipBop Test Stream",
+      "logo": "https://dummyimage.com/256x256/0f172a/38bdf8.png&text=BipBop",
+      "genre": "Educational",
+      "language": "English",
+      "stream_url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "is_drm": false,
+      "authorized": true,
+      "source": "Apple Public HLS Authoring Example"
+    }
+  ],
+  "epg_programmes": []
+}

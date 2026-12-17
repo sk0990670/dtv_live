@@ -1,0 +1,98 @@
+---
+name: Daily IPTV Playlist & EPG Update
+
+on:
+  schedule:
+    # Runs daily at 04:00 AM IST (equivalent to 22:30 UTC previous day)
+    - cron: "0 4 * * *"
+      timezone: "Asia/Kolkata"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/**"
+      - "data/**"
+      - "public/index.html"
+      - "tests/**"
+      - "requirements.txt"
+      - ".github/workflows/daily-update.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Fetch, Validate, and Generate IPTV Files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+
+      - name: Run unit tests
+        run: pytest -v
+
+      - name: Compute permanent GitHub Pages EPG URL
+        id: urls
+        shell: bash
+        run: |
+          OWNER="${{ github.repository_owner }}"
+          REPO="${{ github.event.repository.name }}"
+          if [ "$REPO" = "${OWNER}.github.io" ]; then
+            BASE_URL="https://${OWNER}.github.io"
+          else
+            BASE_URL="https://${OWNER}.github.io/${REPO}"
+          fi
+          echo "epg_url=${BASE_URL}/epg.xml" >> "$GITHUB_OUTPUT"
+
+      - name: Generate and validate playlist and EPG
+        env:
+          PUBLIC_EPG_URL: ${{ steps.urls.outputs.epg_url }}
+          IPTV_SOURCE_JSON_URL: ${{ vars.IPTV_SOURCE_JSON_URL }}
+          IPTV_SOURCE_M3U_URL: ${{ vars.IPTV_SOURCE_M3U_URL }}
+          IPTV_EPG_XMLTV_URL: ${{ vars.IPTV_EPG_XMLTV_URL }}
+          IPTV_SOURCE_HEADERS_JSON: ${{ secrets.IPTV_SOURCE_HEADERS_JSON }}
+        run: python scripts/main.py --verbose
+
+      - name: Verify generated files exist and are non-empty
+        shell: bash
+        run: |
+          test -s public/playlist.m3u
+          test -s public/epg.xml
+          test -s public/last-update.json
+          test -s public/index.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "public"
+
+  deploy:
+    name: Deploy to GitHub Pages
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,57 @@
+{
+  "settings": {
+    "timezone": "Asia/Kolkata",
+    "request_timeout_seconds": 12,
+    "max_retries": 3,
+    "retry_backoff_seconds": 1.5,
+    "validate_media_segments": true,
+    "max_concurrency": 6,
+    "skip_drm_streams": true,
+    "epg_days": 3,
+    "user_agent": "IPTV-Automation/1.0 (+https://github.com/)"
+  },
+  "sources": [
+    {
+      "id": "local-authorized-inventory",
+      "name": "Local Authorized Channel Inventory",
+      "type": "local_json",
+      "enabled": true,
+      "path": "data/channels.json",
+      "authorized": true,
+      "notes": "Seeded with verified public-domain / Creative Commons test streams and DW English public HLS stream. Add your own licensed channels here or enable a remote adapter below."
+    },
+    {
+      "id": "custom-authorized-json",
+      "name": "Custom Authorized JSON Feed",
+      "type": "remote_json",
+      "enabled": false,
+      "url": "",
+      "url_env": "IPTV_SOURCE_JSON_URL",
+      "headers_env": "IPTV_SOURCE_HEADERS_JSON",
+      "authorized": true,
+      "notes": "Set enabled=true and provide url or IPTV_SOURCE_JSON_URL secret/variable for an authorized JSON channel/EPG endpoint."
+    },
+    {
+      "id": "custom-authorized-m3u",
+      "name": "Custom Authorized M3U Feed",
+      "type": "remote_m3u",
+      "enabled": false,
+      "url": "",
+      "url_env": "IPTV_SOURCE_M3U_URL",
+      "default_genre": "General",
+      "default_language": "English",
+      "authorized": true,
+      "notes": "Set enabled=true and provide url or IPTV_SOURCE_M3U_URL secret/variable for an authorized unencrypted M3U playlist."
+    },
+    {
+      "id": "custom-authorized-xmltv",
+      "name": "Custom Authorized XMLTV EPG Feed",
+      "type": "remote_xmltv",
+      "enabled": false,
+      "url": "",
+      "url_env": "IPTV_EPG_XMLTV_URL",
+      "authorized": true,
+      "notes": "Set enabled=true and provide url or IPTV_EPG_XMLTV_URL secret/variable to merge authorized XMLTV EPG schedules."
+    }
+  ]
+}

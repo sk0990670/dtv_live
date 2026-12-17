@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv generator-info-name="IPTV-Automation" date="20261217163645 +0530">
+  <channel id="BipBop.Demo">
+    <display-name lang="en">Apple BipBop Test Stream</display-name>
+    <icon src="https://dummyimage.com/256x256/0f172a/38bdf8.png&amp;text=BipBop" />
+  </channel>
+  <channel id="TearsOfSteel.Demo">
+    <display-name lang="en">Tears of Steel (Open Demo)</display-name>
+    <icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Tears_of_Steel_poster.jpg/320px-Tears_of_Steel_poster.jpg" />
+  </channel>
+  <channel id="BigBuckBunny.Demo">
+    <display-name lang="en">Big Buck Bunny (Open Demo)</display-name>
+    <icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Big_buck_bunny_poster_big.jpg/320px-Big_buck_bunny_poster_big.jpg" />
+  </channel>
+  <channel id="DW.English">
+    <display-name lang="en">DW English</display-name>
+    <icon src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/512px-Deutsche_Welle_symbol_2012.svg.png" />
+  </channel>
+</tv>
