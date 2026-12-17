@@ -14,7 +14,7 @@ from channel_fetcher import (
 )
 
 ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)="([^"]*)"')
-FORBIDDEN_RES_IN_NAME_RE = re.compile(r"\b(?:2160p|1440p|1080p|720p|576p|480p|360p)\b", re.I)
+FORBIDDEN_RES_IN_NAME_RE = re.compile(r"\b(?:\d{3,4}[pi]|4k)\b", re.I)
 FORBIDDEN_DUP_GROUP_RE = re.compile(r"\(\d+\)\s*$")
 
 

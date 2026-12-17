@@ -67,8 +67,11 @@ def test_canonicalize_genre_eliminates_duplicate_labels() -> None:
 def test_clean_display_name_strips_resolution_tags_only() -> None:
     assert clean_display_name("Star Plus HD (1080p) [Geo-blocked]") == "Star Plus HD"
     assert clean_display_name("Star Plus HD 1080p", strip_hd_sd=True) == "Star Plus"
+    assert clean_display_name("Colors Gujarati (396p)") == "Colors Gujarati"
+    assert clean_display_name("Colors Kannada HD (1080i)") == "Colors Kannada HD"
     assert clean_display_name("Sony SAB 720p") == "Sony SAB"
     assert clean_display_name("Zee TV 4K") == "Zee TV"
+    assert clean_display_name("DY 365 (720p)") == "DY 365"
     assert clean_display_name("Sony Sports Ten 3 Hindi (1080p)") == "Sony Sports Ten 3 Hindi"
 
 
