@@ -14,6 +14,7 @@ on:
       - "scripts/**"
       - "data/**"
       - "public/index.html"
+      - "Reports/**"
       - "tests/**"
       - "requirements.txt"
       - ".github/workflows/daily-update.yml"
@@ -79,6 +80,9 @@ jobs:
           test -s public/validation_report.json
           test -s public/tv_guide_order_comparison.csv
           test -s public/index.html
+          test -s Reports/playback_architecture_report.md
+          test -s Reports/drm_compatibility_report.csv
+          test -s Reports/network_availability_report.csv
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

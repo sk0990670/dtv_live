@@ -37,6 +37,7 @@ from playlist_generator import (  # noqa: E402
     select_highest_resolution_variants,
     validate_m3u,
 )
+from report_generator import write_reports  # noqa: E402
 from stream_validator import StreamValidationResult, ensure_valid_logos, validate_streams  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
@@ -481,6 +482,16 @@ def run_pipeline(
 
     for rel_path, content in generate_grouped_subplaylists(final_channels, epg_url=epg_url_header).items():
         _atomic_write_text(output_dir / rel_path, content)
+
+    reports_dir = base_dir / "Reports"
+    audit_path = base_dir / "data" / "network_architecture_audit.json"
+    if fetch_result.tv_guide_catalog:
+        write_reports(
+            reports_dir=reports_dir,
+            audit_path=audit_path,
+            tv_guide_catalog=fetch_result.tv_guide_catalog,
+            final_channels=final_channels,
+        )
 
     logger.info(
         "Published DTV.m3u & playlist.m3u (%d channels in TV Guide order) and epg.xml (%d channels with programmes) to %s",

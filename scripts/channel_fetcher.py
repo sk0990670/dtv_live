@@ -376,21 +376,86 @@ def _fetch_text_with_retry(
     raise RuntimeError(f"Failed to fetch {url} after {max_retries} attempts: {last_exc}")
 
 
+def _load_tv_guide_db(db_path: Path) -> dict[str, TvGuideEntry]:
+    if not db_path.exists():
+        return {}
+    try:
+        raw = json.loads(db_path.read_text(encoding="utf-8"))
+        items = raw.get("channels", []) if isinstance(raw, dict) else []
+        loaded: dict[str, TvGuideEntry] = {}
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+            cid = str(item.get("id") or "").strip()
+            pos = item.get("tv_guide_position")
+            if not cid or not isinstance(pos, int):
+                continue
+            loaded[cid] = TvGuideEntry(
+                position=pos,
+                id=cid,
+                name=str(item.get("name") or ""),
+                clean_name=str(item.get("clean_name") or item.get("name") or ""),
+                thumbnail=str(item.get("thumbnail") or ""),
+                genre=canonicalize_genre(str(item.get("genre") or "Other")),
+                raw_genres=[str(g) for g in (item.get("raw_genres") or [])],
+                language=canonicalize_language(str(item.get("language") or "Hindi")),
+                vendor=str(item.get("vendor") or ""),
+                channel_number=item.get("channel_number") if isinstance(item.get("channel_number"), int) else None,
+            )
+        return loaded
+    except Exception as exc:
+        logger.warning("Failed to read TV Guide DB %s: %s", db_path, exc)
+        return {}
+
+
+def _save_tv_guide_db(db_path: Path, entries: list[TvGuideEntry]) -> None:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "schema_version": 1,
+        "updated_at": datetime.now(IST).isoformat(timespec="seconds"),
+        "total_channels": len(entries),
+        "channels": [
+            {
+                "tv_guide_position": e.position,
+                "id": e.id,
+                "name": e.name,
+                "clean_name": e.clean_name,
+                "genre": e.genre,
+                "raw_genres": e.raw_genres,
+                "language": e.language,
+                "thumbnail": e.thumbnail,
+                "vendor": e.vendor,
+                "channel_number": e.channel_number,
+            }
+            for e in entries
+        ],
+    }
+    db_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def fetch_tv_guide_catalog(
     catalog_cfg: dict[str, Any],
     settings: dict[str, Any],
+    base_dir: Path | None = None,
 ) -> list[TvGuideEntry]:
-    """Fetch complete paginated TV Guide channel catalog in exact display order.
+    """Fetch complete paginated TV Guide channel catalog and persist stable positions.
 
     Collects only channel catalog metadata (order, ID, name, thumbnail, genre,
     language, vendor). Never extracts DRM keys, auth cookies, or restricted URLs.
+    Existing channel IDs retain their stored tv_guide_position across daily updates.
     """
     if not catalog_cfg.get("enabled", False):
         return []
 
+    db_rel = str(catalog_cfg.get("db_path") or "data/tv_guide_db.json")
+    db_path = Path(db_rel)
+    if not db_path.is_absolute() and base_dir is not None:
+        db_path = base_dir / db_rel
+    existing_db = _load_tv_guide_db(db_path)
+
     api_url = str(catalog_cfg.get("api_url") or "").strip()
     if not _is_valid_http_url(api_url):
-        return []
+        return sorted(existing_db.values(), key=lambda e: e.position)
 
     page_size = max(25, int(catalog_cfg.get("page_size", 100)))
     timeout = max(15.0, float(settings.get("request_timeout_seconds", 8)))
@@ -398,7 +463,6 @@ def fetch_tv_guide_catalog(
     backoff = float(settings.get("retry_backoff_seconds", 1.0))
     user_agent = str(settings.get("user_agent", "IPTV-Automation/1.0"))
 
-    # Verify SSR order on /tv-guide if reachable (non-fatal diagnostic check)
     tv_guide_url = str(catalog_cfg.get("tv_guide_url") or "").strip()
     ssr_first_ids: list[str] = []
     if _is_valid_http_url(tv_guide_url):
@@ -411,21 +475,27 @@ def fetch_tv_guide_catalog(
     raw_items: list[dict[str, Any]] = []
     offset = 0
     reported_total: int | None = None
-    while True:
-        sep = "&" if "?" in api_url else "?"
-        page_url = f"{api_url}{sep}offset={offset}&limit={page_size}"
-        payload = json.loads(
-            _fetch_text_with_retry(page_url, timeout, max_retries, backoff, user_agent)
-        )
-        batch = payload.get("channels", []) if isinstance(payload, dict) else []
-        if reported_total is None and isinstance(payload, dict) and payload.get("total") is not None:
-            reported_total = int(payload["total"])
-        if not batch:
-            break
-        raw_items.extend(batch)
-        if not payload.get("hasMore"):
-            break
-        offset += len(batch)
+    try:
+        while True:
+            sep = "&" if "?" in api_url else "?"
+            page_url = f"{api_url}{sep}offset={offset}&limit={page_size}"
+            payload = json.loads(
+                _fetch_text_with_retry(page_url, timeout, max_retries, backoff, user_agent)
+            )
+            batch = payload.get("channels", []) if isinstance(payload, dict) else []
+            if reported_total is None and isinstance(payload, dict) and payload.get("total") is not None:
+                reported_total = int(payload["total"])
+            if not batch:
+                break
+            raw_items.extend(batch)
+            if not payload.get("hasMore"):
+                break
+            offset += len(batch)
+    except Exception as exc:
+        if existing_db:
+            logger.warning("TV Guide API failed (%s); preserving stored positions from %s", exc, db_path)
+            return sorted(existing_db.values(), key=lambda e: e.position)
+        raise
 
     if ssr_first_ids:
         api_first_ids = [str(it.get("id") or "") for it in raw_items[: len(ssr_first_ids)]]
@@ -441,37 +511,46 @@ def fetch_tv_guide_catalog(
             reported_total,
         )
 
-    entries: list[TvGuideEntry] = []
-    seen_ids: set[str] = set()
+    max_existing_pos = max((e.position for e in existing_db.values()), default=0)
+    next_append_pos = max_existing_pos + 1
+    entries_by_id: dict[str, TvGuideEntry] = dict(existing_db)
+
     for idx, item in enumerate(raw_items, start=1):
         cid = str(item.get("id") or "").strip()
         raw_name = re.sub(r"[\s\xa0\t]+", " ", str(item.get("name") or "")).strip()
-        if not cid or not raw_name or cid in seen_ids:
+        if not cid or not raw_name:
             continue
-        seen_ids.add(cid)
         raw_genres = [str(g) for g in (item.get("genres") or []) if g]
         genre = canonicalize_genre(raw_genres[0] if raw_genres else "Other", default_genre="Other")
         language = canonicalize_language(str(item.get("language") or "Hindi"), default_lang="Hindi")
         order_val = item.get("order")
-        pos = int(order_val) if isinstance(order_val, int) else idx
 
-        entries.append(
-            TvGuideEntry(
-                position=pos,
-                id=cid,
-                name=raw_name,
-                clean_name=clean_display_name(raw_name, strip_hd_sd=False),
-                thumbnail=str(item.get("thumbnail") or "").strip(),
-                genre=genre,
-                raw_genres=raw_genres,
-                language=language,
-                vendor=str(item.get("vendor") or "").strip(),
-                channel_number=item.get("channelNumber") if isinstance(item.get("channelNumber"), int) else None,
-            )
+        if cid in existing_db:
+            # Preserve existing stored tv_guide_position across daily updates
+            pos = existing_db[cid].position
+        elif not existing_db:
+            pos = int(order_val) if isinstance(order_val, int) else idx
+        else:
+            pos = next_append_pos
+            next_append_pos += 1
+
+        entries_by_id[cid] = TvGuideEntry(
+            position=pos,
+            id=cid,
+            name=raw_name,
+            clean_name=clean_display_name(raw_name, strip_hd_sd=False),
+            thumbnail=str(item.get("thumbnail") or "").strip(),
+            genre=genre,
+            raw_genres=raw_genres,
+            language=language,
+            vendor=str(item.get("vendor") or "").strip(),
+            channel_number=item.get("channelNumber") if isinstance(item.get("channelNumber"), int) else None,
         )
 
-    entries.sort(key=lambda e: e.position)
-    logger.info("Fetched %d unique channels from TV Guide reference catalog", len(entries))
+    entries = sorted(entries_by_id.values(), key=lambda e: e.position)
+    if base_dir is not None or db_path.is_absolute():
+        _save_tv_guide_db(db_path, entries)
+    logger.info("Loaded %d unique channels from TV Guide reference catalog (DB persisted)", len(entries))
     return entries
 
 
@@ -923,7 +1002,7 @@ def fetch_all_sources(config_path: Path, base_dir: Path) -> tuple[FetchResult, d
 
     if isinstance(tv_guide_cfg, dict) and tv_guide_cfg.get("enabled", False):
         try:
-            result.tv_guide_catalog = fetch_tv_guide_catalog(tv_guide_cfg, settings)
+            result.tv_guide_catalog = fetch_tv_guide_catalog(tv_guide_cfg, settings, base_dir=base_dir)
         except Exception as exc:
             logger.warning("TV Guide reference catalog fetch failed (non-fatal): %s", exc)
 

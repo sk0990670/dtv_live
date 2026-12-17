@@ -12,8 +12,9 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from channel_fetcher import Channel  # noqa: E402
+from channel_fetcher import Channel, TvGuideEntry, _load_tv_guide_db, _save_tv_guide_db  # noqa: E402
 from main import run_pipeline  # noqa: E402
+from report_generator import build_drm_compatibility_csv, build_network_availability_csv  # noqa: E402
 from stream_validator import StreamValidationResult, ensure_valid_logos, validate_single_stream  # noqa: E402
 
 
@@ -217,3 +218,59 @@ def test_ensure_valid_logos_clears_broken_logo(monkeypatch) -> None:
     assert missing == 1
     assert ch_good.logo == "https://m.test/good.png"
     assert ch_bad.logo == ""
+
+
+def test_tv_guide_db_persistence_and_reports(tmp_path: Path) -> None:
+    db_path = tmp_path / "tv_guide_db.json"
+    entries = [
+        TvGuideEntry(
+            position=1,
+            id="301998",
+            name="Star Plus HD",
+            clean_name="Star Plus HD",
+            thumbnail="",
+            genre="Entertainment",
+            raw_genres=["Entertainment"],
+            language="Hindi",
+            vendor="JioStar",
+        ),
+        TvGuideEntry(
+            position=5,
+            id="300266",
+            name="Sony Entertainment Television HD",
+            clean_name="Sony Entertainment Television HD",
+            thumbnail="",
+            genre="Entertainment",
+            raw_genres=["Entertainment"],
+            language="Hindi",
+            vendor="Sony",
+        ),
+    ]
+    _save_tv_guide_db(db_path, entries)
+    loaded = _load_tv_guide_db(db_path)
+    assert loaded["301998"].position == 1
+    assert loaded["300266"].position == 5
+
+    playable = [
+        Channel(
+            id="sony-hd",
+            tvg_id="300266",
+            name="Sony Entertainment Television HD",
+            stream_url="https://example.com/sony.m3u8",
+            genre="Entertainment",
+            language="Hindi",
+            tv_guide_position=5,
+            tv_guide_id="300266",
+            verified_resolution="1080p",
+            resolution_rank=5,
+        )
+    ]
+    audit_path = tmp_path / "audit.json"
+    audit_path.write_text(json.dumps({"audited_channels": []}), encoding="utf-8")
+
+    drm_csv = build_drm_compatibility_csv(entries, playable, audit_path)
+    net_csv = build_network_availability_csv(entries, playable, audit_path)
+    assert "EXCLUDED_DRM_OR_COOKIE_RESTRICTED" in drm_csv
+    assert "PLAYABLE_AUTHORIZED_FTA" in drm_csv
+    assert "Star,1," in net_csv
+    assert "Sony,1," in net_csv
