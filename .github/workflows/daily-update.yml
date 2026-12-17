@@ -72,9 +72,12 @@ jobs:
       - name: Verify generated files exist and are non-empty
         shell: bash
         run: |
+          test -s public/DTV.m3u
           test -s public/playlist.m3u
           test -s public/epg.xml
           test -s public/last-update.json
+          test -s public/validation_report.json
+          test -s public/tv_guide_order_comparison.csv
           test -s public/index.html
 
       - name: Configure GitHub Pages

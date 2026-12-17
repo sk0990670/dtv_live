@@ -1,4 +1,4 @@
-"""Channel and EPG source adapters for authorized IPTV feeds."""
+"""Channel, TV Guide catalog, and EPG source adapters for authorized IPTV feeds."""
 
 from __future__ import annotations
 
@@ -22,6 +22,102 @@ logger = logging.getLogger(__name__)
 
 IST = ZoneInfo("Asia/Kolkata")
 ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)="([^"]*)"')
+NUMBERED_DUP_SUFFIX_RE = re.compile(r"\s*\(\d+\)\s*$")
+RES_PARENS_RE = re.compile(
+    r"\s*\(\s*(?:2160p|1440p|1080p|720p|576p|480p|360p|240p|4k|uhd|fhd|hd|sd)\s*\)",
+    re.I,
+)
+BRACKET_TAG_RE = re.compile(r"\s*\[[^\]]+\]")
+RES_TOKEN_END_RE = re.compile(r"(?:\s+(?:2160p|1440p|1080p|720p|576p|480p|360p|240p|4k|uhd|fhd))+$", re.I)
+
+CANONICAL_GENRES_ORDER: list[str] = [
+    "Entertainment",
+    "Movies",
+    "Sports",
+    "News",
+    "Kids",
+    "Infotainment",
+    "Music",
+    "Business",
+    "Lifestyle",
+    "Devotional",
+    "Educational",
+    "Comedy",
+    "Other",
+]
+
+GENRE_ALIASES: dict[str, str] = {
+    "entertainment": "Entertainment",
+    "general entertainment": "Entertainment",
+    "gec": "Entertainment",
+    "general": "Entertainment",
+    "movies": "Movies",
+    "movie": "Movies",
+    "cinema": "Movies",
+    "sports": "Sports",
+    "sport": "Sports",
+    "news": "News",
+    "legislative": "News",
+    "weather": "News",
+    "kids": "Kids",
+    "animation": "Kids",
+    "family": "Kids",
+    "infotainment": "Infotainment",
+    "documentary": "Infotainment",
+    "science": "Infotainment",
+    "culture": "Infotainment",
+    "classic": "Infotainment",
+    "auto": "Infotainment",
+    "music": "Music",
+    "business": "Business",
+    "business news": "Business",
+    "lifestyle": "Lifestyle",
+    "cooking": "Lifestyle",
+    "travel": "Lifestyle",
+    "shopping": "Lifestyle",
+    "shop": "Lifestyle",
+    "devotional": "Devotional",
+    "religious": "Devotional",
+    "spiritual": "Devotional",
+    "educational": "Educational",
+    "education": "Educational",
+    "comedy": "Comedy",
+    "undefined": "Other",
+    "other": "Other",
+}
+
+LANGUAGE_ORDER: list[str] = [
+    "Hindi",
+    "English",
+    "Marathi",
+    "Punjabi",
+    "Gujarati",
+    "Bengali",
+    "Bhojpuri",
+    "Tamil",
+    "Telugu",
+    "Kannada",
+    "Malayalam",
+    "Odia",
+    "Assamese",
+    "Urdu",
+    "Haryanavi",
+    "Chhattisgarhi",
+    "Nepali",
+    "French",
+]
+
+LANGUAGE_ALIASES: dict[str, str] = {
+    "chattisgarhi": "Chhattisgarhi",
+    "chhattisgarhi": "Chhattisgarhi",
+    "haryanavi": "Haryanavi",
+    "haryanvi": "Haryanavi",
+    "oriya": "Odia",
+    "odia": "Odia",
+    "bangla": "Bengali",
+    "bengali": "Bengali",
+    "jpn": "Japanese",
+}
 
 ISO_LANG_MAP: dict[str, str] = {
     "asm": "Assamese",
@@ -29,24 +125,47 @@ ISO_LANG_MAP: dict[str, str] = {
     "bho": "Bhojpuri",
     "doi": "Dogri",
     "eng": "English",
+    "fra": "French",
+    "fre": "French",
+    "gom": "Konkani",
     "guj": "Gujarati",
     "hin": "Hindi",
+    "jpn": "Japanese",
     "kan": "Kannada",
     "kas": "Kashmiri",
     "kok": "Konkani",
+    "lus": "Mizo",
     "mai": "Maithili",
     "mal": "Malayalam",
     "mar": "Marathi",
     "mni": "Manipuri",
     "nep": "Nepali",
     "ori": "Odia",
+    "ory": "Odia",
     "pan": "Punjabi",
     "san": "Sanskrit",
     "snd": "Sindhi",
     "tam": "Tamil",
     "tel": "Telugu",
+    "und": "Other",
     "urd": "Urdu",
 }
+
+
+@dataclass(slots=True)
+class TvGuideEntry:
+    """Reference channel record from the DTVWorld TV Guide / channels API."""
+
+    position: int
+    id: str
+    name: str
+    clean_name: str
+    thumbnail: str
+    genre: str
+    raw_genres: list[str]
+    language: str
+    vendor: str
+    channel_number: int | None = None
 
 
 @dataclass(slots=True)
@@ -58,11 +177,20 @@ class Channel:
     name: str
     stream_url: str
     logo: str = ""
-    genre: str = "General"
+    fallback_logo: str = ""
+    genre: str = "Other"
+    raw_genre: str = ""
     language: str = "English"
     source: str = "local"
     is_drm: bool = False
     authorized: bool = True
+    tv_guide_position: int | None = None
+    tv_guide_id: str | None = None
+    tv_guide_name: str | None = None
+    vendor: str = ""
+    source_index: int = 0
+    verified_resolution: str = "unknown"
+    resolution_rank: int = 0
 
 
 @dataclass(slots=True)
@@ -94,11 +222,14 @@ class SourceStatus:
 
 @dataclass(slots=True)
 class FetchResult:
-    """Aggregated output from all enabled sources."""
+    """Aggregated output from all enabled sources and TV Guide catalog."""
 
     channels: list[Channel] = field(default_factory=list)
     programmes: list[Programme] = field(default_factory=list)
+    tv_guide_catalog: list[TvGuideEntry] = field(default_factory=list)
     source_statuses: list[SourceStatus] = field(default_factory=list)
+    duplicate_genre_groups_fixed: list[str] = field(default_factory=list)
+    duplicate_urls_removed: int = 0
 
     @property
     def any_success(self) -> bool:
@@ -109,20 +240,64 @@ class FetchResult:
         return any(s.status == "failed" for s in self.source_statuses)
 
 
+def clean_display_name(raw_name: str, strip_hd_sd: bool = False) -> str:
+    """Remove technical resolution tags while preserving genuine channel identity."""
+    text = re.sub(r"[\s\xa0\t]+", " ", raw_name).strip()
+    text = BRACKET_TAG_RE.sub("", text)
+    text = RES_PARENS_RE.sub("", text)
+    text = RES_TOKEN_END_RE.sub("", text)
+    if strip_hd_sd:
+        text = re.sub(r"\s+(?:HD|SD)$", "", text, flags=re.I)
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def canonicalize_genre(raw_genre: str, default_genre: str = "Other") -> str:
+    """Normalize genre labels, eliminating whitespace, case, and '(2)' duplicates."""
+    if not raw_genre:
+        return default_genre
+    primary = raw_genre.split(";")[0].split(",")[0]
+    cleaned = re.sub(r"[\s\xa0\t]+", " ", primary).strip()
+    cleaned = NUMBERED_DUP_SUFFIX_RE.sub("", cleaned).strip()
+    if not cleaned:
+        return default_genre
+    mapped = GENRE_ALIASES.get(cleaned.lower())
+    if mapped:
+        return mapped
+    return cleaned.title()
+
+
+def canonicalize_language(raw_lang: str, default_lang: str = "English") -> str:
+    """Normalize language names, fixing non-breaking spaces and spelling variants."""
+    cleaned = re.sub(r"[\s\xa0\t]+", " ", raw_lang or "").strip()
+    if not cleaned:
+        return default_lang
+    lower = cleaned.lower()
+    if lower in ISO_LANG_MAP:
+        return ISO_LANG_MAP[lower]
+    if lower in LANGUAGE_ALIASES:
+        return LANGUAGE_ALIASES[lower]
+    return cleaned.title()
+
+
 def normalize_epg_key(value: str) -> str:
     """Normalize channel/EPG IDs like '9XJalwa.in@SD' and '9X.Jalwa.in' to a shared key."""
     base = value.split("@", 1)[0].strip().lower()
     return re.sub(r"[^a-z0-9]", "", base)
 
 
+def _strict_name_key(name: str) -> str:
+    cleaned = clean_display_name(name, strip_hd_sd=False).lower()
+    return re.sub(r"[^a-z0-9]", "", cleaned)
+
+
+def _logical_base_key(name: str) -> str:
+    cleaned = clean_display_name(name, strip_hd_sd=True).lower()
+    return re.sub(r"[^a-z0-9]", "", cleaned)
+
+
 def _slugify(value: str) -> str:
     cleaned = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip().lower()).strip("-")
     return cleaned or "channel"
-
-
-def _normalize_genre(raw_genre: str, default_genre: str = "General") -> str:
-    primary = raw_genre.split(";")[0].split(",")[0].strip()
-    return primary or default_genre
 
 
 def _parse_datetime_ist(raw: str) -> datetime | None:
@@ -201,36 +376,139 @@ def _fetch_text_with_retry(
     raise RuntimeError(f"Failed to fetch {url} after {max_retries} attempts: {last_exc}")
 
 
-def _normalize_channel(item: dict[str, Any], default_source: str) -> Channel | None:
+def fetch_tv_guide_catalog(
+    catalog_cfg: dict[str, Any],
+    settings: dict[str, Any],
+) -> list[TvGuideEntry]:
+    """Fetch complete paginated TV Guide channel catalog in exact display order.
+
+    Collects only channel catalog metadata (order, ID, name, thumbnail, genre,
+    language, vendor). Never extracts DRM keys, auth cookies, or restricted URLs.
+    """
+    if not catalog_cfg.get("enabled", False):
+        return []
+
+    api_url = str(catalog_cfg.get("api_url") or "").strip()
+    if not _is_valid_http_url(api_url):
+        return []
+
+    page_size = max(25, int(catalog_cfg.get("page_size", 100)))
+    timeout = max(15.0, float(settings.get("request_timeout_seconds", 8)))
+    max_retries = int(settings.get("max_retries", 3))
+    backoff = float(settings.get("retry_backoff_seconds", 1.0))
+    user_agent = str(settings.get("user_agent", "IPTV-Automation/1.0"))
+
+    # Verify SSR order on /tv-guide if reachable (non-fatal diagnostic check)
+    tv_guide_url = str(catalog_cfg.get("tv_guide_url") or "").strip()
+    ssr_first_ids: list[str] = []
+    if _is_valid_http_url(tv_guide_url):
+        try:
+            tg_html = _fetch_text_with_retry(tv_guide_url, timeout, 2, backoff, user_agent)
+            ssr_first_ids = re.findall(r'\\"id\\":\\"(\d+)\\",\\"name\\":\\"[^"\\]+\\"', tg_html)
+        except Exception as exc:
+            logger.warning("TV Guide SSR check skipped (%s): %s", tv_guide_url, exc)
+
+    raw_items: list[dict[str, Any]] = []
+    offset = 0
+    reported_total: int | None = None
+    while True:
+        sep = "&" if "?" in api_url else "?"
+        page_url = f"{api_url}{sep}offset={offset}&limit={page_size}"
+        payload = json.loads(
+            _fetch_text_with_retry(page_url, timeout, max_retries, backoff, user_agent)
+        )
+        batch = payload.get("channels", []) if isinstance(payload, dict) else []
+        if reported_total is None and isinstance(payload, dict) and payload.get("total") is not None:
+            reported_total = int(payload["total"])
+        if not batch:
+            break
+        raw_items.extend(batch)
+        if not payload.get("hasMore"):
+            break
+        offset += len(batch)
+
+    if ssr_first_ids:
+        api_first_ids = [str(it.get("id") or "") for it in raw_items[: len(ssr_first_ids)]]
+        if api_first_ids == ssr_first_ids:
+            logger.info("TV Guide SSR sequence matches API order for first %d channels", len(ssr_first_ids))
+        else:
+            logger.warning("TV Guide SSR first IDs %s differ from API %s", ssr_first_ids, api_first_ids)
+
+    if reported_total is not None and len(raw_items) != reported_total:
+        logger.warning(
+            "TV Guide catalog reconciliation mismatch: fetched %d vs reported total %d",
+            len(raw_items),
+            reported_total,
+        )
+
+    entries: list[TvGuideEntry] = []
+    seen_ids: set[str] = set()
+    for idx, item in enumerate(raw_items, start=1):
+        cid = str(item.get("id") or "").strip()
+        raw_name = re.sub(r"[\s\xa0\t]+", " ", str(item.get("name") or "")).strip()
+        if not cid or not raw_name or cid in seen_ids:
+            continue
+        seen_ids.add(cid)
+        raw_genres = [str(g) for g in (item.get("genres") or []) if g]
+        genre = canonicalize_genre(raw_genres[0] if raw_genres else "Other", default_genre="Other")
+        language = canonicalize_language(str(item.get("language") or "Hindi"), default_lang="Hindi")
+        order_val = item.get("order")
+        pos = int(order_val) if isinstance(order_val, int) else idx
+
+        entries.append(
+            TvGuideEntry(
+                position=pos,
+                id=cid,
+                name=raw_name,
+                clean_name=clean_display_name(raw_name, strip_hd_sd=False),
+                thumbnail=str(item.get("thumbnail") or "").strip(),
+                genre=genre,
+                raw_genres=raw_genres,
+                language=language,
+                vendor=str(item.get("vendor") or "").strip(),
+                channel_number=item.get("channelNumber") if isinstance(item.get("channelNumber"), int) else None,
+            )
+        )
+
+    entries.sort(key=lambda e: e.position)
+    logger.info("Fetched %d unique channels from TV Guide reference catalog", len(entries))
+    return entries
+
+
+def _normalize_channel(item: dict[str, Any], default_source: str, idx: int = 0) -> Channel | None:
     stream_url = str(item.get("stream_url") or item.get("url") or "").strip()
-    name = str(item.get("name") or item.get("title") or "").strip()
-    if not name or not _is_valid_http_url(stream_url):
+    raw_name = str(item.get("name") or item.get("title") or "").strip()
+    if not raw_name or not _is_valid_http_url(stream_url):
         return None
 
     is_drm = bool(item.get("is_drm", False))
     authorized = bool(item.get("authorized", True))
     if is_drm or not authorized:
-        logger.info("Skipping non-authorized or DRM channel: %s", name)
+        logger.info("Skipping non-authorized or DRM channel: %s", raw_name)
         return None
 
-    cid = str(item.get("id") or _slugify(name)).strip()
+    clean_name = clean_display_name(raw_name, strip_hd_sd=False)
+    cid = str(item.get("id") or _slugify(clean_name)).strip()
     tvg_id = str(item.get("tvg_id") or cid).strip()
-    genre = _normalize_genre(str(item.get("genre") or "General"))
-    language = str(item.get("language") or "English").strip() or "English"
+    raw_genre = str(item.get("genre") or "Other")
+    genre = canonicalize_genre(raw_genre, default_genre="Other")
+    language = canonicalize_language(str(item.get("language") or "English"), default_lang="English")
     logo = str(item.get("logo") or item.get("tvg_logo") or "").strip()
     source = str(item.get("source") or default_source).strip() or default_source
 
     return Channel(
         id=cid,
         tvg_id=tvg_id,
-        name=name,
+        name=clean_name,
         stream_url=stream_url,
         logo=logo,
         genre=genre,
+        raw_genre=raw_genre,
         language=language,
         source=source,
         is_drm=False,
         authorized=True,
+        source_index=idx,
     )
 
 
@@ -291,9 +569,9 @@ def _load_local_json(
     source_name = str(source_cfg.get("name") or "local_json")
     channels = [
         ch
-        for item in raw_channels
+        for idx, item in enumerate(raw_channels)
         if isinstance(item, dict)
-        and (ch := _normalize_channel(item, source_name)) is not None
+        and (ch := _normalize_channel(item, source_name, idx=idx)) is not None
     ]
     programmes = [
         prog
@@ -326,9 +604,9 @@ def _load_remote_json(
     source_name = str(source_cfg.get("name") or "remote_json")
     channels = [
         ch
-        for item in raw_channels
+        for idx, item in enumerate(raw_channels)
         if isinstance(item, dict)
-        and (ch := _normalize_channel(item, source_name)) is not None
+        and (ch := _normalize_channel(item, source_name, idx=idx)) is not None
     ]
     programmes = [
         prog
@@ -342,7 +620,7 @@ def _load_remote_json(
 def parse_m3u_content(
     content: str,
     source_name: str,
-    default_genre: str = "General",
+    default_genre: str = "Other",
     default_language: str = "English",
 ) -> list[Channel]:
     """Parse extended M3U content into normalized Channel objects."""
@@ -362,12 +640,15 @@ def parse_m3u_content(
         if line.startswith("#EXTINF:"):
             attrs = dict(ATTR_RE.findall(line))
             display_name = line.split(",", 1)[1].strip() if "," in line else ""
+            raw_name = attrs.get("tvg-name") or display_name
+            raw_genre = attrs.get("group-title") or ""
             pending_meta = {
-                "name": attrs.get("tvg-name") or display_name,
+                "raw_name": raw_name,
                 "tvg_id": attrs.get("tvg-id") or "",
                 "logo": attrs.get("tvg-logo") or "",
-                "genre": _normalize_genre(attrs.get("group-title") or "", default_genre),
-                "language": attrs.get("tvg-language") or default_language,
+                "raw_genre": raw_genre,
+                "genre": canonicalize_genre(raw_genre, default_genre),
+                "language": canonicalize_language(attrs.get("tvg-language") or "", default_language),
             }
             continue
         if line.startswith("#"):
@@ -375,19 +656,21 @@ def parse_m3u_content(
 
         if pending_meta is not None:
             if not skip_next_drm and _is_valid_http_url(line):
-                name = pending_meta["name"] or _slugify(line)
-                cid = _slugify(pending_meta["tvg_id"] or name)
+                clean_name = clean_display_name(pending_meta["raw_name"] or _slugify(line))
+                cid = _slugify(pending_meta["tvg_id"] or clean_name)
                 tvg_id = pending_meta["tvg_id"] or cid
                 channels.append(
                     Channel(
                         id=cid,
                         tvg_id=tvg_id,
-                        name=name,
+                        name=clean_name,
                         stream_url=line,
                         logo=pending_meta["logo"],
                         genre=pending_meta["genre"],
+                        raw_genre=pending_meta["raw_genre"],
                         language=pending_meta["language"],
                         source=source_name,
+                        source_index=len(channels),
                     )
                 )
             pending_meta = None
@@ -431,7 +714,7 @@ def _enrich_languages_from_feeds(
         if not ch_id or not isinstance(langs, list) or not langs:
             continue
         lang_code = str(langs[0]).strip().lower()
-        lang_name = ISO_LANG_MAP.get(lang_code, lang_code.upper())
+        lang_name = canonicalize_language(lang_code, default_lang="Hindi")
         if feed_id:
             lang_by_feed[f"{ch_id}@{feed_id}".lower()] = lang_name
         if entry.get("is_main") or ch_id.lower() not in lang_by_channel:
@@ -463,7 +746,7 @@ def _load_remote_m3u(
     channels = parse_m3u_content(
         content=text,
         source_name=str(source_cfg.get("name") or "remote_m3u"),
-        default_genre=str(source_cfg.get("default_genre") or "General"),
+        default_genre=str(source_cfg.get("default_genre") or "Other"),
         default_language=str(source_cfg.get("default_language") or "English"),
     )
     feeds_url = str(source_cfg.get("feeds_url") or "").strip()
@@ -530,39 +813,119 @@ def _load_remote_xmltv(
     return [], programmes
 
 
-def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
-    """Remove duplicate channels by stream URL and normalized channel identity."""
-    by_url: dict[str, Channel] = {}
+def deduplicate_exact_urls(channels: list[Channel]) -> tuple[list[Channel], int]:
+    """Remove duplicate stream URLs while preserving the first occurrence order."""
+    seen_urls: dict[str, Channel] = {}
+    removed = 0
     for ch in channels:
         url_key = ch.stream_url.strip()
-        existing = by_url.get(url_key)
+        existing = seen_urls.get(url_key)
         if existing is None:
-            by_url[url_key] = ch
+            seen_urls[url_key] = ch
             continue
+        removed += 1
         if not existing.logo and ch.logo:
             existing.logo = ch.logo
-        if existing.genre == "General" and ch.genre != "General":
+        if existing.genre == "Other" and ch.genre != "Other":
             existing.genre = ch.genre
+    return list(seen_urls.values()), removed
 
+
+def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
+    """Remove duplicate stream URLs and duplicate (tvg_id, language) entries preserving order."""
+    unique_urls, _ = deduplicate_exact_urls(channels)
     deduped: list[Channel] = []
     seen_identities: set[tuple[str, str]] = set()
-    for ch in by_url.values():
+    for ch in unique_urls:
         ident = (ch.tvg_id.lower(), ch.language.lower())
         if ident in seen_identities:
-            logger.info("Removing duplicate channel entry: %s (%s)", ch.name, ch.tvg_id)
             continue
         seen_identities.add(ident)
         deduped.append(ch)
     return deduped
 
 
+def reconcile_tv_guide_catalog(
+    channels: list[Channel],
+    tv_guide_catalog: list[TvGuideEntry],
+) -> None:
+    """Attach TV Guide position, genre, language, and logo to matching playable channels.
+
+    Preserves TV Guide metadata without merging distinct regional feeds.
+    """
+    if not tv_guide_catalog or not channels:
+        return
+
+    by_id: dict[str, TvGuideEntry] = {}
+    by_strict_name: dict[str, list[TvGuideEntry]] = {}
+    by_base_name: dict[str, list[TvGuideEntry]] = {}
+
+    for entry in tv_guide_catalog:
+        by_id[entry.id] = entry
+        sk = _strict_name_key(entry.clean_name)
+        if sk:
+            by_strict_name.setdefault(sk, []).append(entry)
+        bk = _logical_base_key(entry.clean_name)
+        if bk:
+            by_base_name.setdefault(bk, []).append(entry)
+
+    for ch in channels:
+        matched: TvGuideEntry | None = by_id.get(ch.id) or by_id.get(ch.tvg_id)
+        if matched is None:
+            sk = _strict_name_key(ch.name)
+            candidates = by_strict_name.get(sk, [])
+            if len(candidates) == 1:
+                matched = candidates[0]
+            elif candidates:
+                matched = next(
+                    (e for e in candidates if e.language.lower() == ch.language.lower()),
+                    candidates[0],
+                )
+        if matched is None:
+            bk = _logical_base_key(ch.name)
+            candidates = by_base_name.get(bk, [])
+            if candidates:
+                matched = next(
+                    (e for e in candidates if e.language.lower() == ch.language.lower()),
+                    candidates[0],
+                )
+
+        if matched is not None:
+            ch.tv_guide_position = matched.position
+            ch.tv_guide_id = matched.id
+            ch.tv_guide_name = matched.clean_name
+            ch.vendor = matched.vendor
+            ch.genre = matched.genre
+            ch.language = matched.language
+            if matched.thumbnail:
+                if ch.logo and ch.logo != matched.thumbnail:
+                    ch.fallback_logo = ch.logo
+                ch.logo = matched.thumbnail
+
+
+def _collect_genre_normalizations(channels: list[Channel]) -> list[str]:
+    fixed: set[str] = set()
+    for ch in channels:
+        raw = ch.raw_genre.strip()
+        if raw and raw != ch.genre:
+            fixed.add(f"{raw} -> {ch.genre}")
+    return sorted(fixed)
+
+
 def fetch_all_sources(config_path: Path, base_dir: Path) -> tuple[FetchResult, dict[str, Any]]:
-    """Load sources.json and execute every enabled source adapter safely."""
+    """Load sources.json, TV Guide catalog, and execute enabled source adapters."""
     config = json.loads(config_path.read_text(encoding="utf-8"))
     settings = config.get("settings", {})
     sources = config.get("sources", [])
+    tv_guide_cfg = config.get("tv_guide_catalog", {})
 
     result = FetchResult()
+
+    if isinstance(tv_guide_cfg, dict) and tv_guide_cfg.get("enabled", False):
+        try:
+            result.tv_guide_catalog = fetch_tv_guide_catalog(tv_guide_cfg, settings)
+        except Exception as exc:
+            logger.warning("TV Guide reference catalog fetch failed (non-fatal): %s", exc)
 
     for src in sources:
         src_id = str(src.get("id") or "unknown")
@@ -597,6 +960,9 @@ def fetch_all_sources(config_path: Path, base_dir: Path) -> tuple[FetchResult, d
             else:
                 raise ValueError(f"Unsupported source adapter type: {src_type}")
 
+            base_offset = len(result.channels)
+            for idx, ch in enumerate(channels):
+                ch.source_index = base_offset + idx
             result.channels.extend(channels)
             result.programmes.extend(programmes)
             result.source_statuses.append(
@@ -629,5 +995,7 @@ def fetch_all_sources(config_path: Path, base_dir: Path) -> tuple[FetchResult, d
                 )
             )
 
-    result.channels = deduplicate_channels(result.channels)
+    result.channels, result.duplicate_urls_removed = deduplicate_exact_urls(result.channels)
+    reconcile_tv_guide_catalog(result.channels, result.tv_guide_catalog)
+    result.duplicate_genre_groups_fixed = _collect_genre_normalizations(result.channels)
     return result, settings

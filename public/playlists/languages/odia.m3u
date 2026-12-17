@@ -1,0 +1,27 @@
+#EXTM3U x-tvg-url="https://sk0990670.github.io/dtv_live/epg.xml" playlist-name="DTV Odia"
+#EXTINF:-1 tvg-id="TarangTV.in@SD" tvg-name="Tarang TV" tvg-logo="https://img.media.jio.com/tvpimages/91/58/304003_1757328982222_l_medium.jpg" tvg-language="Odia" group-title="Entertainment",Tarang TV
+https://livetv.tarangplus.in/tarangtv-origin/live/playlist.m3u8
+#EXTINF:-1 tvg-id="KanakNews.in@SD" tvg-name="Kanak News" tvg-logo="https://img.media.jio.com/imagespublic/48/70/KanakNews_1574693409640_tv.jpg" tvg-language="Odia" group-title="News",Kanak News
+https://d1msejlow1t3l4.cloudfront.net/fta/kanaknews/playlist.m3u8
+#EXTINF:-1 tvg-id="News18Odia.in@SD" tvg-name="News18 Odia" tvg-logo="https://img.media.jio.com/tvpimages/88/16/301170_1753197775589_l_medium.jpg" tvg-language="Odia" group-title="News",News18 Odia
+https://n18syndication.akamaized.net/bpk-tv/News18_Odia_NW18_MOB/output01/master.m3u8
+#EXTINF:-1 tvg-id="KalingaTV.in@SD" tvg-name="Kalinga TV" tvg-logo="https://img.media.jio.com/tvpimages/84/98/300135_1776678968849_l_medium.jpg" tvg-language="Odia" group-title="News",Kalinga TV
+https://server.thelegitpro.in/kalingatv/kalingatv/index.m3u8
+#EXTINF:-1 tvg-id="NandighoshaTV.in@SD" tvg-name="Nandighosha TV" tvg-logo="https://img.media.jio.com/imagespublic/0/54/301194_1645625400492_l_medium.jpg" tvg-language="Odia" group-title="News",Nandighosha TV
+https://d1msejlow1t3l4.cloudfront.net/fta/Nandighoshatv/playlist.m3u8
+#EXTINF:-1 tvg-id="ArgusNews.in@SD" tvg-name="Argus News" tvg-logo="https://img.media.jio.com/imagespublic/32/78/301248_1651661493081_l_medium.jpg" tvg-language="Odia" group-title="News",Argus News
+https://d1msejlow1t3l4.cloudfront.net/fta/argusnews/playlist.m3u8
+#EXTINF:-1 tvg-id="PrameyaNews7.in@SD" tvg-name="Prameya News7" tvg-logo="https://img.media.jio.com/tvpimages/82/14/300133_1753886128217_l_medium.jpg" tvg-language="Odia" group-title="News",Prameya News7
+https://vglivessai.akamaized.net/sg/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/7c8ab820-a4ad-4c48-b326-2d7bc6639cef/index.m3u8
+#EXTINF:-1 tvg-id="TarangMusic.in@SD" tvg-name="Tarang Music" tvg-logo="https://img.media.jio.com/tvpimages/4/14/304004_1757329285815_l_medium.jpg" tvg-language="Odia" group-title="Music",Tarang Music
+https://livetv.tarangplus.in/tarangmusic-origin/live/playlist.m3u8
+#EXTINF:-1 tvg-id="PrarthanaLife.in@SD" tvg-name="Prarthana Life" tvg-logo="https://img.media.jio.com/tvpimages/44/18/304008_1757502349718_l_medium.jpg" tvg-language="Odia" group-title="Devotional",Prarthana Life
+https://livetv.tarangplus.in/prarthana-origin/live/playlist.m3u8
+#EXTINF:-1 tvg-id="AlankarTV.in@SD" tvg-name="Alankar TV" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_ALANKAR/images/LOGO_HD/image.png" tvg-language="Odia" group-title="Movies",Alankar TV
+https://livetv.tarangplus.in/alankar-origin/live/playlist.m3u8
+#EXTINF:-1 tvg-id="DDOdia.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='General',DD Odia" tvg-logo="https://xstreamcp-assets-msp.streamready.in/assets/LIVETV/LIVECHANNEL/LIVETV_LIVETVCHANNEL_DD_ORIYA/images/LOGO_HD/image.png" tvg-language="Odia" group-title="Entertainment",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='General',DD Odia
+https://fta.ektv.in/live/384/master.m3u8
+#EXTINF:-1 tvg-id="MBCTV.in@SD" tvg-name="MBC TV" tvg-logo="https://dtil.tmsimg.com/assets/s135691_ld_h15_aa.png?lock=720x540" tvg-language="Odia" group-title="Entertainment",MBC TV
+https://cdn.pishow.tv/ott/live/1017/master.m3u8
+#EXTINF:-1 tvg-id="OdishaTV.in@SD" tvg-name="Odisha TV" tvg-logo="https://dtil.tmsimg.com/assets/s143639_ld_h15_aa.png?lock=720x540" tvg-language="Odia" group-title="Infotainment",Odisha TV
+https://livetv.tarangplus.in/otv-origin/live/playlist.m3u8

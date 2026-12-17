@@ -3,11 +3,15 @@
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import logging
 import os
+import re
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -18,13 +22,32 @@ PROJECT_ROOT = SCRIPT_DIR.parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-from channel_fetcher import fetch_all_sources  # noqa: E402
+from channel_fetcher import (  # noqa: E402
+    Channel,
+    FetchResult,
+    TvGuideEntry,
+    fetch_all_sources,
+)
 from epg_generator import generate_epg, validate_xmltv  # noqa: E402
-from playlist_generator import generate_m3u, validate_m3u  # noqa: E402
+from playlist_generator import (  # noqa: E402
+    VariantSelectionRecord,
+    generate_grouped_subplaylists,
+    generate_m3u,
+    order_channels_by_tv_guide,
+    select_highest_resolution_variants,
+    validate_m3u,
+)
 from stream_validator import StreamValidationResult, ensure_valid_logos, validate_streams  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
 logger = logging.getLogger("iptv_automation")
+
+NETWORK_PATTERNS: dict[str, re.Pattern[str]] = {
+    "star": re.compile(r"\bstar\b", re.I),
+    "sony": re.compile(r"\bsony\b", re.I),
+    "colors": re.compile(r"\bcolors\b", re.I),
+    "zee": re.compile(r"\bzee\b", re.I),
+}
 
 
 def _configure_logging(verbose: bool = False) -> None:
@@ -50,39 +73,256 @@ def _atomic_write_text(target: Path, content: str) -> None:
         raise
 
 
+def _channels_with_programmes_from_xml(epg_xml: str) -> set[str]:
+    root = ET.fromstring(epg_xml)
+    return {
+        (p.attrib.get("channel") or "").strip()
+        for p in root.findall("programme")
+        if (p.attrib.get("channel") or "").strip()
+    }
+
+
+def _build_tv_guide_comparison(
+    tv_guide_catalog: list[TvGuideEntry],
+    final_channels: list[Channel],
+    unavailable_results: list[StreamValidationResult],
+) -> tuple[str, list[dict[str, Any]]]:
+    """Build tv_guide_order_comparison.csv and structured reconciliation rows."""
+    m3u_pos_by_tvg_id: dict[str, tuple[int, Channel]] = {}
+    for pos, ch in enumerate(final_channels, start=1):
+        if ch.tv_guide_id:
+            m3u_pos_by_tvg_id[ch.tv_guide_id] = (pos, ch)
+
+    unavailable_by_tvg_id: dict[str, StreamValidationResult] = {}
+    for res in unavailable_results:
+        if res.channel.tv_guide_id:
+            unavailable_by_tvg_id[res.channel.tv_guide_id] = res
+
+    buf = io.StringIO()
+    writer = csv.writer(buf, lineterminator="\n")
+    writer.writerow(
+        [
+            "tv_guide_position",
+            "channel_id",
+            "tv_guide_channel_name",
+            "m3u_position",
+            "final_channel_name",
+            "ordering_match_status",
+            "playback_availability",
+            "verified_resolution",
+            "genre",
+            "language",
+            "vendor",
+        ]
+    )
+
+    reconciliation_rows: list[dict[str, Any]] = []
+    last_seen_m3u_pos = 0
+
+    for entry in tv_guide_catalog:
+        hit = m3u_pos_by_tvg_id.get(entry.id)
+        if hit is not None:
+            m3u_pos, ch = hit
+            if m3u_pos > last_seen_m3u_pos:
+                order_status = "matched_in_order"
+                last_seen_m3u_pos = m3u_pos
+            else:
+                order_status = "out_of_order"
+            playback = "authorized_playable"
+            final_name = ch.name
+            res_label = ch.verified_resolution
+            m3u_pos_str = str(m3u_pos)
+        elif entry.id in unavailable_by_tvg_id:
+            bad = unavailable_by_tvg_id[entry.id]
+            m3u_pos = None
+            m3u_pos_str = ""
+            final_name = ""
+            order_status = "excluded_unavailable_stream"
+            playback = f"stream_unavailable ({bad.reason})"
+            res_label = "unavailable"
+        else:
+            m3u_pos = None
+            m3u_pos_str = ""
+            final_name = ""
+            order_status = "excluded_drm_or_no_authorized_stream"
+            playback = "drm_or_cookie_restricted"
+            res_label = "restricted"
+
+        writer.writerow(
+            [
+                entry.position,
+                entry.id,
+                entry.name,
+                m3u_pos_str,
+                final_name,
+                order_status,
+                playback,
+                res_label,
+                entry.genre,
+                entry.language,
+                entry.vendor,
+            ]
+        )
+        reconciliation_rows.append(
+            {
+                "tv_guide_position": entry.position,
+                "channel_id": entry.id,
+                "tv_guide_channel_name": entry.name,
+                "m3u_position": m3u_pos,
+                "final_channel_name": final_name or None,
+                "ordering_match_status": order_status,
+                "playback_availability": playback,
+                "verified_resolution": res_label,
+                "genre": entry.genre,
+                "language": entry.language,
+                "vendor": entry.vendor,
+            }
+        )
+
+    return buf.getvalue(), reconciliation_rows
+
+
+def _build_network_family_report(
+    tv_guide_catalog: list[TvGuideEntry],
+    final_channels: list[Channel],
+) -> dict[str, Any]:
+    report: dict[str, Any] = {}
+    for family, pat in NETWORK_PATTERNS.items():
+        source_items = [e for e in tv_guide_catalog if pat.search(e.name)]
+        playable_items = [c for c in final_channels if pat.search(c.name)]
+        playable_ids = {c.tv_guide_id for c in playable_items if c.tv_guide_id}
+        restricted_items = [e for e in source_items if e.id not in playable_ids]
+        report[family] = {
+            "discovered_in_tv_guide": len(source_items),
+            "playable_in_dtv_m3u": len(playable_items),
+            "drm_or_no_authorized_stream": len(restricted_items),
+            "playable_channel_names": [c.name for c in playable_items],
+            "restricted_channel_names": [e.name for e in restricted_items],
+        }
+    return report
+
+
+def _build_validation_report(
+    now_ist: datetime,
+    fetch_result: FetchResult,
+    final_channels: list[Channel],
+    unavailable_results: list[StreamValidationResult],
+    variant_records: list[VariantSelectionRecord],
+    variant_dups_removed: int,
+    channels_with_epg: set[str],
+    reconciliation_rows: list[dict[str, Any]],
+) -> dict[str, Any]:
+    missing_logos = [c.name for c in final_channels if not c.logo]
+    missing_epg = [c.name for c in final_channels if c.tvg_id not in channels_with_epg]
+    drm_or_restricted = sum(
+        1 for row in reconciliation_rows if row["playback_availability"] == "drm_or_cookie_restricted"
+    )
+    genres_present = sorted({c.genre for c in final_channels})
+    languages_present = sorted({c.language for c in final_channels})
+
+    return {
+        "generated_at": now_ist.isoformat(timespec="seconds"),
+        "timezone": "Asia/Kolkata",
+        "playlist_filename": "DTV.m3u",
+        "playlist_display_name": "DTV",
+        "total_channels_in_tv_guide_source": len(fetch_result.tv_guide_catalog),
+        "total_channels_extracted_from_sources": len(fetch_result.channels) + fetch_result.duplicate_urls_removed,
+        "total_channels_in_dtv_m3u": len(final_channels),
+        "missing_from_playlist_count": max(0, len(fetch_result.tv_guide_catalog) - sum(1 for c in final_channels if c.tv_guide_position is not None)),
+        "authorized_playable_streams": len(final_channels),
+        "drm_or_cookie_restricted_streams": drm_or_restricted,
+        "unavailable_streams": len(unavailable_results),
+        "duplicate_urls_removed": fetch_result.duplicate_urls_removed,
+        "duplicate_variant_records_removed": variant_dups_removed,
+        "duplicate_genre_groups_fixed": fetch_result.duplicate_genre_groups_fixed,
+        "canonical_genres_in_playlist": genres_present,
+        "canonical_languages_in_playlist": languages_present,
+        "highest_resolution_variants_selected": [
+            {
+                "logical_name": r.logical_name,
+                "language": r.language,
+                "selected_tvg_id": r.selected_tvg_id,
+                "selected_resolution": r.selected_resolution,
+                "variants_considered": r.variants_considered,
+                "dropped_variants": r.dropped_variants,
+            }
+            for r in variant_records
+        ],
+        "channels_missing_logos_count": len(missing_logos),
+        "channels_missing_logos": missing_logos,
+        "channels_with_epg_count": len(channels_with_epg),
+        "channels_missing_epg_count": len(missing_epg),
+        "channels_missing_epg": missing_epg[:200],
+        "network_families": _build_network_family_report(fetch_result.tv_guide_catalog, final_channels),
+        "tivimate_multigroup_note": (
+            "TiviMate treats semicolon-separated group-title values (e.g. 'HD;Entertainment;Hindi') "
+            "as a single literal group name rather than splitting into multiple folders. "
+            "To preserve channel uniqueness without duplicating entries in DTV.m3u, separate "
+            "HD, genre, and language playlists are published under public/playlists/."
+        ),
+        "channel_reconciliation": reconciliation_rows,
+    }
+
+
 def _build_status_payload(
     now_ist: datetime,
-    total_channels: int,
-    working_results: list[StreamValidationResult],
+    total_candidates: int,
+    final_channels: list[Channel],
     unavailable_results: list[StreamValidationResult],
     epg_channel_count: int,
+    channels_with_epg: set[str],
     playlist_ok: bool,
     epg_ok: bool,
     source_statuses: list[dict[str, Any]],
     sync_status: str,
+    tv_guide_total: int,
 ) -> dict[str, Any]:
     channels_summary = [
+        {
+            "id": ch.id,
+            "tvg_id": ch.tvg_id,
+            "name": ch.name,
+            "tv_guide_position": ch.tv_guide_position,
+            "genre": ch.genre,
+            "language": ch.language,
+            "logo": ch.logo,
+            "source": ch.source,
+            "verified_resolution": ch.verified_resolution,
+            "has_epg": ch.tvg_id in channels_with_epg,
+            "status": "working",
+            "status_code": 200,
+            "reason": f"Verified ({ch.verified_resolution})",
+            "checked_at": now_ist.isoformat(timespec="seconds"),
+        }
+        for ch in final_channels
+    ] + [
         {
             "id": r.channel.id,
             "tvg_id": r.channel.tvg_id,
             "name": r.channel.name,
+            "tv_guide_position": r.channel.tv_guide_position,
             "genre": r.channel.genre,
             "language": r.channel.language,
             "logo": r.channel.logo,
             "source": r.channel.source,
-            "status": "working" if r.is_working else "unavailable",
+            "verified_resolution": "unavailable",
+            "has_epg": False,
+            "status": "unavailable",
             "status_code": r.status_code,
             "reason": r.reason,
             "checked_at": r.checked_at,
         }
-        for r in (working_results + unavailable_results)
+        for r in unavailable_results
     ]
 
     return {
         "last_successful_update": now_ist.isoformat(timespec="seconds"),
         "timezone": "Asia/Kolkata",
-        "total_channels": total_channels,
-        "working_authorized_streams": len(working_results),
+        "playlist_filename": "DTV.m3u",
+        "playlist_display_name": "DTV",
+        "tv_guide_total_channels": tv_guide_total,
+        "total_channels": total_candidates,
+        "working_authorized_streams": len(final_channels),
         "unavailable_streams": len(unavailable_results),
         "epg_channel_count": epg_channel_count,
         "playlist_generation_status": "success" if playlist_ok else "failed",
@@ -99,7 +339,7 @@ def run_pipeline(
     output_dir: Path,
     epg_url_header: str | None = None,
 ) -> int:
-    """Execute fetch -> validate -> generate -> verify -> atomic publish.
+    """Execute fetch -> validate -> select highest res -> TV Guide order -> publish.
 
     Preserves existing public outputs if sources fail or zero working streams exist.
     """
@@ -141,7 +381,6 @@ def run_pipeline(
 
     working_results = [r for r in validation_results if r.is_working]
     unavailable_results = [r for r in validation_results if not r.is_working]
-    working_channels = [r.channel for r in working_results]
 
     for bad in unavailable_results:
         logger.warning(
@@ -151,7 +390,7 @@ def run_pipeline(
             bad.reason,
         )
 
-    if not working_channels:
+    if not working_results:
         logger.error(
             "Validation aborted: 0 working authorized streams out of %d candidates. "
             "Preserving previous valid files in %s.",
@@ -161,51 +400,91 @@ def run_pipeline(
         return 1
 
     if bool(settings.get("validate_logos", True)):
-        replaced_logos = ensure_valid_logos(
+        missing_logos = ensure_valid_logos(
             working_results,
-            timeout=min(6.0, float(settings.get("request_timeout_seconds", 8))),
-            max_concurrency=int(settings.get("max_concurrency", 24)),
+            timeout=min(5.0, float(settings.get("request_timeout_seconds", 6))),
+            max_concurrency=int(settings.get("max_concurrency", 32)),
         )
-        if replaced_logos:
-            logger.info("Replaced %d missing/broken channel logos with PNG fallback icons", replaced_logos)
+        logger.info("Logo verification completed (%d working channels have no valid logo)", missing_logos)
 
-    playlist_text = generate_m3u(working_channels, epg_url=epg_url_header)
+    working_channels = [r.channel for r in working_results]
+    if not bool(settings.get("include_non_tv_guide_channels", True)) and fetch_result.tv_guide_catalog:
+        working_channels = [c for c in working_channels if c.tv_guide_position is not None]
+
+    selected_channels, variant_records, variant_dups_removed = select_highest_resolution_variants(working_channels)
+    final_channels = order_channels_by_tv_guide(selected_channels)
+
+    playlist_name = str(settings.get("playlist_name") or "DTV")
+    playlist_text = generate_m3u(
+        final_channels,
+        epg_url=epg_url_header,
+        playlist_name=playlist_name,
+        preserve_order=True,
+    )
     playlist_ok, playlist_errors = validate_m3u(playlist_text)
     if not playlist_ok:
         logger.error("Generated M3U failed validation: %s. Preserving previous files.", playlist_errors)
         return 1
 
-    epg_text, epg_channel_count = generate_epg(working_channels, fetch_result.programmes)
-    expected_tvg_ids = {(ch.tvg_id or ch.id).strip() for ch in working_channels}
+    epg_text, epg_channel_count = generate_epg(final_channels, fetch_result.programmes)
+    expected_tvg_ids = {(ch.tvg_id or ch.id).strip() for ch in final_channels}
     epg_ok, epg_errors = validate_xmltv(epg_text, expected_tvg_ids=expected_tvg_ids)
     if not epg_ok:
         logger.error("Generated XMLTV failed validation: %s. Preserving previous files.", epg_errors)
         return 1
 
+    channels_with_epg = _channels_with_programmes_from_xml(epg_text)
+    csv_text, reconciliation_rows = _build_tv_guide_comparison(
+        fetch_result.tv_guide_catalog,
+        final_channels,
+        unavailable_results,
+    )
+    validation_report = _build_validation_report(
+        now_ist=now_ist,
+        fetch_result=fetch_result,
+        final_channels=final_channels,
+        unavailable_results=unavailable_results,
+        variant_records=variant_records,
+        variant_dups_removed=variant_dups_removed,
+        channels_with_epg=channels_with_epg,
+        reconciliation_rows=reconciliation_rows,
+    )
+
     sync_status = "partial_success" if fetch_result.any_failure else "success"
     status_payload = _build_status_payload(
         now_ist=now_ist,
-        total_channels=len(fetch_result.channels),
-        working_results=working_results,
+        total_candidates=len(fetch_result.channels),
+        final_channels=final_channels,
         unavailable_results=unavailable_results,
         epg_channel_count=epg_channel_count,
+        channels_with_epg=channels_with_epg,
         playlist_ok=playlist_ok,
         epg_ok=epg_ok,
         source_statuses=source_statuses_dicts,
         sync_status=sync_status,
+        tv_guide_total=len(fetch_result.tv_guide_catalog),
     )
 
+    # Atomic writes after all validations succeed
+    _atomic_write_text(output_dir / "DTV.m3u", playlist_text)
     _atomic_write_text(output_dir / "playlist.m3u", playlist_text)
     _atomic_write_text(output_dir / "epg.xml", epg_text)
+    _atomic_write_text(output_dir / "tv_guide_order_comparison.csv", csv_text)
+    _atomic_write_text(
+        output_dir / "validation_report.json",
+        json.dumps(validation_report, indent=2, ensure_ascii=False) + "\n",
+    )
     _atomic_write_text(
         output_dir / "last-update.json",
         json.dumps(status_payload, indent=2, ensure_ascii=False) + "\n",
     )
 
+    for rel_path, content in generate_grouped_subplaylists(final_channels, epg_url=epg_url_header).items():
+        _atomic_write_text(output_dir / rel_path, content)
+
     logger.info(
-        "Published playlist.m3u (%d working / %d total) and epg.xml (%d channels with programmes) to %s",
-        len(working_channels),
-        len(fetch_result.channels),
+        "Published DTV.m3u & playlist.m3u (%d channels in TV Guide order) and epg.xml (%d channels with programmes) to %s",
+        len(final_channels),
         epg_channel_count,
         output_dir,
     )
@@ -224,7 +503,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--output-dir",
         type=Path,
         default=PROJECT_ROOT / "public",
-        help="Directory for generated playlist.m3u, epg.xml, and last-update.json",
+        help="Directory for generated DTV.m3u, playlist.m3u, epg.xml, reports, and last-update.json",
     )
     parser.add_argument(
         "--epg-url",

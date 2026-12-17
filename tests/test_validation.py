@@ -35,9 +35,15 @@ def test_stream_validator_rejects_html_200_and_encrypted_hls(monkeypatch) -> Non
         if request.url.path == "/drm.m3u8":
             body = '#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="https://example.com/key"\nseg1.ts\n'
             return httpx.Response(200, headers={"Content-Type": "application/vnd.apple.mpegurl"}, text=body)
-        if request.url.path == "/open.m3u8":
-            body = "#EXTM3U\n#EXTINF:6.0,\nseg1.ts\n"
+        if request.url.path == "/master.m3u8":
+            body = (
+                "#EXTM3U\n"
+                "#EXT-X-STREAM-INF:BANDWIDTH=800000,RESOLUTION=640x360\nlow.m3u8\n"
+                "#EXT-X-STREAM-INF:BANDWIDTH=3200000,RESOLUTION=1920x1080\nhigh.m3u8\n"
+            )
             return httpx.Response(200, headers={"Content-Type": "application/vnd.apple.mpegurl"}, text=body)
+        if request.url.path == "/high.m3u8":
+            return httpx.Response(200, headers={"Content-Type": "application/vnd.apple.mpegurl"}, text="#EXTM3U\n#EXTINF:6.0,\nseg1.ts\n")
         if request.url.path == "/seg1.ts":
             return httpx.Response(200, headers={"Content-Type": "video/MP2T"}, content=b"\x47\x40\x00\x10" * 16)
         return httpx.Response(404)
@@ -46,12 +52,14 @@ def test_stream_validator_rejects_html_200_and_encrypted_hls(monkeypatch) -> Non
 
     html_ch = Channel(id="h", tvg_id="H", name="HTML", stream_url="https://mock.test/html")
     drm_ch = Channel(id="d", tvg_id="D", name="DRM", stream_url="https://mock.test/drm.m3u8")
-    ok_ch = Channel(id="o", tvg_id="O", name="Open", stream_url="https://mock.test/open.m3u8")
+    ok_ch = Channel(id="o", tvg_id="O", name="Open", stream_url="https://mock.test/master.m3u8")
 
     assert not validate_single_stream(html_ch, max_retries=1).is_working
     assert not validate_single_stream(drm_ch, max_retries=1).is_working
     res_ok = validate_single_stream(ok_ch, max_retries=1)
     assert res_ok.is_working, res_ok.reason
+    assert res_ok.verified_resolution == "1080p"
+    assert res_ok.resolution_rank == 5
 
 
 def test_empty_source_preserves_existing_valid_files(tmp_path: Path) -> None:
@@ -167,8 +175,11 @@ def test_pipeline_publishes_valid_outputs_when_source_succeeds(tmp_path: Path, m
         epg_url_header="https://example.github.io/iptv/epg.xml",
     )
     assert exit_code == 0
+    assert "Demo.1" in (out_dir / "DTV.m3u").read_text(encoding="utf-8")
     assert "Demo.1" in (out_dir / "playlist.m3u").read_text(encoding="utf-8")
     assert "Daily Bulletin" in (out_dir / "epg.xml").read_text(encoding="utf-8")
+    assert (out_dir / "validation_report.json").exists()
+    assert (out_dir / "tv_guide_order_comparison.csv").exists()
     status = json.loads((out_dir / "last-update.json").read_text(encoding="utf-8"))
     assert status["working_authorized_streams"] == 1
     assert status["epg_channel_count"] == 1
@@ -189,7 +200,7 @@ def test_github_actions_workflow_yaml_is_valid() -> None:
     assert data["permissions"]["id-token"] == "write"
 
 
-def test_ensure_valid_logos_replaces_broken_logo(monkeypatch) -> None:
+def test_ensure_valid_logos_clears_broken_logo(monkeypatch) -> None:
     def handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/good.png":
             return httpx.Response(200, headers={"Content-Type": "image/png"}, content=b"PNG")
@@ -202,7 +213,7 @@ def test_ensure_valid_logos_replaces_broken_logo(monkeypatch) -> None:
         StreamValidationResult(ch_good, True, 200, "video/MP2T", "OK", "2026-12-17T12:00:00+05:30"),
         StreamValidationResult(ch_bad, True, 200, "video/MP2T", "OK", "2026-12-17T12:00:00+05:30"),
     ]
-    replaced = ensure_valid_logos(results)
-    assert replaced == 1
+    missing = ensure_valid_logos(results)
+    assert missing == 1
     assert ch_good.logo == "https://m.test/good.png"
-    assert ch_bad.logo.startswith("https://dummyimage.com/")
+    assert ch_bad.logo == ""

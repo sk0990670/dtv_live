@@ -1,0 +1,21 @@
+#EXTM3U x-tvg-url="https://sk0990670.github.io/dtv_live/epg.xml" playlist-name="DTV Business"
+#EXTINF:-1 tvg-id="ZeeBusiness.in@SD" tvg-name="Zee Business" tvg-logo="https://img.media.jio.com/tvpimages/84/17/301348_1789985478920_l_medium.jpg" tvg-language="Hindi" group-title="Business",Zee Business
+https://vg-zeefta.akamaized.net/ptnr-yupptv/title-zee_business/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/af1b3fa3-f56d-4741-9c63-78409a798988/main.m3u8
+#EXTINF:-1 tvg-id="CNBCAwaaz.in@SD" tvg-name="CNBC Awaaz" tvg-logo="https://img.media.jio.com/tvpimages/6/19/300207_1774721889180_l_medium.jpg" tvg-language="Hindi" group-title="Business",CNBC Awaaz
+https://n18syndication.akamaized.net/bpk-tv/CNBC_Awaaz_NW18_MOB/output01/master.m3u8
+#EXTINF:-1 tvg-id="ETNowSwadesh.in@SD" tvg-name="ET Now Swadesh" tvg-logo="https://img.media.jio.com/tvpimages/46/41/301146_1753184404449_l_medium.jpg" tvg-language="Hindi" group-title="Business",ET Now Swadesh
+https://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/etswadesh/etswadesh_master.m3u8
+#EXTINF:-1 tvg-id="NDTVProfit.in@SD" tvg-name="NDTV Profit" tvg-logo="https://img.media.jio.com/tvpimages/12/81/301050_1795498637728_l_medium.jpg" tvg-language="English" group-title="Business",NDTV Profit
+https://ndtvprofit.akamaized.net/hls/live/2107404/ndtvprofit/chunklist_5.m3u8
+#EXTINF:-1 tvg-id="CNBCTV18PrimeHD.in@SD" tvg-name="CNBC TV18 Prime HD" tvg-logo="https://img.media.jio.com/tvpimages/35/90/300205_1774721804097_l_medium.jpg" tvg-language="English" group-title="Business",CNBC TV18 Prime HD
+https://n18syndication.akamaized.net/bpk-tv/CNBC_Tv18_Prime_HD_NW18_MOB/output01/index.m3u8
+#EXTINF:-1 tvg-id="CNBCTV18.in@SD" tvg-name="CNBC TV18" tvg-logo="https://img.media.jio.com/tvpimages/51/53/300206_1774721984818_l_medium.jpg" tvg-language="English" group-title="Business",CNBC TV18
+https://n18syndication.akamaized.net/bpk-tv/CNBC_TV18_NW18_MOB/output01/index.m3u8
+#EXTINF:-1 tvg-id="ETNow.in@SD" tvg-name="ET Now" tvg-logo="https://img.media.jio.com/tvpimages/59/60/301145_1753187523368_l_medium.jpg" tvg-language="English" group-title="Business",ET Now
+https://dztlhgid9me95.cloudfront.net/live-tv/Vidgyor/etnow/etnow_master.m3u8
+#EXTINF:-1 tvg-id="CNBCBajar.in@SD" tvg-name="CNBC Bajar" tvg-logo="https://img.media.jio.com/tvpimages/83/41/300208_1774722078763_l_medium.jpg" tvg-language="Gujarati" group-title="Business",CNBC Bajar
+https://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8
+#EXTINF:-1 tvg-id="BTTV.in@SD" tvg-name="BT TV" tvg-logo="https://akm-img-a-in.tosshub.com/businesstoday/resource/img/best-bank-new.png" tvg-language="English" group-title="Business",BT TV
+https://feeds.intoday.in/bttv/itgd.m3u8
+#EXTINF:-1 tvg-id="RepublicBusiness.in@SD" tvg-name="Republic Business" tvg-logo="" tvg-language="English" group-title="Business",Republic Business
+https://rbusiness.cdn.runn.tv/amg01218c8/hls.m3u8

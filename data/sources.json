@@ -1,6 +1,7 @@
 {
   "settings": {
     "timezone": "Asia/Kolkata",
+    "playlist_name": "DTV",
     "request_timeout_seconds": 5,
     "max_retries": 3,
     "stream_max_retries": 1,
@@ -10,7 +11,15 @@
     "max_concurrency": 48,
     "skip_drm_streams": true,
     "epg_days": 3,
+    "include_non_tv_guide_channels": true,
     "user_agent": "IPTV-Automation/1.0 (+https://github.com/)"
+  },
+  "tv_guide_catalog": {
+    "enabled": true,
+    "name": "DTVWorld TV Guide Reference Catalog",
+    "tv_guide_url": "https://dtvworld.in/tv-guide",
+    "api_url": "https://hotstar-vercel.vercel.app/api/channels.php",
+    "page_size": 100
   },
   "sources": [
     {
@@ -20,7 +29,7 @@
       "enabled": true,
       "url": "https://iptv-org.github.io/iptv/countries/in.m3u",
       "feeds_url": "https://iptv-org.github.io/api/feeds.json",
-      "default_genre": "General",
+      "default_genre": "Other",
       "default_language": "Hindi",
       "authorized": true,
       "notes": "Publicly contributed, unencrypted free-to-air channels for India."
@@ -70,7 +79,7 @@
       "enabled": false,
       "url": "",
       "url_env": "IPTV_SOURCE_M3U_URL",
-      "default_genre": "General",
+      "default_genre": "Other",
       "default_language": "English",
       "authorized": true,
       "notes": "Set enabled=true and provide url or IPTV_SOURCE_M3U_URL secret/variable for an authorized unencrypted M3U playlist."

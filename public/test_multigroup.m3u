@@ -1,0 +1,5 @@
+#EXTM3U x-tvg-url="https://sk0990670.github.io/dtv_live/epg.xml"
+#EXTINF:-1 tvg-id="SonyEntertainmentTelevision.in@HD" tvg-name="Sony Entertainment Television HD" tvg-logo="https://img.media.jio.com/imagespublic/40/88/300266_1666878590371_l_medium.jpg" group-title="HD;Entertainment;Hindi",Sony Entertainment Television HD
+http://38.96.178.205/SONYHD/index.m3u8
+#EXTINF:-1 tvg-id="AnjanTV.in@SD" tvg-name="Anjan TV" tvg-logo="https://img.media.jio.com/tvpimages/87/39/304009_1757571691221_l_medium.jpg" group-title="HD;Entertainment;Hindi",Anjan TV
+https://anjan.vstream.online/anjanorg/ngrp:anjan_hdall/playlist.m3u8

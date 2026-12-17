@@ -1,0 +1,33 @@
+#EXTM3U x-tvg-url="https://sk0990670.github.io/dtv_live/epg.xml" playlist-name="DTV Assamese"
+#EXTINF:-1 tvg-id="PratidinTime.in@SD" tvg-name="Pratidin Time" tvg-logo="https://img.media.jio.com/imagespublic/19/94/301053_1625659568376_l_medium.jpg" tvg-language="Assamese" group-title="News",Pratidin Time
+https://cdn.pishow.tv/ott/live/1437/master.m3u8
+#EXTINF:-1 tvg-id="Rang.in@SD" tvg-name="Rang" tvg-logo="https://img.media.jio.com/imagespublic/93/94/Rang_1574671006640_tv.jpg" tvg-language="Assamese" group-title="Entertainment",Rang
+https://cdn.pishow.tv/ott/live/10017/master.m3u8
+#EXTINF:-1 tvg-id="Spondon.in@SD" tvg-name="Spondon" tvg-logo="https://img.media.jio.com/imagespublic/2/56/301365_1680015567133_l_medium.jpg" tvg-language="Assamese" group-title="Entertainment",Spondon
+https://indianews-yupptv.vgcdn.net/vglive-sk-926943/index.m3u8
+#EXTINF:-1 tvg-id="Jonack.in@SD" tvg-name="Jonack" tvg-logo="https://img.media.jio.com/imagespublic/83/63/301368_1680016109953_l_medium.jpg" tvg-language="Assamese" group-title="Entertainment",Jonack
+https://cdn.pishow.tv/ott/live/10006/master.m3u8
+#EXTINF:-1 tvg-id="DY365.in@SD" tvg-name="DY 365" tvg-logo="https://img.media.jio.com/imagespublic/24/53/DY365_1574670317025_tv.jpg" tvg-language="Assamese" group-title="News",DY 365
+https://cdn.smartstream.video/smartstream-us/dy365/dy365/playlist.m3u8
+#EXTINF:-1 tvg-id="News18AssamNorthEast.in@SD" tvg-name="News18 Assam North-East" tvg-logo="https://img.media.jio.com/tvpimages/60/12/300280_1753196634693_l_medium.jpg" tvg-language="Assamese" group-title="News",News18 Assam North-East
+https://n18syndication.akamaized.net/bpk-tv/News18_Assam_North_East_NW18_MOB/output01/master.m3u8
+#EXTINF:-1 tvg-id="NewsLive.in@SD" tvg-name="News Live" tvg-logo="https://img.media.jio.com/imagespublic/74/58/Newslive_1600331371695_tv.jpg" tvg-language="Assamese" group-title="News",News Live
+https://mumt01.tangotv.in/O5aw8Zn3NEWSLIVE24X7/index.m3u8
+#EXTINF:-1 tvg-id="PragNews.in@SD" tvg-name="Prag News" tvg-logo="https://img.media.jio.com/imagespublic/27/42/301046_1622637790612_l_medium.jpg" tvg-language="Assamese" group-title="News",Prag News
+https://d1msejlow1t3l4.cloudfront.net/fta/pragnews/playlist.m3u8
+#EXTINF:-1 tvg-id="NKTV24x7.in@SD" tvg-name="NK TV 24x7" tvg-logo="https://img.media.jio.com/imagespublic/55/73/301027_1619780002968_l_medium.jpg" tvg-language="Assamese" group-title="News",NK TV 24x7
+https://stream.ottlive.co.in/nktv/index.m3u8
+#EXTINF:-1 tvg-id="AssamTalks.in@SD" tvg-name="Assam Talks" tvg-logo="https://img.media.jio.com/imagespublic/90/85/301380_1683102001013_l_medium.jpg" tvg-language="Assamese" group-title="News",Assam Talks
+https://cdn.pishow.tv/ott/live/258/master.m3u8
+#EXTINF:-1 tvg-id="Ramdhenu.in@SD" tvg-name="Ramdhenu" tvg-logo="https://img.media.jio.com/imagespublic/76/23/Ramdhenu_1574671173910_tv.jpg" tvg-language="Assamese" group-title="Music",Ramdhenu
+https://mumt01.tangotv.in/O5aw8Zn3RAMDHENU/index.m3u8
+#EXTINF:-1 tvg-id="DDAssam.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='General',DD Assam" tvg-logo="https://dtil.tmsimg.com/assets/s142777_ld_h15_aa.png?lock=720x540" tvg-language="Assamese" group-title="Entertainment",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='General',DD Assam
+https://fta.ektv.in/live/672/master.m3u8
+#EXTINF:-1 tvg-id="NEBharat24.in@SD" tvg-name="NE Bharat24" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/NE_Bharat24.png" tvg-language="Assamese" group-title="News",NE Bharat24
+https://stream.ottlive.co.in/nebharat24/index.m3u8
+#EXTINF:-1 tvg-id="PearTV.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='Entertainment',Pear TV" tvg-logo="" tvg-language="Assamese" group-title="Entertainment",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='Entertainment',Pear TV
+https://fta.ektv.in/live/695/master.m3u8
+#EXTINF:-1 tvg-id="PrathamKhabar24x7.in@SD" tvg-name="Pratham Khabar 24x7" tvg-logo="https://i.imgur.com/HNsg5Px.png" tvg-language="Assamese" group-title="News",Pratham Khabar 24x7
+https://livelegitpro.in/hls2/newstime/index.m3u8
+#EXTINF:-1 tvg-id="Rengoni.in@SD" tvg-name="like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='Undefined',Rengoni" tvg-logo="https://dtil.tmsimg.com/assets/s143722_ld_h15_aa.png?lock=720x540" tvg-language="Assamese" group-title="Undefined",like Gecko) Chrome/147.0.0.0 Safari/537.36' group-title='Undefined',Rengoni
+https://fta.ektv.in/live/709/master.m3u8

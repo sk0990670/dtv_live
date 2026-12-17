@@ -22,7 +22,7 @@ def _build_channel_lookup(channels: list[Channel]) -> tuple[dict[str, Channel], 
     exact_alias: dict[str, str] = {}
     norm_alias: dict[str, list[str]] = {}
 
-    for ch in sorted(channels, key=lambda c: (c.genre.lower(), c.name.lower())):
+    for ch in channels:
         tvg_id = (ch.tvg_id or ch.id).strip()
         active_by_id[tvg_id] = ch
         exact_alias[tvg_id.lower()] = tvg_id

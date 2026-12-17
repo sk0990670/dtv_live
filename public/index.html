@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IPTV Automation Dashboard</title>
+  <title>DTV — Automated IPTV Playlist &amp; EPG Dashboard</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -23,7 +23,7 @@
       color: var(--text);
       line-height: 1.5;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 16px 48px; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
     header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
     h1 { margin: 0; font-size: 1.6rem; }
     .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
@@ -65,11 +65,11 @@
     button:hover, .btn:hover { border-color: var(--accent); }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: 12px;
       margin-bottom: 20px;
     }
-    .stat-val { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+    .stat-val { font-size: 1.45rem; font-weight: 700; margin-top: 4px; }
     .badge {
       display: inline-block;
       padding: 2px 9px;
@@ -102,8 +102,8 @@
       border-radius: 12px;
       overflow: hidden;
     }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
-    th { background: #0d1527; color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    th { background: #0d1527; color: var(--muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; }
     .ch-cell { display: flex; align-items: center; gap: 10px; }
     .ch-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 6px; background: #080d19; }
     .empty { text-align: center; color: var(--muted); padding: 28px; }
@@ -113,22 +113,24 @@
   <div class="container">
     <header>
       <div>
-        <h1>Automated IPTV Playlist &amp; EPG Status</h1>
-        <div class="subtitle">Daily 04:00 AM IST (Asia/Kolkata) sync via GitHub Actions &amp; GitHub Pages</div>
+        <h1>DTV — Automated IPTV Playlist &amp; EPG Dashboard</h1>
+        <div class="subtitle">Daily 04:00 AM IST (Asia/Kolkata) sync • TV Guide order preserved • Highest verified quality</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="playlist.m3u" download>Download M3U</a>
+        <a class="btn" href="DTV.m3u" download>Download DTV.m3u</a>
+        <a class="btn" href="playlists/hd.m3u" download>HD Only M3U</a>
         <a class="btn" href="epg.xml" download>Download XMLTV</a>
-        <a class="btn" href="last-update.json" download>Diagnostic JSON</a>
+        <a class="btn" href="tv_guide_order_comparison.csv" download>TV Guide CSV</a>
+        <a class="btn" href="validation_report.json" download>Validation Report</a>
       </div>
     </header>
 
     <section class="endpoints">
       <div class="card">
-        <div class="card-label">Permanent TiviMate M3U URL</div>
+        <div class="card-label">Permanent TiviMate Playlist URL (DTV)</div>
         <div class="url-row">
-          <code id="m3u-url">playlist.m3u</code>
-          <button onclick="copyUrl('m3u-url', this)">Copy</button>
+          <code id="dtv-url">DTV.m3u</code>
+          <button onclick="copyUrl('dtv-url', this)">Copy</button>
         </div>
       </div>
       <div class="card">
@@ -138,15 +140,22 @@
           <button onclick="copyUrl('epg-url', this)">Copy</button>
         </div>
       </div>
+      <div class="card">
+        <div class="card-label">HD-Only Playlist URL (Optional)</div>
+        <div class="url-row">
+          <code id="hd-url">playlists/hd.m3u</code>
+          <button onclick="copyUrl('hd-url', this)">Copy</button>
+        </div>
+      </div>
     </section>
 
     <section class="stats">
-      <div class="card"><div class="card-label">Last Update (IST)</div><div class="stat-val" id="last-update" style="font-size:1rem;">—</div></div>
-      <div class="card"><div class="card-label">Total Channels</div><div class="stat-val" id="total-channels">—</div></div>
-      <div class="card"><div class="card-label">Working Streams</div><div class="stat-val" id="working-streams">—</div></div>
-      <div class="card"><div class="card-label">Unavailable Streams</div><div class="stat-val" id="unavailable-streams">—</div></div>
+      <div class="card"><div class="card-label">Last Update (IST)</div><div class="stat-val" id="last-update" style="font-size:0.95rem;">—</div></div>
+      <div class="card"><div class="card-label">TV Guide Total</div><div class="stat-val" id="tv-guide-total">—</div></div>
+      <div class="card"><div class="card-label">DTV.m3u Channels</div><div class="stat-val" id="working-streams">—</div></div>
+      <div class="card"><div class="card-label">Unavailable</div><div class="stat-val" id="unavailable-streams">—</div></div>
       <div class="card"><div class="card-label">EPG Channels</div><div class="stat-val" id="epg-count">—</div></div>
-      <div class="card"><div class="card-label">Sync Status</div><div class="stat-val" id="sync-status" style="font-size:1.1rem;">—</div></div>
+      <div class="card"><div class="card-label">Sync Status</div><div class="stat-val" id="sync-status" style="font-size:1.05rem;">—</div></div>
     </section>
 
     <section class="controls">
@@ -163,24 +172,27 @@
     <table>
       <thead>
         <tr>
+          <th># Guide</th>
           <th>Channel</th>
           <th>tvg-id</th>
           <th>Genre</th>
           <th>Language</th>
+          <th>Quality</th>
+          <th>EPG</th>
           <th>Health</th>
-          <th>Details</th>
         </tr>
       </thead>
       <tbody id="channel-rows">
-        <tr><td colspan="6" class="empty">Loading channel status...</td></tr>
+        <tr><td colspan="8" class="empty">Loading channel status...</td></tr>
       </tbody>
     </table>
   </div>
 
   <script>
     const base = new URL(".", window.location.href).href;
-    document.getElementById("m3u-url").textContent = base + "playlist.m3u";
+    document.getElementById("dtv-url").textContent = base + "DTV.m3u";
     document.getElementById("epg-url").textContent = base + "epg.xml";
+    document.getElementById("hd-url").textContent = base + "playlists/hd.m3u";
 
     function copyUrl(id, btn) {
       const text = document.getElementById(id).textContent;
@@ -192,6 +204,10 @@
     }
 
     let allChannels = [];
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
 
     function renderTable() {
       const q = document.getElementById("search").value.trim().toLowerCase();
@@ -209,7 +225,7 @@
 
       const tbody = document.getElementById("channel-rows");
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="empty">No matching channels found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="empty">No matching channels found.</td></tr>';
         return;
       }
 
@@ -217,27 +233,27 @@
         const badge = ch.status === "working"
           ? '<span class="badge ok">Working</span>'
           : '<span class="badge bad">Unavailable</span>';
-        const logo = ch.logo ? `<img class="ch-logo" src="${ch.logo}" alt="">` : "";
+        const epgBadge = ch.has_epg ? '<span class="badge ok">Yes</span>' : '<span style="color:var(--muted);">—</span>';
+        const logo = ch.logo ? `<img class="ch-logo" src="${escapeHtml(ch.logo)}" alt="">` : "";
+        const pos = ch.tv_guide_position ? `#${ch.tv_guide_position}` : "FTA";
         return `<tr>
+          <td>${pos}</td>
           <td><div class="ch-cell">${logo}<span>${escapeHtml(ch.name)}</span></div></td>
           <td><code>${escapeHtml(ch.tvg_id)}</code></td>
           <td>${escapeHtml(ch.genre)}</td>
           <td>${escapeHtml(ch.language)}</td>
+          <td>${escapeHtml(ch.verified_resolution || "—")}</td>
+          <td>${epgBadge}</td>
           <td>${badge}</td>
-          <td style="color:var(--muted);font-size:0.82rem;">${escapeHtml(ch.reason || "")}</td>
         </tr>`;
       }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
 
     fetch("last-update.json?ts=" + Date.now())
       .then(r => r.json())
       .then(data => {
         document.getElementById("last-update").textContent = data.last_successful_update || "—";
-        document.getElementById("total-channels").textContent = data.total_channels ?? "—";
+        document.getElementById("tv-guide-total").textContent = data.tv_guide_total_channels || data.total_channels || "—";
         document.getElementById("working-streams").textContent = data.working_authorized_streams ?? "—";
         document.getElementById("unavailable-streams").textContent = data.unavailable_streams ?? "—";
         document.getElementById("epg-count").textContent = data.epg_channel_count ?? "—";
@@ -255,7 +271,7 @@
       })
       .catch(() => {
         document.getElementById("channel-rows").innerHTML =
-          '<tr><td colspan="6" class="empty">Failed to load last-update.json.</td></tr>';
+          '<tr><td colspan="8" class="empty">Failed to load last-update.json.</td></tr>';
       });
 
     ["search", "genre-filter", "lang-filter", "status-filter"].forEach(id => {

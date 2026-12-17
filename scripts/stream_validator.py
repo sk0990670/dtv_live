@@ -1,4 +1,4 @@
-"""Stream availability, unencrypted media, and logo validation."""
+"""Stream availability, unencrypted media, resolution, and logo validation."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import datetime
-from urllib.parse import quote_plus, urljoin
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -19,14 +19,17 @@ logger = logging.getLogger(__name__)
 IST = ZoneInfo("Asia/Kolkata")
 
 HTML_MARKERS = ("<!doctype html", "<html", "<head", "<body")
-MAX_MANIFEST_BYTES = 512 * 1024  # 512 KB cap for playlists
-MAX_SEGMENT_BYTES = 4096         # 4 KB probe for media segments
+RESOLUTION_RE = re.compile(r"RESOLUTION=\s*(\d+)x(\d+)", re.I)
+BANDWIDTH_RE = re.compile(r"BANDWIDTH=\s*(\d+)", re.I)
+
+MAX_MANIFEST_BYTES = 512 * 1024
+MAX_SEGMENT_BYTES = 4096
 MAX_LOGO_BYTES = 4096
 
 
 @dataclass(slots=True)
 class StreamValidationResult:
-    """Health result for a single channel stream."""
+    """Health and verified resolution result for a single channel stream."""
 
     channel: Channel
     is_working: bool
@@ -34,6 +37,25 @@ class StreamValidationResult:
     content_type: str
     reason: str
     checked_at: str
+    verified_resolution: str = "unknown"
+    resolution_rank: int = 0
+
+
+def classify_resolution(height: int) -> tuple[str, int]:
+    """Map pixel height to canonical resolution label and priority rank."""
+    if height >= 2160:
+        return "2160p", 6
+    if height >= 1080:
+        return "1080p", 5
+    if height >= 720:
+        return "720p", 4
+    if height >= 576:
+        return "576p", 3
+    if height >= 480:
+        return "480p", 2
+    if height > 0:
+        return f"{height}p", 1
+    return "unknown", 0
 
 
 def _looks_like_html(text: str, content_type: str) -> bool:
@@ -58,6 +80,35 @@ def _extract_first_media_target(playlist_lines: list[str]) -> str | None:
             continue
         return line
     return None
+
+
+def _select_best_master_variant(playlist_lines: list[str]) -> tuple[str | None, str, int]:
+    """Return (best_variant_uri, resolution_label, rank) from an HLS master playlist."""
+    candidates: list[tuple[int, int, str, str, int]] = []
+    for idx, line in enumerate(playlist_lines):
+        if not line.startswith("#EXT-X-STREAM-INF:"):
+            continue
+        uri = None
+        for j in range(idx + 1, len(playlist_lines)):
+            nxt = playlist_lines[j]
+            if nxt and not nxt.startswith("#"):
+                uri = nxt
+                break
+        if not uri:
+            continue
+        res_m = RESOLUTION_RE.search(line)
+        height = int(res_m.group(2)) if res_m else 0
+        bw_m = BANDWIDTH_RE.search(line)
+        bw = int(bw_m.group(1)) if bw_m else 0
+        label, rank = classify_resolution(height)
+        candidates.append((rank, bw, uri, label, rank))
+
+    if not candidates:
+        return _extract_first_media_target(playlist_lines), "unknown", 0
+
+    candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    _, _, best_uri, best_label, best_rank = candidates[0]
+    return best_uri, best_label, best_rank
 
 
 def _bounded_get(
@@ -119,7 +170,7 @@ def validate_single_stream(
     validate_media_segments: bool = True,
     user_agent: str = "IPTV-Automation/1.0",
 ) -> StreamValidationResult:
-    """Verify a stream URL returns actual accessible, unencrypted media."""
+    """Verify a stream URL returns actual accessible, unencrypted media and detect resolution."""
     checked_at = datetime.now(IST).isoformat(timespec="seconds")
     if channel.is_drm or not channel.authorized:
         return StreamValidationResult(channel, False, None, "", "DRM or unauthorized stream", checked_at)
@@ -154,15 +205,21 @@ def validate_single_stream(
                                 channel, False, last_status, last_ct, "Encrypted HLS (#EXT-X-KEY)", checked_at
                             )
 
-                        if not validate_media_segments:
-                            return StreamValidationResult(channel, True, last_status, last_ct, "Valid HLS manifest", checked_at)
+                        is_master = any(ln.startswith("#EXT-X-STREAM-INF:") for ln in lines)
+                        best_target, res_label, res_rank = _select_best_master_variant(lines)
 
-                        next_target = _extract_first_media_target(lines)
-                        if not next_target:
+                        if not validate_media_segments:
+                            channel.verified_resolution = res_label
+                            channel.resolution_rank = res_rank
+                            return StreamValidationResult(
+                                channel, True, last_status, last_ct, "Valid HLS manifest", checked_at, res_label, res_rank
+                            )
+
+                        if not best_target:
                             last_reason = "HLS playlist contains no media or variant entries"
                         else:
-                            next_url = urljoin(final_url, next_target)
-                            if any(ln.startswith("#EXT-X-STREAM-INF:") for ln in lines):
+                            next_url = urljoin(final_url, best_target)
+                            if is_master:
                                 sub_st, sub_ct, sub_url, sub_raw = _bounded_get(
                                     client, next_url, headers, MAX_MANIFEST_BYTES, timeout
                                 )
@@ -186,15 +243,33 @@ def validate_single_stream(
                                                 client, urljoin(sub_url, seg_rel), headers, timeout
                                             )
                                             if ok:
+                                                channel.verified_resolution = res_label
+                                                channel.resolution_rank = res_rank
                                                 return StreamValidationResult(
-                                                    channel, True, seg_st, seg_ct, "Verified HLS variant & media segment", checked_at
+                                                    channel,
+                                                    True,
+                                                    seg_st,
+                                                    seg_ct,
+                                                    f"Verified HLS variant ({res_label}) & segment",
+                                                    checked_at,
+                                                    res_label,
+                                                    res_rank,
                                                 )
                                             last_reason = seg_msg
                             else:
                                 ok, seg_st, seg_ct, seg_msg = _probe_segment(client, next_url, headers, timeout)
                                 if ok:
+                                    channel.verified_resolution = res_label
+                                    channel.resolution_rank = res_rank
                                     return StreamValidationResult(
-                                        channel, True, seg_st, seg_ct, "Verified HLS media segment", checked_at
+                                        channel,
+                                        True,
+                                        seg_st,
+                                        seg_ct,
+                                        "Verified HLS media segment",
+                                        checked_at,
+                                        res_label,
+                                        res_rank,
                                     )
                                 last_reason = seg_msg
                     elif ".mpd" in channel.stream_url.lower() or "<MPD" in body[:500]:
@@ -252,12 +327,6 @@ def validate_streams(
     return [results_by_idx[i] for i in range(len(channels))]
 
 
-def build_fallback_logo_url(channel_name: str) -> str:
-    """Create a reliable PNG badge URL when a channel logo is missing or broken."""
-    clean = re.sub(r"\s*\([^)]*\)", "", channel_name).strip()[:18] or "TV"
-    return f"https://dummyimage.com/256x256/0f172a/38bdf8.png&text={quote_plus(clean)}"
-
-
 def _check_single_logo(url: str, timeout: float, user_agent: str) -> bool:
     if not url or not url.startswith(("http://", "https://")):
         return False
@@ -285,12 +354,15 @@ def ensure_valid_logos(
     max_concurrency: int = 24,
     user_agent: str = "TiviMate/4.7.0",
 ) -> int:
-    """Verify logo URLs for working channels and replace broken ones with PNG badges."""
+    """Verify logo URLs for working channels; use source fallback if valid, else clear broken URLs.
+
+    Never inserts generic placeholder logos. Returns count of channels missing a valid logo.
+    """
     working = [r.channel for r in results if r.is_working]
     if not working:
         return 0
 
-    unique_urls = sorted({ch.logo for ch in working if ch.logo})
+    unique_urls = sorted({u for ch in working for u in (ch.logo, ch.fallback_logo) if u})
     url_ok: dict[str, bool] = {}
     if unique_urls:
         workers = max(1, min(max_concurrency, len(unique_urls)))
@@ -302,9 +374,13 @@ def ensure_valid_logos(
             for fut in as_completed(fut_map):
                 url_ok[fut_map[fut]] = fut.result()
 
-    replaced = 0
+    missing_count = 0
     for ch in working:
-        if not ch.logo or not url_ok.get(ch.logo, False):
-            ch.logo = build_fallback_logo_url(ch.name)
-            replaced += 1
-    return replaced
+        if ch.logo and url_ok.get(ch.logo, False):
+            continue
+        if ch.fallback_logo and url_ok.get(ch.fallback_logo, False):
+            ch.logo = ch.fallback_logo
+            continue
+        ch.logo = ""
+        missing_count += 1
+    return missing_count

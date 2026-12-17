@@ -4,9 +4,16 @@ An automated Python + GitHub Actions + GitHub Pages pipeline that validates auth
 
 ## Permanent URLs (After Deploying to GitHub Pages)
 
-- **M3U Playlist:** `https://sk0990670.github.io/dtv_live/playlist.m3u`
+- **Main TiviMate Playlist (`DTV`):** `https://sk0990670.github.io/dtv_live/DTV.m3u` *(alias: `playlist.m3u`)*
 - **XMLTV EPG:** `https://sk0990670.github.io/dtv_live/epg.xml`
+- **HD-Only Playlist:** `https://sk0990670.github.io/dtv_live/playlists/hd.m3u`
+- **TV Guide Order Comparison CSV:** `https://sk0990670.github.io/dtv_live/tv_guide_order_comparison.csv`
+- **Validation Report JSON:** `https://sk0990670.github.io/dtv_live/validation_report.json`
 - **Status Dashboard:** `https://sk0990670.github.io/dtv_live/`
+
+> **TiviMate Multi-Group Note:** TiviMate treats `group-title="HD;Entertainment;Hindi"` as a single literal group string rather than splitting semicolons. To preserve channel uniqueness without duplicating entries in `DTV.m3u`, separate `HD`, genre (`playlists/genres/<genre>.m3u`), and language (`playlists/languages/<language>.m3u`) playlists are generated automatically (plus `test_multigroup.m3u` for testing on your device).
+
+> **Set Playlist Name to `DTV` in TiviMate:** In TiviMate → **Settings → Playlists → Add playlist → M3U playlist**, enter `https://sk0990670.github.io/dtv_live/DTV.m3u`, then set **Playlist name** to **`DTV`** (or open **Playlist settings → Playlist name → `DTV`**).
 
 > **Note on Private Repositories & GitHub Pages:** On **GitHub Free**, GitHub Pages is only available for **public** repositories. Publishing GitHub Pages from a **private** repository (`dtv_live`) requires **GitHub Pro**, **GitHub Team**, or **GitHub Enterprise** (or deploying the `public/` folder via Cloudflare Pages / Vercel / Netlify).
 
