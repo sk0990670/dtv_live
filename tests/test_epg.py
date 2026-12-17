@@ -95,3 +95,29 @@ def test_validate_xmltv_catches_missing_tvg_id() -> None:
     ok, errors = validate_xmltv(xml_text, expected_tvg_ids={"A.1", "B.2"})
     assert not ok
     assert any("B.2" in e for e in errors)
+
+
+def test_generate_epg_matches_normalized_sd_and_dotted_ids() -> None:
+    channels = [
+        Channel(
+            id="9x-jalwa",
+            tvg_id="9XJalwa.in@SD",
+            name="9X Jalwa (1080p)",
+            stream_url="https://example.com/9xjalwa.m3u8",
+            genre="Music",
+            language="Hindi",
+        ),
+    ]
+    programmes = [
+        Programme(
+            channel_id="9X.Jalwa.in",
+            title="Bollywood Hits",
+            start=datetime(2026, 12, 17, 10, 0, tzinfo=IST),
+            stop=datetime(2026, 12, 17, 11, 0, tzinfo=IST),
+        )
+    ]
+    xml_text, count = generate_epg(channels, programmes)
+    assert count == 1
+    ok, errors = validate_xmltv(xml_text, expected_tvg_ids={"9XJalwa.in@SD"})
+    assert ok, errors
+    assert 'channel="9XJalwa.in@SD"' in xml_text

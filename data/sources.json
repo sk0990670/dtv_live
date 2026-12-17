@@ -1,16 +1,47 @@
 {
   "settings": {
     "timezone": "Asia/Kolkata",
-    "request_timeout_seconds": 12,
-    "max_retries": 3,
-    "retry_backoff_seconds": 1.5,
+    "request_timeout_seconds": 6,
+    "max_retries": 2,
+    "retry_backoff_seconds": 0.5,
     "validate_media_segments": true,
-    "max_concurrency": 6,
+    "validate_logos": true,
+    "max_concurrency": 32,
     "skip_drm_streams": true,
     "epg_days": 3,
     "user_agent": "IPTV-Automation/1.0 (+https://github.com/)"
   },
   "sources": [
+    {
+      "id": "iptv-org-india",
+      "name": "iptv-org Public India FTA Channels",
+      "type": "remote_m3u",
+      "enabled": true,
+      "url": "https://iptv-org.github.io/iptv/countries/in.m3u",
+      "feeds_url": "https://iptv-org.github.io/api/feeds.json",
+      "default_genre": "General",
+      "default_language": "Hindi",
+      "authorized": true,
+      "notes": "Publicly contributed, unencrypted free-to-air channels for India."
+    },
+    {
+      "id": "epgshare-india-1",
+      "name": "EPGShare01 India Guide (IN1)",
+      "type": "remote_xmltv",
+      "enabled": true,
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN1.xml.gz",
+      "authorized": true,
+      "notes": "Public gzipped XMLTV schedule feed for Indian channels."
+    },
+    {
+      "id": "epgshare-india-4",
+      "name": "EPGShare01 India Guide (IN4)",
+      "type": "remote_xmltv",
+      "enabled": true,
+      "url": "https://epgshare01.online/epgshare01/epg_ripper_IN4.xml.gz",
+      "authorized": true,
+      "notes": "Secondary public gzipped XMLTV schedule feed for Indian channels."
+    },
     {
       "id": "local-authorized-inventory",
       "name": "Local Authorized Channel Inventory",
@@ -18,7 +49,7 @@
       "enabled": true,
       "path": "data/channels.json",
       "authorized": true,
-      "notes": "Seeded with verified public-domain / Creative Commons test streams and DW English public HLS stream. Add your own licensed channels here or enable a remote adapter below."
+      "notes": "Local curated public-domain and international FTA streams."
     },
     {
       "id": "custom-authorized-json",

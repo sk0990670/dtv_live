@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import json
 import logging
 import os
@@ -21,6 +22,31 @@ logger = logging.getLogger(__name__)
 
 IST = ZoneInfo("Asia/Kolkata")
 ATTR_RE = re.compile(r'([a-zA-Z0-9_-]+)="([^"]*)"')
+
+ISO_LANG_MAP: dict[str, str] = {
+    "asm": "Assamese",
+    "ben": "Bengali",
+    "bho": "Bhojpuri",
+    "doi": "Dogri",
+    "eng": "English",
+    "guj": "Gujarati",
+    "hin": "Hindi",
+    "kan": "Kannada",
+    "kas": "Kashmiri",
+    "kok": "Konkani",
+    "mai": "Maithili",
+    "mal": "Malayalam",
+    "mar": "Marathi",
+    "mni": "Manipuri",
+    "nep": "Nepali",
+    "ori": "Odia",
+    "pan": "Punjabi",
+    "san": "Sanskrit",
+    "snd": "Sindhi",
+    "tam": "Tamil",
+    "tel": "Telugu",
+    "urd": "Urdu",
+}
 
 
 @dataclass(slots=True)
@@ -83,9 +109,20 @@ class FetchResult:
         return any(s.status == "failed" for s in self.source_statuses)
 
 
+def normalize_epg_key(value: str) -> str:
+    """Normalize channel/EPG IDs like '9XJalwa.in@SD' and '9X.Jalwa.in' to a shared key."""
+    base = value.split("@", 1)[0].strip().lower()
+    return re.sub(r"[^a-z0-9]", "", base)
+
+
 def _slugify(value: str) -> str:
     cleaned = re.sub(r"[^a-zA-Z0-9]+", "-", value.strip().lower()).strip("-")
     return cleaned or "channel"
+
+
+def _normalize_genre(raw_genre: str, default_genre: str = "General") -> str:
+    primary = raw_genre.split(";")[0].split(",")[0].strip()
+    return primary or default_genre
 
 
 def _parse_datetime_ist(raw: str) -> datetime | None:
@@ -94,7 +131,6 @@ def _parse_datetime_ist(raw: str) -> datetime | None:
     if not text:
         return None
 
-    # XMLTV format: YYYYMMDDHHMMSS +0530 or YYYYMMDDHHMMSS
     xmltv_match = re.match(r"^(\d{14})(?:\s*([+-]\d{4}|Z))?$", text)
     if xmltv_match:
         dt = datetime.strptime(xmltv_match.group(1), "%Y%m%d%H%M%S")
@@ -113,7 +149,6 @@ def _parse_datetime_ist(raw: str) -> datetime | None:
             dt = dt.replace(tzinfo=IST)
         return dt.astimezone(IST)
 
-    # ISO-8601
     try:
         iso = text.replace("Z", "+00:00")
         dt = datetime.fromisoformat(iso)
@@ -147,8 +182,11 @@ def _fetch_text_with_retry(
             with httpx.Client(timeout=timeout, follow_redirects=True) as client:
                 resp = client.get(url, headers=req_headers)
                 resp.raise_for_status()
-                return resp.text
-        except (httpx.HTTPError, ValueError) as exc:
+                raw = resp.content
+                if url.lower().endswith(".gz") or raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return raw.decode("utf-8", errors="replace")
+        except (httpx.HTTPError, OSError, ValueError) as exc:
             last_exc = exc
             logger.warning(
                 "Attempt %d/%d failed for %s: %s",
@@ -177,7 +215,7 @@ def _normalize_channel(item: dict[str, Any], default_source: str) -> Channel | N
 
     cid = str(item.get("id") or _slugify(name)).strip()
     tvg_id = str(item.get("tvg_id") or cid).strip()
-    genre = str(item.get("genre") or "General").strip() or "General"
+    genre = _normalize_genre(str(item.get("genre") or "General"))
     language = str(item.get("language") or "English").strip() or "English"
     logo = str(item.get("logo") or item.get("tvg_logo") or "").strip()
     source = str(item.get("source") or default_source).strip() or default_source
@@ -328,7 +366,7 @@ def parse_m3u_content(
                 "name": attrs.get("tvg-name") or display_name,
                 "tvg_id": attrs.get("tvg-id") or "",
                 "logo": attrs.get("tvg-logo") or "",
-                "genre": attrs.get("group-title") or default_genre,
+                "genre": _normalize_genre(attrs.get("group-title") or "", default_genre),
                 "language": attrs.get("tvg-language") or default_language,
             }
             continue
@@ -358,6 +396,55 @@ def parse_m3u_content(
     return channels
 
 
+def _enrich_languages_from_feeds(
+    channels: list[Channel],
+    feeds_url: str,
+    settings: dict[str, Any],
+) -> None:
+    """Enrich channel languages from iptv-org feeds.json metadata (best-effort)."""
+    if not _is_valid_http_url(feeds_url) or not channels:
+        return
+
+    try:
+        raw = _fetch_text_with_retry(
+            url=feeds_url,
+            timeout=max(12.0, float(settings.get("request_timeout_seconds", 8))),
+            max_retries=int(settings.get("max_retries", 2)),
+            backoff=float(settings.get("retry_backoff_seconds", 1.0)),
+            user_agent=str(settings.get("user_agent", "IPTV-Automation/1.0")),
+        )
+        feeds = json.loads(raw)
+        if not isinstance(feeds, list):
+            return
+    except Exception as exc:
+        logger.warning("Optional feeds language enrichment skipped (%s): %s", feeds_url, exc)
+        return
+
+    lang_by_feed: dict[str, str] = {}
+    lang_by_channel: dict[str, str] = {}
+    for entry in feeds:
+        if not isinstance(entry, dict):
+            continue
+        ch_id = str(entry.get("channel") or "").strip()
+        feed_id = str(entry.get("id") or "").strip()
+        langs = entry.get("languages") or []
+        if not ch_id or not isinstance(langs, list) or not langs:
+            continue
+        lang_code = str(langs[0]).strip().lower()
+        lang_name = ISO_LANG_MAP.get(lang_code, lang_code.upper())
+        if feed_id:
+            lang_by_feed[f"{ch_id}@{feed_id}".lower()] = lang_name
+        if entry.get("is_main") or ch_id.lower() not in lang_by_channel:
+            lang_by_channel[ch_id.lower()] = lang_name
+
+    for ch in channels:
+        key_full = ch.tvg_id.strip().lower()
+        key_base = ch.tvg_id.split("@", 1)[0].strip().lower()
+        matched_lang = lang_by_feed.get(key_full) or lang_by_channel.get(key_base)
+        if matched_lang:
+            ch.language = matched_lang
+
+
 def _load_remote_m3u(
     source_cfg: dict[str, Any], settings: dict[str, Any]
 ) -> tuple[list[Channel], list[Programme]]:
@@ -367,7 +454,7 @@ def _load_remote_m3u(
 
     text = _fetch_text_with_retry(
         url=url,
-        timeout=float(settings.get("request_timeout_seconds", 12)),
+        timeout=max(12.0, float(settings.get("request_timeout_seconds", 12))),
         max_retries=int(settings.get("max_retries", 3)),
         backoff=float(settings.get("retry_backoff_seconds", 1.5)),
         user_agent=str(settings.get("user_agent", "IPTV-Automation/1.0")),
@@ -379,6 +466,9 @@ def _load_remote_m3u(
         default_genre=str(source_cfg.get("default_genre") or "General"),
         default_language=str(source_cfg.get("default_language") or "English"),
     )
+    feeds_url = str(source_cfg.get("feeds_url") or "").strip()
+    if feeds_url:
+        _enrich_languages_from_feeds(channels, feeds_url, settings)
     return channels, []
 
 
@@ -429,7 +519,7 @@ def _load_remote_xmltv(
 
     text = _fetch_text_with_retry(
         url=url,
-        timeout=float(settings.get("request_timeout_seconds", 12)),
+        timeout=max(20.0, float(settings.get("request_timeout_seconds", 12))),
         max_retries=int(settings.get("max_retries", 3)),
         backoff=float(settings.get("retry_backoff_seconds", 1.5)),
         user_agent=str(settings.get("user_agent", "IPTV-Automation/1.0")),
@@ -449,7 +539,6 @@ def deduplicate_channels(channels: list[Channel]) -> list[Channel]:
         if existing is None:
             by_url[url_key] = ch
             continue
-        # Merge missing optional metadata into the retained record
         if not existing.logo and ch.logo:
             existing.logo = ch.logo
         if existing.genre == "General" and ch.genre != "General":

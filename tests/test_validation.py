@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from channel_fetcher import Channel  # noqa: E402
 from main import run_pipeline  # noqa: E402
-from stream_validator import validate_single_stream  # noqa: E402
+from stream_validator import StreamValidationResult, ensure_valid_logos, validate_single_stream  # noqa: E402
 
 
 def _patch_httpx_client(monkeypatch, handler) -> None:
@@ -187,3 +187,22 @@ def test_github_actions_workflow_yaml_is_valid() -> None:
     assert sched[0]["timezone"] == "Asia/Kolkata"
     assert data["permissions"]["pages"] == "write"
     assert data["permissions"]["id-token"] == "write"
+
+
+def test_ensure_valid_logos_replaces_broken_logo(monkeypatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/good.png":
+            return httpx.Response(200, headers={"Content-Type": "image/png"}, content=b"PNG")
+        return httpx.Response(400, headers={"Content-Type": "text/plain"}, text="Bad size")
+
+    _patch_httpx_client(monkeypatch, handler)
+    ch_good = Channel(id="g", tvg_id="G", name="Good TV", stream_url="https://m.test/g.m3u8", logo="https://m.test/good.png")
+    ch_bad = Channel(id="b", tvg_id="B", name="Bad TV", stream_url="https://m.test/b.m3u8", logo="https://m.test/bad.png")
+    results = [
+        StreamValidationResult(ch_good, True, 200, "video/MP2T", "OK", "2026-12-17T12:00:00+05:30"),
+        StreamValidationResult(ch_bad, True, 200, "video/MP2T", "OK", "2026-12-17T12:00:00+05:30"),
+    ]
+    replaced = ensure_valid_logos(results)
+    assert replaced == 1
+    assert ch_good.logo == "https://m.test/good.png"
+    assert ch_bad.logo.startswith("https://dummyimage.com/")

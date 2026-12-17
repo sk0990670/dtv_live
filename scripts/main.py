@@ -21,7 +21,7 @@ if str(SCRIPT_DIR) not in sys.path:
 from channel_fetcher import fetch_all_sources  # noqa: E402
 from epg_generator import generate_epg, validate_xmltv  # noqa: E402
 from playlist_generator import generate_m3u, validate_m3u  # noqa: E402
-from stream_validator import StreamValidationResult, validate_streams  # noqa: E402
+from stream_validator import StreamValidationResult, ensure_valid_logos, validate_streams  # noqa: E402
 
 IST = ZoneInfo("Asia/Kolkata")
 logger = logging.getLogger("iptv_automation")
@@ -159,6 +159,15 @@ def run_pipeline(
             output_dir,
         )
         return 1
+
+    if bool(settings.get("validate_logos", True)):
+        replaced_logos = ensure_valid_logos(
+            working_results,
+            timeout=min(6.0, float(settings.get("request_timeout_seconds", 8))),
+            max_concurrency=int(settings.get("max_concurrency", 24)),
+        )
+        if replaced_logos:
+            logger.info("Replaced %d missing/broken channel logos with PNG fallback icons", replaced_logos)
 
     playlist_text = generate_m3u(working_channels, epg_url=epg_url_header)
     playlist_ok, playlist_errors = validate_m3u(playlist_text)

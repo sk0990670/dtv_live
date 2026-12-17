@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-from channel_fetcher import Channel, Programme, _parse_datetime_ist
+from channel_fetcher import Channel, Programme, _parse_datetime_ist, normalize_epg_key
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -16,11 +17,38 @@ def format_xmltv_time(dt: datetime) -> str:
     return dt.astimezone(IST).strftime("%Y%m%d%H%M%S %z")
 
 
+def _build_channel_lookup(channels: list[Channel]) -> tuple[dict[str, Channel], dict[str, str], dict[str, list[str]]]:
+    active_by_id: dict[str, Channel] = {}
+    exact_alias: dict[str, str] = {}
+    norm_alias: dict[str, list[str]] = {}
+
+    for ch in sorted(channels, key=lambda c: (c.genre.lower(), c.name.lower())):
+        tvg_id = (ch.tvg_id or ch.id).strip()
+        active_by_id[tvg_id] = ch
+        exact_alias[tvg_id.lower()] = tvg_id
+        exact_alias[ch.id.strip().lower()] = tvg_id
+
+        for raw_key in (tvg_id, ch.id):
+            nk = normalize_epg_key(raw_key)
+            if nk and tvg_id not in norm_alias.setdefault(nk, []):
+                norm_alias[nk].append(tvg_id)
+
+        # Also index clean channel name + "in" for `.in` XMLTV feeds if tvg-id differs
+        clean_name_key = normalize_epg_key(re.sub(r"\s*\([^)]*\)", "", ch.name))
+        if clean_name_key:
+            for candidate_key in (clean_name_key, f"{clean_name_key}in"):
+                if tvg_id not in norm_alias.setdefault(candidate_key, []):
+                    norm_alias[candidate_key].append(tvg_id)
+
+    return active_by_id, exact_alias, norm_alias
+
+
 def generate_epg(channels: list[Channel], programmes: list[Programme]) -> tuple[str, int]:
     """Generate XMLTV XML matched to active M3U tvg-id values.
 
     Never fabricates missing programmes: only emits programmes provided by
-    authorized sources whose channel_id matches an active channel's tvg_id/id.
+    authorized sources whose channel_id matches an active channel's tvg_id/id
+    (exact or normalized ID match).
     Returns (xml_string, epg_channel_count_with_programmes).
     """
     tv = ET.Element(
@@ -31,13 +59,7 @@ def generate_epg(channels: list[Channel], programmes: list[Programme]) -> tuple[
         },
     )
 
-    active_by_id: dict[str, Channel] = {}
-    alias_to_tvg_id: dict[str, str] = {}
-    for ch in sorted(channels, key=lambda c: (c.genre.lower(), c.name.lower())):
-        tvg_id = (ch.tvg_id or ch.id).strip()
-        active_by_id[tvg_id] = ch
-        alias_to_tvg_id[tvg_id.lower()] = tvg_id
-        alias_to_tvg_id[ch.id.strip().lower()] = tvg_id
+    active_by_id, exact_alias, norm_alias = _build_channel_lookup(channels)
 
     for tvg_id, ch in active_by_id.items():
         ch_el = ET.SubElement(tv, "channel", {"id": tvg_id})
@@ -49,16 +71,23 @@ def generate_epg(channels: list[Channel], programmes: list[Programme]) -> tuple[
     matched_programmes: list[tuple[str, Programme]] = []
     seen_prog_keys: set[tuple[str, str, str]] = set()
     for prog in programmes:
-        target_tvg_id = alias_to_tvg_id.get(prog.channel_id.strip().lower())
-        if not target_tvg_id:
+        raw_cid = prog.channel_id.strip()
+        exact_target = exact_alias.get(raw_cid.lower())
+        if exact_target:
+            targets = [exact_target]
+        else:
+            targets = norm_alias.get(normalize_epg_key(raw_cid), [])
+
+        if not targets:
             continue
+
         start_str = format_xmltv_time(prog.start)
-        stop_str = format_xmltv_time(prog.stop)
-        dedup_key = (target_tvg_id, start_str, prog.title)
-        if dedup_key in seen_prog_keys:
-            continue
-        seen_prog_keys.add(dedup_key)
-        matched_programmes.append((target_tvg_id, prog))
+        for target_tvg_id in targets:
+            dedup_key = (target_tvg_id, start_str, prog.title)
+            if dedup_key in seen_prog_keys:
+                continue
+            seen_prog_keys.add(dedup_key)
+            matched_programmes.append((target_tvg_id, prog))
 
     matched_programmes.sort(key=lambda item: (item[0].lower(), item[1].start))
 
