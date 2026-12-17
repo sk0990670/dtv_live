@@ -131,11 +131,11 @@ def run_pipeline(
 
     validation_results = validate_streams(
         channels=fetch_result.channels,
-        timeout=float(settings.get("request_timeout_seconds", 12)),
-        max_retries=int(settings.get("max_retries", 3)),
-        backoff=float(settings.get("retry_backoff_seconds", 1.5)),
+        timeout=float(settings.get("request_timeout_seconds", 8)),
+        max_retries=int(settings.get("stream_max_retries", settings.get("max_retries", 2))),
+        backoff=float(settings.get("retry_backoff_seconds", 1.0)),
         validate_media_segments=bool(settings.get("validate_media_segments", True)),
-        max_concurrency=int(settings.get("max_concurrency", 6)),
+        max_concurrency=int(settings.get("max_concurrency", 32)),
         user_agent=str(settings.get("user_agent", "IPTV-Automation/1.0")),
     )
 

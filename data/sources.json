@@ -1,12 +1,13 @@
 {
   "settings": {
     "timezone": "Asia/Kolkata",
-    "request_timeout_seconds": 6,
-    "max_retries": 2,
+    "request_timeout_seconds": 5,
+    "max_retries": 3,
+    "stream_max_retries": 1,
     "retry_backoff_seconds": 0.5,
     "validate_media_segments": true,
     "validate_logos": true,
-    "max_concurrency": 32,
+    "max_concurrency": 48,
     "skip_drm_streams": true,
     "epg_days": 3,
     "user_agent": "IPTV-Automation/1.0 (+https://github.com/)"
